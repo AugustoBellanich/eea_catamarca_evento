@@ -534,6 +534,20 @@
   // El predio puede venir en varios sectores: se encuadran todos; el pin de INTA va en el primero.
   const sectores = () => geo.features.filter(esPredio);
   const predio = () => sectores()[0];
+  // Entrada al mapa: primero el campo completo y después se acerca lo más posible sin dejar afuera ninguna estación
+  // (el recorrido es ahí). El margen deja lugar a los banderines, los botones flotantes y "Capas".
+  function acercarAEstaciones(suave = true) {
+    const pts = estaciones.map((e) => centroEstacion(e.id)).filter(Boolean);
+    if (pts.length < 2) return;
+    const op = { paddingTopLeft: [40, 64], paddingBottomRight: [74, 70], maxZoom: 19 };
+    if (suave && !matchMedia("(prefers-reduced-motion: reduce)").matches) mapa.flyToBounds(L.latLngBounds(pts), Object.assign(op, { duration: 1.8 }));
+    else mapa.fitBounds(L.latLngBounds(pts), op);
+  }
+  let acercado = false;
+  function entrarAlRecorrido(espera = 900) {
+    if (acercado || EDITOR) return; acercado = true;
+    setTimeout(() => acercarAEstaciones(true), espera);
+  }
   function verPredio() {
     const ss = sectores();
     if (ss.length) mapa.fitBounds(L.geoJSON({ type: "FeatureCollection", features: ss }).getBounds(), { padding: [12, 12] });
@@ -549,7 +563,7 @@
     const cambio = n !== nivel;
     nivel = n;
     ["lejos", "medio", "cerca"].forEach((x) => $("#mapa").classList.toggle("nivel-" + x, x === nivel));
-    if (cambio || forzar) dibujarServicios();
+    dibujarServicios(); // baños, estacionamiento y empresa se reacomodan con cada zoom para no taparse
     dibujarFrutas(); // los símbolos de cultivos se reacomodan con cada zoom
     dibujarParadas(); // las agrupaciones cambian con cada zoom
     // la animación de entrada de paradas y símbolos va solo la primera vez: en cada zoom se rearman todas y parpadeaban
@@ -608,6 +622,12 @@
     capaFrutas.addTo(mapa);
   }
 
+  // Servicios que el visitante busca (baños, estacionamiento) y empresas presentes: grandes, a color y con nombre.
+  const DESTACADOS = {
+    banos: { texto: "Baños" },
+    estacionamiento: { texto: "Estacionamiento" },
+    maquinaria: { texto: "Chelala", cerca: "Maquinarias Chelala" },
+  };
   // Ingresos y otros servicios: desde el nivel medio.
   function dibujarServicios() {
     if (capaServicios) capaServicios.remove();
@@ -621,8 +641,25 @@
         .on("click", () => cartelito("💧 " + f.properties.nombre)).addTo(capaServicios);
     });
     if (!capas.servicios) { capaServicios.addTo(mapa); return; }
-    if (PARQUE) { // símbolos chicos y de bajo contraste, sin texto
-      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point").forEach((f) => {
+    if (PARQUE) { // símbolos chicos y de bajo contraste, sin texto; baños, estacionamiento y empresas, grandes y con nombre
+      // Se acomodan para no taparse entre sí (baños químicos, baños del SUM y la empresa están a pocos metros):
+      // cada uno prueba su lugar y, si choca, se corre al costado; el nombre va solo si entra sin pisar a otro.
+      const puestos = [];
+      const choca = (r) => puestos.some((q) => r.x1 < q.x2 && r.x2 > q.x1 && r.y1 < q.y2 && r.y2 > q.y1);
+      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && DESTACADOS[f.properties.servicio]).forEach((f) => {
+        const d = DESTACADOS[f.properties.servicio], pt = mapa.latLngToLayerPoint(centro(f));
+        let texto = nivel === "cerca" ? d.cerca || d.texto : ""; // de lejos, solo el ícono: no tapa las paradas
+        const caja = (dx, dy, t) => { const w = t ? Math.max(44, t.length * 7 + 16) : 44;
+          return { x1: pt.x + dx - w / 2, x2: pt.x + dx + w / 2, y1: pt.y + dy - 22, y2: pt.y + dy + (t ? 62 : 22) }; };
+        const lugares = [[0, 0], [48, 0], [-48, 0], [0, -48], [48, -48], [-48, -48], [96, 0], [-96, 0]];
+        let ok = lugares.find(([dx, dy]) => !choca(caja(dx, dy, texto)));
+        if (!ok) { texto = ""; ok = lugares.find(([dx, dy]) => !choca(caja(dx, dy, ""))) || [0, 0]; }
+        puestos.push(caja(ok[0], ok[1], texto));
+        L.marker(centro(f), { keyboard: false, zIndexOffset: 500, icon: L.divIcon({ className: "icono-libre", iconSize: [40, 40], iconAnchor: [20 - ok[0], 20 - ok[1]],
+          html: `<div class="serv-dest serv-${esc(f.properties.servicio)}" title="${esc(f.properties.nombre)}"><span class="serv-dest-icono">${ICON[f.properties.servicio] || ""}</span>${texto ? `<span class="serv-dest-texto">${esc(texto)}</span>` : ""}</div>` }) })
+          .on("click", () => (f.properties.servicio === "maquinaria" ? abrirSponsor() : cartelito(f.properties.nombre))).addTo(capaServicios);
+      });
+      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && !DESTACADOS[f.properties.servicio]).forEach((f) => {
         L.marker(centro(f), { keyboard: false, icon: L.divIcon({ className: "icono-libre", iconSize: [26, 26], iconAnchor: [13, 13],
           html: `<div class="serv-pq" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
           .on("click", () => cartelito(f.properties.nombre)).addTo(capaServicios);
@@ -807,43 +844,6 @@
   }));
 
   // ---------- Fichas ----------
-  // Ilustración de cabecera: paisaje simple según el lote de la estación (patron) y su ícono en grande.
-  // Es una ilustración propia, provisoria hasta que llegue una foto de la estación (campo "foto").
-  function escena(e) {
-    const c = zona(e).color, W = 360, H = 132, suelo = 92;
-    const rnd = ((n) => () => (n = (n * 9301 + 49297) % 233280) / 233280)((e.id || "x").split("").reduce((a, ch) => a + ch.charCodeAt(0), 7));
-    let campo = "";
-    const p = e.patron;
-    if (p === "arboles") for (let i = 0; i < 9; i++) { const x = 150 + i * 26 + rnd() * 6, y = suelo + 6 + (i % 2) * 14, r = 11 + rnd() * 3;
-      campo += `<rect x="${x - 1.5}" y="${y}" width="3" height="9" fill="#7b5a3c"/><circle cx="${x + 2}" cy="${y + 2}" r="${r}" fill="#000" opacity=".08"/><circle cx="${x}" cy="${y - 2}" r="${r}" fill="${i % 3 ? "#6f9a4a" : "#5b8a3c"}"/><circle cx="${x - r / 3}" cy="${y - r / 2.2}" r="${r / 2.6}" fill="#fff" opacity=".18"/>`; }
-    else if (p === "hileras") for (let i = 0; i < 5; i++) { const y = suelo + 6 + i * 8;
-      campo += `<path d="M140 ${y} L${W} ${y - 6}" stroke="#7b5a3c" stroke-width="1.2"/>` + Array.from({ length: 12 }, (_, k) => `<circle cx="${148 + k * 18 + (i % 2) * 6}" cy="${y - 3 - k * .5}" r="${4.2 + rnd() * 1.4}" fill="${k % 2 ? "#6f9a4a" : "#88b05a"}"/>`).join(""); }
-    else if (p === "surcos") for (let i = 0; i < 6; i++) { const y = suelo + 5 + i * 7;
-      campo += `<path d="M130 ${y} L${W} ${y - 4}" stroke="#a7825a" stroke-width="3" opacity=".5"/>` + Array.from({ length: 16 }, (_, k) => `<path d="M${138 + k * 14 + (i % 2) * 5} ${y - k * .25}c-2-5 0-8 1-9c1 1 3 4 1 9z" fill="${i % 2 ? "#7cb342" : "#9ccc65"}"/>`).join(""); }
-    else if (p === "pasto") { for (let i = 0; i < 40; i++) { const x = 130 + rnd() * 230, y = suelo + 6 + rnd() * 34;
-      campo += `<path d="M${x} ${y}l-3-8M${x} ${y}l1-10M${x} ${y}l4-7" stroke="${i % 2 ? "#7cb342" : "#9ccc65"}" stroke-width="1.6" stroke-linecap="round"/>`; }
-      campo += `<path d="M150 ${suelo + 22}h190M150 ${suelo + 32}h190" stroke="#8d6e63" stroke-width="2"/>` + [160, 200, 240, 280, 320].map((x) => `<rect x="${x}" y="${suelo + 16}" width="3" height="20" fill="#8d6e63"/>`).join(""); }
-    else { // edificio
-      campo = `<rect x="168" y="${suelo - 30}" width="150" height="54" rx="3" fill="#f6efe3" stroke="#3b2f2a" stroke-width="1.4"/>
-        <path d="M160 ${suelo - 28}L243 ${suelo - 58}L326 ${suelo - 28}z" fill="#c8664a" stroke="#3b2f2a" stroke-width="1.4"/>
-        ${[184, 214, 262, 292].map((x) => `<rect x="${x}" y="${suelo - 16}" width="16" height="14" fill="#cfe8fb" stroke="#3b2f2a"/>`).join("")}
-        <rect x="236" y="${suelo - 2}" width="16" height="26" fill="#8d6e63" stroke="#3b2f2a"/>
-        <path d="M150 ${suelo + 30}h200" stroke="#d6c7ad" stroke-width="6" stroke-linecap="round"/>`;
-    }
-    const icono = (ICON[e.icono] || "").replace("<svg ", `<svg x="34" y="30" width="72" height="72" `);
-    return `<svg class="ficha-escena" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ilustración de la estación ${esc(e.corto || e.nombre)}">
-      <defs><linearGradient id="cielo-${esc(e.id)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs>
-      <rect width="${W}" height="${H}" fill="url(#cielo-${esc(e.id)})"/>
-      <circle cx="318" cy="26" r="13" fill="#fdd835" opacity=".85"/>
-      <path d="M0 ${suelo - 8} Q70 ${suelo - 34} 140 ${suelo - 14} T290 ${suelo - 20} T${W} ${suelo - 12} V${H} H0z" fill="#b9cf9a" opacity=".7"/>
-      <path d="M0 ${suelo} Q120 ${suelo - 10} ${W} ${suelo - 4} V${H} H0z" fill="#e8dcc3"/>
-      ${campo}
-      <circle cx="70" cy="66" r="44" fill="#000" opacity=".1" transform="translate(2 4)"/>
-      <circle cx="70" cy="66" r="44" fill="#fff" stroke="${c}" stroke-width="5"/>
-      ${icono}
-    </svg>`;
-  }
-
   // Tarjetas chicas de los servicios INTEA relacionados con una estación (llevan a la sección Servicios).
   const lineaServicio = (id) => ((window.SERVICIOS || {}).lineas || []).find((l) => l.id === id);
   function abrirFicha(id, centrar = true) {
@@ -869,7 +869,7 @@
         <section class="ficha-ver"><p class="ficha-rotulo">Qué vas a ver</p><p class="ficha-resumen">${esc(e.resumen)}</p></section>
         ${esProvisoria(id) ? `<p class="ficha-prov">📍 Ubicación provisoria en el mapa. ${esc(lotesDe(id)[0].properties.nota || "")}</p>` : ""}
         ${enlaces && (e.enlaces || []).some((l) => l.destacado) ? `<div class="enlaces enlaces-arriba">${enlaces}</div>` : ""}
-        ${e.foto ? `<img class="ficha-foto" src="${esc(e.foto)}" alt="Foto de la estación ${esc(e.corto || e.nombre)}">` : escena(e)}
+        ${e.foto ? `<figure class="ficha-figura"><img class="ficha-foto" src="${esc(e.foto)}" alt="Imagen de la estación ${esc(e.corto || e.nombre)}">${e.foto_pie ? `<figcaption>${esc(e.foto_pie)}</figcaption>` : ""}</figure>` : ""}
         <section class="ficha-bloque"><p class="ficha-rotulo">Sobre la estación</p>
           ${e.descripcion ? `<p class="ficha-texto">${esc(e.descripcion)}</p>`
             : `<p class="ficha-sin-datos">Sin datos por ahora. La información de esta estación se suma en estos días.</p>`}
@@ -894,6 +894,20 @@
     history.replaceState(null, "", location.pathname + location.search + "#" + id);
     const c = centroEstacion(id);
     if (c && centrar) mapa.flyTo(c, Math.max(mapa.getZoom(), C.zoomParadas + 1), { duration: 0.5 });
+  }
+
+  // ---------- Empresa presente (parque de maquinarias) ----------
+  function abrirSponsor() {
+    const sp = C.sponsor || {};
+    medir("sponsor", sp.id || "");
+    $("#sponsor-contenido").innerHTML = `
+      <p class="sponsor-rotulo">Empresa presente en la jornada</p>
+      <img class="sponsor-logo" src="${esc(sp.logo)}" alt="${esc(sp.nombre)}">
+      <h2>${esc(sp.titulo || sp.nombre)}</h2>
+      ${sp.texto ? `<p class="nota">${esc(sp.texto)}</p>` : ""}
+      ${sp.url ? `<a class="boton-ancho sponsor-web" href="${esc(sp.url)}" target="_blank" rel="noopener" data-enlace="sponsor">Visitar la página ↗</a>` : ""}`;
+    const a = $("#sponsor-contenido .sponsor-web"); if (a) a.addEventListener("click", () => medir("enlace", "sponsor|" + (sp.id || "")));
+    mostrar("#sponsor");
   }
 
   // ---------- Servicios INTA (líneas de negocio vía INTEA) ----------
@@ -1280,7 +1294,8 @@
       $("#bienvenida").classList.add("saliendo");
       setTimeout(() => ($("#bienvenida").hidden = true), 350);
       escribir("pa70-bienvenida", true); medir("bienvenida");
-      if (guiaPendiente()) setTimeout(abrirGuia, 450); // después de la portada, la guía de botones (se puede omitir)
+      entrarAlRecorrido(500);
+      if (guiaPendiente()) setTimeout(abrirGuia, 2600); // después de la portada, la guía de botones (se puede omitir)
     });
   }
 
@@ -1619,7 +1634,8 @@
     setInterval(() => { if (!$("#agenda").hidden) armarAgenda(); }, 60000); // "Ahora" y "Próximo" avanzan solos
     const id = idEstacion(decodeURIComponent(location.hash.slice(1))) || decodeURIComponent(location.hash.slice(1));
     // Quien ya vio la portada pero no la guía (por ejemplo, entró antes de que existiera) la ve una vez, salvo si llegó por un QR.
-    if (guiaPendiente() && leer("pa70-bienvenida", false) && !id) setTimeout(abrirGuia, 700);
+    if (!id && $("#bienvenida").hidden) entrarAlRecorrido(1100); // con portada, se acerca al cerrarla
+    if (guiaPendiente() && leer("pa70-bienvenida", false) && !id) setTimeout(abrirGuia, 3200);
     if (recuperarPasaporte(id)) { armarPasaporte(); mostrar("#pasaporte"); }
     else if (id && estacion(id)) { medir("qr", id); sellar(id, true); abrirFicha(id); } // llegó por el QR de la estación
     // QR escaneado con el sitio ya abierto: algunos navegadores reutilizan la pestaña y solo cambian el #.

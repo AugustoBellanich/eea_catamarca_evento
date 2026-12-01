@@ -54,6 +54,16 @@ window.CONFIG = {
   // Vacío: el cronograma del 1/12/2026 ya no tiene estación de poda de olivo.
   podaMecanica: "",
 
+  // Empresa presente con su parque de maquinarias (tipo sponsor): se abre al tocar el tractor del mapa.
+  sponsor: {
+    id: "chelala",
+    nombre: "Roberto Chelala",
+    titulo: "Parque de maquinarias",
+    texto: "Roberto Chelala acompaña la jornada con su parque de maquinarias.",
+    logo: "img/sponsors/chelala.svg",
+    url: "https://www.robertochelala.com.ar/",
+  },
+
   // Pasaporte: la estación se sella al abrir su QR o al pasar a menos de esta distancia (m).
   radioSello: 60,
 

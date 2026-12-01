@@ -655,3 +655,34 @@ body { background: #eee5c8; }
 @media (max-width: 420px) { .guia-puntos { display: none; } .guia-botones .guia-omitir { margin-right: auto; } }
 @media (max-width: 420px) { .barra .campana { width: 40px; height: 40px; } .barra { gap: 6px; } }
 .ficha a.enlace-destacado { color: #fff; }
+
+/* ===== Servicios destacados del mapa: baños, estacionamiento y empresas ===== */
+.serv-dest { position: relative; width: 40px; height: 40px; }
+.serv-dest-icono { position: absolute; inset: 0; border-radius: 12px; background: #fff; display: grid; place-items: center;
+  box-shadow: 0 0 0 2.5px var(--sc, #0277bd), 0 4px 10px rgba(0,0,0,.35); }
+.serv-dest-icono svg { width: 32px; height: 32px; }
+.serv-dest-texto { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); white-space: nowrap; padding: 2px 7px;
+  border-radius: 8px; background: var(--sc, #0277bd); color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .01em;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
+.serv-banos { --sc: #0277bd; }
+.serv-estacionamiento { --sc: #1565c0; }
+.serv-maquinaria { --sc: #c62828; cursor: pointer; }
+.serv-maquinaria .serv-dest-icono { border-radius: 50%; animation: latir-sponsor 2.4s ease-in-out infinite; }
+@keyframes latir-sponsor { 50% { box-shadow: 0 0 0 2.5px var(--sc), 0 0 0 9px rgba(198,40,40,.2), 0 4px 10px rgba(0,0,0,.35); } }
+@media (prefers-reduced-motion: reduce) { .serv-maquinaria .serv-dest-icono { animation: none; } }
+#mapa:not(.ilustrado) .serv-dest { transform: scale(.85); }
+
+/* ===== Empresa presente (sponsor) ===== */
+.sponsor { text-align: center; padding-top: 6px; }
+.sponsor-rotulo { margin: 0 0 12px; font-size: .74rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); }
+.sponsor-logo { display: block; width: min(100%, 300px); height: auto; margin: 0 auto 14px; padding: 14px 18px; background: #fff; border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+.sponsor h2 { margin: 0 0 4px; }
+.sponsor .nota { margin: 0 0 14px; }
+.sponsor-web { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900; background: #c62828; border-color: #c62828; color: #fff; }
+
+/* Lámina de cabecera de la ficha (img/estaciones/) */
+.ficha-figura { margin: 0 0 12px; }
+.ficha-figura .ficha-foto { display: block; width: 100%; aspect-ratio: 1200 / 520; object-fit: cover; border-radius: 14px; margin: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18); background: #1d2a3a; }
+.ficha-figura figcaption { margin-top: 5px; font-size: .74rem; color: var(--texto-2); line-height: 1.3; }
