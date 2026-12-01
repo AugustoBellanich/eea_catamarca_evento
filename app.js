@@ -540,7 +540,7 @@
     const pts = estaciones.map((e) => centroEstacion(e.id)).filter(Boolean);
     if (pts.length < 2) return;
     const op = { paddingTopLeft: [40, 64], paddingBottomRight: [74, 70], maxZoom: 19 };
-    if (suave && !matchMedia("(prefers-reduced-motion: reduce)").matches) mapa.flyToBounds(L.latLngBounds(pts), Object.assign(op, { duration: 1.8 }));
+    if (suave && !matchMedia("(prefers-reduced-motion: reduce)").matches) mapa.flyToBounds(L.latLngBounds(pts), Object.assign(op, { duration: 1.3 }));
     else mapa.fitBounds(L.latLngBounds(pts), op);
   }
   let acercado = false;
@@ -563,13 +563,16 @@
     const cambio = n !== nivel;
     nivel = n;
     ["lejos", "medio", "cerca"].forEach((x) => $("#mapa").classList.toggle("nivel-" + x, x === nivel));
-    dibujarServicios(); // baños, estacionamiento y empresa se reacomodan con cada zoom para no taparse
+    if (cambio || forzar) dibujarServicios();
     dibujarFrutas(); // los símbolos de cultivos se reacomodan con cada zoom
     dibujarParadas(); // las agrupaciones cambian con cada zoom
     // la animación de entrada de paradas y símbolos va solo la primera vez: en cada zoom se rearman todas y parpadeaban
     if (!actualizarNivel.hecho) { actualizarNivel.hecho = true; setTimeout(() => $("#mapa").classList.add("sin-aparecer"), 600); }
   }
-  mapa.on("zoomend", () => actualizarNivel(false));
+  // Mientras el mapa se acerca o se aleja, paradas, servicios y nombres se apagan y vuelven ya acomodados:
+  // así no se ve cómo se desordenan durante la animación ni el salto al reacomodarse.
+  mapa.on("zoomstart", () => $("#mapa").classList.add("en-zoom"));
+  mapa.on("zoomend", () => { actualizarNivel(false); requestAnimationFrame(() => $("#mapa").classList.remove("en-zoom")); });
 
   // Frutitas de los lotes: solo de cerca.
   function dibujarFrutas() {
@@ -624,10 +627,9 @@
 
   // Servicios que el visitante busca (baños, estacionamiento) y empresas presentes: grandes, a color y con nombre.
   const DESTACADOS = {
-    banos: { texto: "Baños" },
+    banos: { texto: "Baños" },  // baños químicos del público (los del SUM figuran en la ficha del SUM)
     estacionamiento: { texto: "Estacionamiento" },
-    maquinaria: { texto: "Chelala", cerca: "Maquinarias Chelala" },
-    clima: { texto: "Meteorología", cerca: "Estación meteorológica" },
+    maquinaria: { texto: "Chelala", soloCerca: true },
   };
   // Qué pasa al tocar un servicio destacado: la empresa abre su tarjeta; los que tienen ficha en config.js
   // (fichasServicio), la suya; el resto muestra su nombre.
@@ -651,27 +653,19 @@
     });
     if (!capas.servicios) { capaServicios.addTo(mapa); return; }
     if (PARQUE) { // símbolos chicos y de bajo contraste, sin texto; baños, estacionamiento y empresas, grandes y con nombre
-      // Se acomodan para no taparse entre sí (baños químicos, baños del SUM y la empresa están a pocos metros):
-      // cada uno prueba su lugar y, si choca, se corre al costado; el nombre va solo si entra sin pisar a otro.
-      const puestos = [];
-      const choca = (r) => puestos.some((q) => r.x1 < q.x2 && r.x2 > q.x1 && r.y1 < q.y2 && r.y2 > q.y1);
+      // Baños y estacionamiento desde el nivel medio; la empresa, solo de cerca (no compite con las paradas).
       geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && DESTACADOS[f.properties.servicio]).forEach((f) => {
-        const d = DESTACADOS[f.properties.servicio], pt = mapa.latLngToLayerPoint(centro(f));
-        let texto = nivel === "cerca" ? d.cerca || d.texto : ""; // de lejos, solo el ícono: no tapa las paradas
-        const caja = (dx, dy, t) => { const w = t ? Math.max(44, t.length * 7 + 16) : 44;
-          return { x1: pt.x + dx - w / 2, x2: pt.x + dx + w / 2, y1: pt.y + dy - 22, y2: pt.y + dy + (t ? 62 : 22) }; };
-        const lugares = [[0, 0], [48, 0], [-48, 0], [0, -48], [48, -48], [-48, -48], [96, 0], [-96, 0]];
-        let ok = lugares.find(([dx, dy]) => !choca(caja(dx, dy, texto)));
-        if (!ok) { texto = ""; ok = lugares.find(([dx, dy]) => !choca(caja(dx, dy, ""))) || [0, 0]; }
-        puestos.push(caja(ok[0], ok[1], texto));
-        L.marker(centro(f), { keyboard: false, zIndexOffset: 500, icon: L.divIcon({ className: "icono-libre", iconSize: [40, 40], iconAnchor: [20 - ok[0], 20 - ok[1]],
+        const d = DESTACADOS[f.properties.servicio];
+        if (d.soloCerca && nivel !== "cerca") return;
+        const texto = nivel === "cerca" ? d.texto : "";
+        L.marker(centro(f), { keyboard: false, zIndexOffset: 300, icon: L.divIcon({ className: "icono-libre", iconSize: [30, 30], iconAnchor: [15, 15],
           html: `<div class="serv-dest serv-${esc(f.properties.servicio)}" title="${esc(f.properties.nombre)}"><span class="serv-dest-icono">${ICON[f.properties.servicio] || ""}</span>${texto ? `<span class="serv-dest-texto">${esc(texto)}</span>` : ""}</div>` }) })
           .on("click", () => tocarServicio(f)).addTo(capaServicios);
       });
       geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && !DESTACADOS[f.properties.servicio]).forEach((f) => {
         L.marker(centro(f), { keyboard: false, icon: L.divIcon({ className: "icono-libre", iconSize: [26, 26], iconAnchor: [13, 13],
           html: `<div class="serv-pq" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
-          .on("click", () => cartelito(f.properties.nombre)).addTo(capaServicios);
+          .on("click", () => tocarServicio(f)).addTo(capaServicios);
       });
       capaServicios.addTo(mapa);
       return;

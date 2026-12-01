@@ -657,19 +657,17 @@ body { background: #eee5c8; }
 .ficha a.enlace-destacado { color: #fff; }
 
 /* ===== Servicios destacados del mapa: baños, estacionamiento y empresas ===== */
-.serv-dest { position: relative; width: 40px; height: 40px; }
-.serv-dest-icono { position: absolute; inset: 0; border-radius: 12px; background: #fff; display: grid; place-items: center;
-  box-shadow: 0 0 0 2.5px var(--sc, #0277bd), 0 4px 10px rgba(0,0,0,.35); }
-.serv-dest-icono svg { width: 32px; height: 32px; }
-.serv-dest-texto { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); white-space: nowrap; padding: 2px 7px;
-  border-radius: 8px; background: var(--sc, #0277bd); color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .01em;
+.serv-dest { position: relative; width: 30px; height: 30px; }
+.serv-dest-icono { position: absolute; inset: 0; border-radius: 9px; background: #fff; display: grid; place-items: center;
+  box-shadow: 0 0 0 2px var(--sc, #0277bd), 0 2px 6px rgba(0,0,0,.3); }
+.serv-dest-icono svg { width: 24px; height: 24px; }
+.serv-dest-texto { position: absolute; left: 50%; top: 33px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px;
+  border-radius: 6px; background: var(--sc, #0277bd); color: #fff; font-size: 10px; font-weight: 900; letter-spacing: .01em;
   box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
 .serv-banos { --sc: #0277bd; }
 .serv-estacionamiento { --sc: #1565c0; }
 .serv-maquinaria { --sc: #c62828; cursor: pointer; }
-.serv-maquinaria .serv-dest-icono { border-radius: 50%; animation: latir-sponsor 2.4s ease-in-out infinite; }
-@keyframes latir-sponsor { 50% { box-shadow: 0 0 0 2.5px var(--sc), 0 0 0 9px rgba(198,40,40,.2), 0 4px 10px rgba(0,0,0,.35); } }
-@media (prefers-reduced-motion: reduce) { .serv-maquinaria .serv-dest-icono { animation: none; } }
+.serv-maquinaria .serv-dest-icono { border-radius: 50%; }
 #mapa:not(.ilustrado) .serv-dest { transform: scale(.85); }
 
 /* ===== Empresa presente (sponsor) ===== */
@@ -698,3 +696,7 @@ body { background: #eee5c8; }
 .fserv-datos dd { margin: 2px 0 6px; }
 .fserv-texto { text-align: left; line-height: 1.45; margin: 0 0 14px; }
 .fserv-enlace { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900; background: #00838f; border-color: #00838f; color: #fff; }
+
+/* Zoom: las marcas se apagan durante la animación y aparecen ya acomodadas */
+#mapa .leaflet-marker-pane, #mapa .leaflet-tooltip-pane { transition: opacity .28s ease-out; }
+#mapa.en-zoom .leaflet-marker-pane, #mapa.en-zoom .leaflet-tooltip-pane { opacity: 0; transition: opacity .1s; }
