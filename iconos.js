@@ -144,6 +144,43 @@ window.ICONOS = (function () {
       <path d="M8 42V14h6v28M34 42V14h6v28" fill="#90a4ae" ${O}/>
       <path d="M14 18h20M14 26h20" stroke="#6d4c41" stroke-width="3"/>
       <path d="M17 34h12l-4-4M29 34l-4 4" stroke="#2e7d32" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    // Estaciones nuevas (cronograma del 1/12/2026)
+    aromatica: svg(`
+      <path d="M24 44V12" stroke="#5d7b3a" stroke-width="2.6"/>
+      ${[14, 20, 26, 32, 38].map((y, i) => `<path d="M24 ${y}c-6-2-10-1-12 1 3 2 8 2 12-1zM24 ${y + 2}c6-2 10-1 12 1-3 2-8 2-12-1z" fill="${i % 2 ? "#7aa05a" : "#5f8a45"}" ${O}/>`).join("")}
+      <circle cx="24" cy="9" r="3" fill="#9c7bd0" ${O}/><circle cx="19" cy="12" r="2.2" fill="#b39ddb" ${O}/><circle cx="29" cy="12" r="2.2" fill="#b39ddb" ${O}/>`),
+    abeja: svg(`
+      <ellipse cx="17" cy="16" rx="8" ry="6" fill="#e3f2fd" ${O} transform="rotate(-25 17 16)"/>
+      <ellipse cx="31" cy="16" rx="8" ry="6" fill="#e3f2fd" ${O} transform="rotate(25 31 16)"/>
+      <ellipse cx="24" cy="29" rx="10" ry="13" fill="#fbc02d" ${O}/>
+      <path d="M14.5 25h19M14 31h20M16 37h16" stroke="#3b2f2a" stroke-width="3.2"/>
+      <circle cx="24" cy="14" r="5" fill="#3b2f2a"/><path d="M22 10l-3-5M26 10l3-5" stroke="#3b2f2a" stroke-width="1.6" stroke-linecap="round"/>`),
+    poster: svg(`
+      <rect x="6" y="6" width="22" height="28" rx="1.5" fill="#fff" ${O}/>
+      <rect x="9" y="9" width="16" height="7" fill="#008bd2"/><path d="M9 20h16M9 24h12M9 28h14" stroke="#90a4ae" stroke-width="2"/>
+      <rect x="20" y="14" width="22" height="28" rx="1.5" fill="#fff" ${O}/>
+      <rect x="23" y="17" width="16" height="9" fill="#7cb342"/><path d="M23 30h16M23 34h11M23 38h14" stroke="#90a4ae" stroke-width="2"/>`),
+    tienda: svg(`
+      <rect x="8" y="20" width="32" height="22" rx="2" fill="#fff" ${O}/>
+      <path d="M6 12h36l-2 9H8z" fill="#e30613" ${O}/><path d="M15 12l-1 9M24 12v9M33 12l1 9" stroke="#fff" stroke-width="2"/>
+      <rect x="13" y="27" width="9" height="15" fill="#008bd2" ${O}/><rect x="26" y="27" width="10" height="8" fill="#cfe8fb" ${O}/>`),
+    huevo: svg(`
+      <path d="M8 40c0-6 7-8 16-8s16 2 16 8z" fill="#c8a165" ${O}/>
+      <ellipse cx="18" cy="27" rx="7" ry="9" fill="#f5e6cf" ${O}/><ellipse cx="30" cy="25" rx="7.5" ry="10" fill="#fffaf0" ${O}/>
+      <circle cx="34" cy="10" r="5" fill="#3b2f2a"/><path d="M38 10l4 1-4 2z" fill="#f9a825"/><circle cx="35" cy="9" r="1" fill="#fff"/>`),
+    // Servicios de la jornada
+    banos: svg(`
+      <rect x="5" y="5" width="38" height="38" rx="8" fill="#0277bd"/>
+      <circle cx="16" cy="13" r="3.2" fill="#fff"/><path d="M12 19h8v10h-2v11h-4V29h-2z" fill="#fff"/>
+      <circle cx="32" cy="13" r="3.2" fill="#fff"/><path d="M29 19h6l4 13h-4v8h-6v-8h-4z" fill="#fff"/>`),
+    estacionamiento: svg(`
+      <rect x="5" y="5" width="38" height="38" rx="8" fill="#1565c0"/>
+      <path d="M17 38V11h9a8 8 0 0 1 0 16h-9" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/>`),
+    maquinaria: svg(`
+      <rect x="8" y="16" width="18" height="14" rx="2" fill="#e53935" ${O}/><rect x="11" y="9" width="11" height="9" fill="#cfe8fb" ${O}/>
+      <rect x="26" y="22" width="12" height="8" fill="#e53935" ${O}/><path d="M36 22v-6" stroke="#3b2f2a" stroke-width="2.4"/>
+      <circle cx="16" cy="34" r="8" fill="#37474f" ${O}/><circle cx="16" cy="34" r="3" fill="#b0bec5"/>
+      <circle cx="35" cy="36" r="5" fill="#37474f" ${O}/><circle cx="35" cy="36" r="2" fill="#b0bec5"/>`),
     sello: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 25l8 8 15-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   };
 })();
