@@ -27,10 +27,12 @@ window.CONFIG = {
   },
 
   // Zonas del recorrido (propuesta para revisar con la organización). El color va en el disco de cada estación.
+  // Cronograma del 1/12/2026: laboratorios 1-3, frutales 4, 7 y 8, cultivos 5 y 10, producción animal 6 y 11,
+  // encuentro 9, 12 (pósters) y SUM.
   zonas: {
     frutales:     { nombre: "Frutales",            color: "#2e7d32" },
     laboratorios: { nombre: "Laboratorios",        color: "#00838f" },
-    cultivos:     { nombre: "Cultivos y huerta",   color: "#e65100" },
+    cultivos:     { nombre: "Cultivos",            color: "#e65100" },
     ganaderia:    { nombre: "Producción animal",   color: "#6d4c41" },
     encuentro:    { nombre: "Encuentro y charlas", color: "#8e24aa" },
   },
@@ -49,7 +51,8 @@ window.CONFIG = {
   accesos: { "Sector 2": "Ingreso sector 2" },
 
   // Estación donde se dibujan las podadoras trabajando (su ficha: poda mecánica): van en el lote donde está su marcador.
-  podaMecanica: "e3",
+  // Vacío: el cronograma del 1/12/2026 ya no tiene estación de poda de olivo.
+  podaMecanica: "",
 
   // Pasaporte: la estación se sella al abrir su QR o al pasar a menos de esta distancia (m).
   radioSello: 60,
@@ -86,7 +89,7 @@ window.CONFIG = {
         ["redes_inta", "Redes de INTA"], ["escuela", "Escuela o institución"], ["medios", "Radio, TV o diario"],
         ["conocidos", "Por conocidos"], ["trabajo", "Por mi trabajo"], ["otro", "Otro"] ] },
       { id: "interes", texto: "¿Qué te interesó más?", varias: true, opciones: [
-        ["frutales", "Frutales"], ["laboratorios", "Laboratorios"], ["cultivos", "Cultivos y huerta"],
+        ["frutales", "Frutales"], ["laboratorios", "Laboratorios"], ["cultivos", "Cultivos y aromáticas"],
         ["ganaderia", "Producción animal"], ["charlas", "Charlas"], ["riego", "Riego y agua"] ] },
       { id: "vinculo", texto: "¿Te interesa que INTA te acompañe con capacitación o asistencia técnica?", opciones: [
         ["si", "Sí"], ["ya_trabajo", "Ya trabajo con INTA"], ["no", "Por ahora no"] ] },

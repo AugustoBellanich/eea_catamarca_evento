@@ -73,6 +73,11 @@ NOMBRES = {
     "ingreso secundario":    {"tipo": "servicio", "servicio": "ingreso"},
     "ingreso zona 2":        {"tipo": "servicio", "servicio": "ingreso", "nombre": "Ingreso sector 2"},
     "estacion meteorologica inta": {"tipo": "servicio", "servicio": "clima", "nombre": "Estación meteorológica"},
+    # Servicios de la jornada (KML de Augusto del 1/12/2026)
+    "banos quimicos":        {"tipo": "servicio", "servicio": "banos", "nombre": "Baños químicos"},
+    "banos sum":             {"tipo": "servicio", "servicio": "banos", "nombre": "Baños del SUM"},
+    "estacionamiento":       {"tipo": "servicio", "servicio": "estacionamiento", "nombre": "Estacionamiento"},
+    "empresa. parque maquinarias chelala": {"tipo": "servicio", "servicio": "maquinaria", "nombre": "Parque de maquinarias Chelala (empresa)"},
     # Riego y agua (capa "Riego y agua" del sitio)
     "pozo de agua":          {"tipo": "riego", "servicio": "pozo", "nombre": "Pozo de agua"},
     "tanque australiano":    {"tipo": "riego", "servicio": "tanque", "nombre": "Tanque australiano"},
