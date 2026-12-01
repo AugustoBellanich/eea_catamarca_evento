@@ -206,7 +206,7 @@ solo el número; después número e ícono; de cerca, también el nombre). Los c
 
 El KML vigente es `fuentes/predio-2026-12-01.kml`: el `25c` con las estaciones y servicios del KML que pasó Augusto el 1/12/2026
 (numeración del cronograma: en ese KML la 11 era Pósters y la 12 Apicultura; se tomó el número del cronograma y el punto de cada
-una) más baños, estacionamiento y el parque de maquinarias Chelala. Antes: `fuentes/predio-2026-11-25c.kml` (el `25` es el que exportó Augusto con canales, acequias y cañerías, tal cual; el `25b` es ese reordenado; el `25c` saca el sendero del algodón y pone la estación 12 en el punto de encuentro, junto al ingreso del Sector 2): carpetas (predio, estaciones, lotes por cultivo, edificios, servicios,
+una) más baños, estacionamiento y el parque de maquinarias Chelala, sin el "Ingreso secundario" (norte), que estará cerrado. Antes: `fuentes/predio-2026-11-25c.kml` (el `25` es el que exportó Augusto con canales, acequias y cañerías, tal cual; el `25b` es ese reordenado; el `25c` saca el sendero del algodón y pone la estación 12 en el punto de encuentro, junto al ingreso del Sector 2): carpetas (predio, estaciones, lotes por cultivo, edificios, servicios,
 vías, canales), los colores de cada zona, las correcciones ya aplicadas y, en cada elemento, qué entiende el sitio. Abrirlo en
 Google Earth, agregar lo nuevo y exportar la carpeta completa. Para reordenar en carpetas un KML exportado:
 `python herramientas/kml_editable.py fuentes/archivo.kml fuentes/salida.kml`. El conversor saltea toda carpeta cuyo nombre
