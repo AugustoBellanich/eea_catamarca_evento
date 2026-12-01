@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1a19">
+<meta name="robots" content="noindex, nofollow"><!-- prototipo: quitar cuando se apruebe -->
+<title>Sala de pósters · INTA a Puertas Abiertas · EEA Catamarca</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url(lib/fuentes/nunito-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url(lib/fuentes/nunito-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 900; font-display: swap; src: url(lib/fuentes/nunito-latin-900-normal.woff2) format("woff2"); }
+:root { --marca: #008bd2; --rojo: #e30613; --gris: #3c3c3b; --pared: #2a2724; --placa: #f4ecdc; --alto-barra: 58px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #141312; color: #fff; font-family: "Nunito", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent; }
+button, a { font: inherit; }
+
+/* Barra superior */
+.barra { position: fixed; inset: 0 0 auto; height: calc(var(--alto-barra) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 10px 0;
+  display: flex; align-items: center; gap: 8px; z-index: 20;
+  background: linear-gradient(rgba(10,9,8,.92), rgba(10,9,8,.55)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.volver { display: flex; align-items: center; gap: 4px; padding: 9px 12px 9px 8px; border-radius: 12px; color: #fff; text-decoration: none;
+  font-weight: 800; font-size: .92rem; background: rgba(255,255,255,.1); }
+.titulo { flex: 1; min-width: 0; text-align: center; line-height: 1.1; }
+.titulo b { display: block; font-size: 1rem; font-weight: 900; letter-spacing: .02em; }
+.titulo small { font-size: .74rem; opacity: .7; }
+.boton-icono { width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(255,255,255,.1); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.boton-icono svg { width: 22px; height: 22px; }
+
+/* Sala: pared, zócalo y piso */
+.sala { position: fixed; inset: 0; background:
+  radial-gradient(120% 60% at 50% 0%, #3a3531 0%, var(--pared) 55%, #1d1b19 100%); }
+.sala::before { content: ""; position: absolute; inset: 0 0 18%; opacity: .35;
+  background: repeating-linear-gradient(90deg, transparent 0 119px, rgba(0,0,0,.25) 119px 121px, rgba(255,255,255,.04) 121px 122px); }
+.sala::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%;
+  background: linear-gradient(#11100f, #24211e 8%, #2f2a25 60%, #1a1816); box-shadow: inset 0 6px 0 #0c0b0a, inset 0 8px 18px rgba(0,0,0,.6); }
+
+/* Carrusel */
+.pista { position: fixed; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none;
+  z-index: 2; overscroll-behavior-x: contain; }
+.pista::-webkit-scrollbar { display: none; }
+.cuadro { flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: calc(var(--alto-barra) + env(safe-area-inset-top) + 26px) 18px 0; perspective: 1200px; }
+.foco { position: absolute; top: calc(var(--alto-barra) + env(safe-area-inset-top) - 30px); left: 50%; width: 140%; height: 85%;
+  transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(40% 55% at 50% 40%, rgba(255,236,200,.24), rgba(255,236,200,.08) 55%, transparent 75%); }
+.lampara { position: absolute; top: calc(var(--alto-barra) + env(safe-area-inset-top) - 2px); left: 50%; width: 70px; height: 10px; margin-left: -35px;
+  border-radius: 0 0 40px 40px; background: linear-gradient(#55504a, #2a2724); box-shadow: 0 6px 18px rgba(255,230,180,.35); }
+.marco { position: relative; transform-style: preserve-3d; transition: transform .2s ease-out; cursor: zoom-in;
+  height: var(--alto-poster); aspect-ratio: var(--prop); max-width: calc(100vw - 56px);
+  padding: 2.4%; background: #fdfcf8; border: 6px solid #1b1714; border-radius: 3px;
+  box-shadow: 0 2px 0 #3b332c inset, 0 30px 50px rgba(0,0,0,.6), 0 10px 18px rgba(0,0,0,.45); }
+.marco img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff center / contain no-repeat; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.marco::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.16), transparent 30%, transparent 70%, rgba(0,0,0,.1)); }
+.reflejo { width: min(70%, 320px); height: 30px; margin-top: 6px; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.55), transparent 70%); }
+
+/* Placa del museo */
+.placa { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 64px); transform: translateX(-50%);
+  width: min(calc(100vw - 28px), 460px); color: #2b2621; background: linear-gradient(#f8f2e6, var(--placa)); border-radius: 6px;
+  padding: 12px 14px 12px; box-shadow: 0 12px 30px rgba(0,0,0,.5), inset 0 0 0 1px rgba(0,0,0,.08); }
+.placa-num { margin: 0 0 3px; font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #8b7b63; }
+.placa-num span { color: var(--rojo); }
+.placa h2 { margin: 0; font-size: 1.02rem; line-height: 1.22; font-weight: 900; }
+.placa p.autores { margin: 4px 0 0; font-size: .8rem; line-height: 1.3; color: #5b5146; }
+.placa-botones { display: flex; gap: 6px; margin-top: 10px; }
+.placa-botones button, .placa-botones a { flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 10px; border: 0; font-weight: 900; font-size: .86rem; text-decoration: none; cursor: pointer; }
+.ampliar { background: #2b2621; color: #fff; }
+.ir-estacion { background: #fff; color: var(--marca); box-shadow: inset 0 0 0 2px var(--marca); }
+
+/* Navegación inferior */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; height: calc(56px + env(safe-area-inset-bottom)); padding: 0 12px env(safe-area-inset-bottom);
+  display: flex; align-items: center; gap: 10px; }
+.flecha { width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.3rem; font-weight: 900; cursor: pointer; }
+.flecha:disabled { opacity: .3; }
+.puntos { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.puntos button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(255,255,255,.3); cursor: pointer; transition: width .2s; }
+.puntos button.activo { width: 22px; background: #fff; }
+
+/* Entrada a la sala */
+.entrada { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; text-align: center;
+  background: radial-gradient(circle at 50% 35%, rgba(40,36,32,.92), rgba(10,9,8,.97)); transition: opacity .4s; }
+.entrada.fuera { opacity: 0; pointer-events: none; }
+.entrada[hidden] { display: none; }
+.entrada h1 { margin: 10px 0 6px; font-size: 1.6rem; font-weight: 900; }
+.entrada p { margin: 0 auto 18px; max-width: 320px; line-height: 1.45; opacity: .85; }
+.entrada .sello { width: 82px; height: 82px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center;
+  background: var(--marca); box-shadow: 0 0 0 6px rgba(0,139,210,.25), 0 10px 30px rgba(0,0,0,.5); }
+.entrada .sello svg { width: 50px; height: 50px; }
+.entrada button { min-height: 50px; padding: 0 26px; border-radius: 14px; border: 0; background: #fff; color: #1b1714; font-weight: 900; font-size: 1.02rem; cursor: pointer; }
+.mano { display: block; margin: 18px auto 0; font-size: .85rem; opacity: .7; }
+.mano::before { content: "👆"; display: inline-block; margin-right: 6px; animation: deslizar 1.6s ease-in-out infinite; }
+@keyframes deslizar { 0%, 100% { transform: translateX(10px); } 50% { transform: translateX(-10px); } }
+
+/* Vista de todos los pósters */
+.todos { position: fixed; inset: 0; z-index: 15; overflow-y: auto; padding: calc(var(--alto-barra) + env(safe-area-inset-top) + 14px) 14px 30px;
+  background: rgba(20,19,18,.97); }
+.todos[hidden] { display: none; }
+.todos h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+.grilla button { border: 0; padding: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.grilla img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: top; border: 4px solid #fdfcf8; border-radius: 3px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.5); background: #fff; }
+.grilla span { display: block; margin-top: 6px; font-size: .78rem; line-height: 1.25; font-weight: 700; opacity: .9; }
+.grilla small { display: block; color: #bfae92; font-size: .68rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+
+/* Visor ampliado: pellizcar o doble toque para acercar */
+.visor { position: fixed; inset: 0; z-index: 40; background: #0b0a0a; touch-action: none; overflow: hidden; }
+.visor[hidden] { display: none; }
+.visor img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; will-change: transform; }
+.visor-cerrar { position: absolute; top: calc(env(safe-area-inset-top) + 10px); right: 10px; z-index: 2; width: 46px; height: 46px; border-radius: 50%;
+  border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.6rem; cursor: pointer; }
+.visor-ayuda { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px); transform: translateX(-50%); z-index: 2;
+  padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .82rem; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+@media (prefers-reduced-motion: reduce) { .marco { transition: none; } .mano::before { animation: none; } }
+@media (min-width: 900px) { .placa { left: auto; right: 4vw; bottom: 50%; transform: translateY(50%); width: 300px; } }
+</style>
+</head>
+<body>
+<div class="sala" aria-hidden="true"></div>
+
+<header class="barra">
+  <a class="volver" href="index.html#e12" aria-label="Volver al mapa"><span aria-hidden="true">‹</span> Mapa</a>
+  <div class="titulo"><b>Sala de pósters</b><small>Trabajos INTA 2023–2026 · Estación 12</small></div>
+  <button type="button" class="boton-icono" id="btn-todos" aria-label="Ver todos los pósters" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<main class="pista" id="pista" aria-roledescription="carrusel" aria-label="Pósters"></main>
+
+<nav class="nav" aria-label="Recorrer la sala">
+  <button type="button" class="flecha" id="anterior" aria-label="Póster anterior">‹</button>
+  <div class="puntos" id="puntos"></div>
+  <button type="button" class="flecha" id="siguiente" aria-label="Póster siguiente">›</button>
+</nav>
+
+<section class="todos" id="todos" hidden aria-label="Todos los pósters">
+  <h2>Todos los pósters</h2>
+  <div class="grilla" id="grilla"></div>
+</section>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Póster ampliado">
+  <button type="button" class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+  <img id="visor-img" alt="">
+  <p class="visor-ayuda" id="visor-ayuda">Pellizcá o tocá dos veces para acercar</p>
+</div>
+
+<section class="entrada" id="entrada">
+  <div>
+    <div class="sello"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="20" height="26" rx="1.5" fill="#fff"/><rect x="12" y="10" width="14" height="6" fill="#e30613"/><path d="M12 20h14M12 24h10M12 28h12" stroke="#008bd2" stroke-width="2"/><rect x="21" y="15" width="20" height="26" rx="1.5" fill="#fdfcf8" stroke="#1b1714" stroke-width="1.5"/><rect x="24" y="18" width="14" height="8" fill="#7cb342"/><path d="M24 30h14M24 34h9" stroke="#90a4ae" stroke-width="2"/></svg></div>
+    <h1>Sala de pósters</h1>
+    <p>Recorré los trabajos de investigación de la EEA Catamarca, uno por uno, como en la muestra. Tocá un póster para acercarlo y leerlo.</p>
+    <button type="button" id="entrar">Entrar a la sala</button>
+    <span class="mano">Deslizá para pasar de póster</span>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="metricas.js"></script>
+<script src="datos/estaciones.js"></script>
+<script src="datos/posters.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const P = window.POSTERS || [];
+  const EST = (window.ESTACIONES && window.ESTACIONES.estaciones) || [];
+  const medir = (e, d) => { if (window.Metricas) Metricas.evento(e, d); };
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const img = (p) => `img/posters/${p.id}.jpg`, mini = (p) => `img/posters/${p.id}-mini.jpg`;
+  const PROP = { "necesidades-hidricas-almendro": "2 / 3" }; // la mayoría es 100 × 120 cm; este es más alto
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  const pista = $("#pista");
+  pista.innerHTML = P.map((p, i) => {
+    const e = EST.find((x) => x.id === p.estacion);
+    return `<section class="cuadro" id="p-${esc(p.id)}" aria-roledescription="póster" aria-label="${i + 1} de ${P.length}: ${esc(p.titulo)}">
+      <div class="foco"></div><div class="lampara"></div>
+      <figure class="marco" style="--prop:${PROP[p.id] || "5 / 6"};margin:0" data-ampliar="${i}" role="button" tabindex="0" aria-label="Ampliar ${esc(p.titulo)}">
+        <img src="${i < 2 ? img(p) : ""}" data-src="${img(p)}" alt="Póster: ${esc(p.titulo)}" style="background-image:url(${mini(p)})" decoding="async">
+      </figure>
+      <div class="reflejo"></div>
+      <div class="placa">
+        <p class="placa-num">Nº ${i + 1} · <span>${esc(p.area)}</span></p>
+        <h2>${esc(p.titulo)}</h2>
+        ${p.autores ? `<p class="autores">${esc(p.autores)}</p>` : ""}
+        <div class="placa-botones">
+          <button type="button" class="ampliar" data-ampliar="${i}">🔍 Acercar</button>
+          ${e ? `<a class="ir-estacion" href="index.html#${esc(e.id)}">📍 ${e.numero ? "Estación " + esc(e.numero) : esc(e.corto)}</a>` : ""}
+        </div>
+      </div>
+    </section>`;
+  }).join("");
+  $("#puntos").innerHTML = P.map((p, i) => `<button type="button" aria-label="Ir al póster ${i + 1}" data-ir="${i}"></button>`).join("");
+  $("#grilla").innerHTML = P.map((p, i) => `<button type="button" data-ir="${i}"><img src="${mini(p)}" alt="" loading="lazy"><small>${esc(p.area)}</small><span>${esc(p.titulo)}</span></button>`).join("");
+
+  const cuadros = Array.from(pista.children);
+  // Alto del póster: lo que queda entre la barra y la placa más alta, dejando pared a la vista arriba y abajo.
+  function medidas() {
+    const placa = innerWidth >= 900 ? 0 : Math.max(...cuadros.map((c) => c.querySelector(".placa").offsetHeight));
+    document.documentElement.style.setProperty("--alto-poster", Math.max(200, innerHeight - 58 - placa - 56 - 70) + "px");
+  }
+  medidas(); addEventListener("resize", medidas);
+  let actual = -1;
+  const ir = (i, suave = true) => { i = Math.max(0, Math.min(P.length - 1, i)); pista.scrollTo({ left: i * pista.clientWidth, behavior: suave && !reducir ? "smooth" : "auto" }); };
+  function cargarCerca(i) { [i - 1, i, i + 1, i + 2].forEach((k) => { const im = cuadros[k] && cuadros[k].querySelector("img"); if (im && !im.getAttribute("src")) im.src = im.dataset.src; }); }
+  function alMover() {
+    const w = pista.clientWidth, x = pista.scrollLeft;
+    cuadros.forEach((c, k) => { // efecto de galería: el póster que se va gira y se aleja un poco
+      const d = Math.max(-1, Math.min(1, (k * w - x) / w));
+      if (!reducir) c.querySelector(".marco").style.transform = `rotateY(${d * -14}deg) scale(${1 - Math.abs(d) * .12})`;
+      c.querySelector(".placa").style.opacity = 1 - Math.abs(d) * 1.6;
+    });
+    const i = Math.round(x / w);
+    if (i !== actual && i >= 0 && i < P.length) {
+      actual = i; cargarCerca(i);
+      document.querySelectorAll("#puntos button").forEach((b, k) => b.classList.toggle("activo", k === i));
+      $("#anterior").disabled = i === 0; $("#siguiente").disabled = i === P.length - 1;
+      history.replaceState(null, "", "#p-" + P[i].id);
+      medir("poster", P[i].id);
+    }
+  }
+  pista.addEventListener("scroll", () => requestAnimationFrame(alMover), { passive: true });
+  addEventListener("resize", () => ir(actual, false));
+  $("#anterior").addEventListener("click", () => ir(actual - 1));
+  $("#siguiente").addEventListener("click", () => ir(actual + 1));
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-ir]"); if (b) { cerrarTodos(); ir(+b.dataset.ir, !b.closest("#grilla")); }
+    const a = ev.target.closest("[data-ampliar]"); if (a) ampliar(+a.dataset.ampliar);
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (!$("#visor").hidden) { if (ev.key === "Escape") cerrarVisor(); return; }
+    if (ev.key === "ArrowRight") ir(actual + 1); if (ev.key === "ArrowLeft") ir(actual - 1);
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches(".marco")) { ev.preventDefault(); ampliar(+ev.target.dataset.ampliar); }
+  });
+
+  // Todos los pósters
+  const cerrarTodos = () => { $("#todos").hidden = true; $("#btn-todos").setAttribute("aria-expanded", "false"); };
+  $("#btn-todos").addEventListener("click", () => { const h = !$("#todos").hidden; $("#todos").hidden = h; $("#btn-todos").setAttribute("aria-expanded", String(!h)); });
+
+  // Entrada (una vez por sesión del navegador)
+  const entrar = () => { $("#entrada").classList.add("fuera"); setTimeout(() => ($("#entrada").hidden = true), 400); try { sessionStorage.setItem("pa70-sala", "1"); } catch (_) {} };
+  $("#entrar").addEventListener("click", entrar);
+  let vista = false; try { vista = sessionStorage.getItem("pa70-sala"); } catch (_) {}
+  if (vista || location.hash.startsWith("#p-")) $("#entrada").hidden = true;
+
+  // Visor ampliado con pellizco, arrastre y doble toque
+  const visor = $("#visor"), vimg = $("#visor-img");
+  let esc0 = 1, s = 1, tx = 0, ty = 0;
+  const aplicar = () => { vimg.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; };
+  function limitar() {
+    const w = vimg.naturalWidth * s, h = vimg.naturalHeight * s, W = innerWidth, H = innerHeight;
+    tx = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, tx));
+    ty = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, ty));
+  }
+  function encajar() { esc0 = Math.min(innerWidth / vimg.naturalWidth, innerHeight / vimg.naturalHeight); s = esc0; tx = ty = 0; limitar(); aplicar(); }
+  function zoomEn(px, py, nuevo) { nuevo = Math.max(esc0, Math.min(esc0 * 6, nuevo)); tx = px - (px - tx) * (nuevo / s); ty = py - (py - ty) * (nuevo / s); s = nuevo; limitar(); aplicar(); }
+  function ampliar(i) {
+    const p = P[i]; if (!p) return;
+    medir("poster_ampliar", p.id);
+    vimg.alt = "Póster: " + p.titulo; visor.hidden = false; $("#visor-ayuda").style.opacity = 1;
+    setTimeout(() => ($("#visor-ayuda").style.opacity = 0), 2600);
+    vimg.onload = encajar; vimg.src = img(p); if (vimg.complete && vimg.naturalWidth) encajar();
+    $("#visor-cerrar").focus();
+  }
+  function cerrarVisor() { visor.hidden = true; const m = cuadros[actual] && cuadros[actual].querySelector(".marco"); if (m) m.focus({ preventScroll: true }); }
+  $("#visor-cerrar").addEventListener("click", cerrarVisor);
+  addEventListener("resize", () => { if (!visor.hidden) encajar(); });
+  const punteros = new Map(); let ultimoToque = 0, dist0 = 0, s0 = 1, medio0 = null;
+  visor.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest("button")) return;
+    visor.setPointerCapture(ev.pointerId); punteros.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (punteros.size === 2) { const [a, b] = [...punteros.values()]; dist0 = Math.hypot(a.x - b.x, a.y - b.y); s0 = s; medio0 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+    if (punteros.size === 1) { const t = Date.now(); if (t - ultimoToque < 300) zoomEn(ev.clientX, ev.clientY, s > esc0 * 1.4 ? esc0 : esc0 * 2.6); ultimoToque = t; }
+  });
+  visor.addEventListener("pointermove", (ev) => {
+    if (!punteros.has(ev.pointerId)) return;
+    const prev = punteros.get(ev.pointerId); punteros.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (punteros.size === 2) { const [a, b] = [...punteros.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; tx += m.x - medio0.x; ty += m.y - medio0.y; medio0 = m; zoomEn(m.x, m.y, s0 * d / dist0); }
+    else { tx += ev.clientX - prev.x; ty += ev.clientY - prev.y; limitar(); aplicar(); }
+  });
+  const soltar = (ev) => punteros.delete(ev.pointerId);
+  visor.addEventListener("pointerup", soltar); visor.addEventListener("pointercancel", soltar);
+  visor.addEventListener("wheel", (ev) => { ev.preventDefault(); zoomEn(ev.clientX, ev.clientY, s * (ev.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+
+  // Arranque: póster del enlace (#p-…) o el primero
+  medir("posters");
+  const desde = P.findIndex((p) => "#p-" + p.id === location.hash);
+  requestAnimationFrame(() => { ir(desde > 0 ? desde : 0, false); alMover(); });
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
