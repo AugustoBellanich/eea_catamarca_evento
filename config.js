@@ -64,6 +64,18 @@ window.CONFIG = {
     url: "https://www.robertochelala.com.ar/",
   },
 
+  // Fichas de servicios del predio: se abren al tocar su símbolo en el mapa.
+  fichasServicio: {
+    clima: {
+      rotulo: "Servicio del predio",
+      titulo: "Estación meteorológica automática",
+      subtitulo: "NIMBUS THP · INTA EEA Catamarca",
+      datos: [["Ubicación", "Sumalao, departamento Valle Viejo, Catamarca"]],
+      texto: "Sus registros meteorológicos se pueden consultar en línea en SIGA, del INTA: entrá y elegí la estación «Sumalao – EEA Catamarca».",
+      enlaces: [{ texto: "Consultar los registros en SIGA", url: "https://siga.inta.gob.ar/#/" }],
+    },
+  },
+
   // Pasaporte: la estación se sella al abrir su QR o al pasar a menos de esta distancia (m).
   radioSello: 60,
 

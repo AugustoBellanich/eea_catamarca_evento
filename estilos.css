@@ -686,3 +686,15 @@ body { background: #eee5c8; }
 .ficha-figura .ficha-foto { display: block; width: 100%; aspect-ratio: 1200 / 520; object-fit: cover; border-radius: 14px; margin: 0;
   box-shadow: 0 6px 18px rgba(0,0,0,.18); background: #1d2a3a; }
 .ficha-figura figcaption { margin-top: 5px; font-size: .74rem; color: var(--texto-2); line-height: 1.3; }
+.serv-clima { --sc: #00838f; }
+.fserv-cab { display: flex; gap: 14px; align-items: center; text-align: left; margin-bottom: 12px; }
+.fserv-cab .sponsor-rotulo { margin: 0 0 2px; }
+.fserv-cab h2 { margin: 0; font-size: 1.2rem; }
+.fserv-sub { margin: 2px 0 0; font-weight: 800; color: #00838f; font-size: .9rem; }
+.fserv-icono { flex: none; width: 64px; height: 64px; border-radius: 18px; background: #e0f2f1; display: grid; place-items: center; }
+.fserv-icono svg { width: 48px; height: 48px; }
+.fserv-datos { text-align: left; margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: #f5f7f8; }
+.fserv-datos dt { font-size: .72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-2); }
+.fserv-datos dd { margin: 2px 0 6px; }
+.fserv-texto { text-align: left; line-height: 1.45; margin: 0 0 14px; }
+.fserv-enlace { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900; background: #00838f; border-color: #00838f; color: #fff; }

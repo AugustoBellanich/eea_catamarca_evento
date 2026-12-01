@@ -627,6 +627,15 @@
     banos: { texto: "Baños" },
     estacionamiento: { texto: "Estacionamiento" },
     maquinaria: { texto: "Chelala", cerca: "Maquinarias Chelala" },
+    clima: { texto: "Meteorología", cerca: "Estación meteorológica" },
+  };
+  // Qué pasa al tocar un servicio destacado: la empresa abre su tarjeta; los que tienen ficha en config.js
+  // (fichasServicio), la suya; el resto muestra su nombre.
+  const tocarServicio = (f) => {
+    const sv = f.properties.servicio;
+    if (sv === "maquinaria") return abrirSponsor();
+    if ((C.fichasServicio || {})[sv]) return abrirFichaServicio(sv);
+    cartelito(f.properties.nombre);
   };
   // Ingresos y otros servicios: desde el nivel medio.
   function dibujarServicios() {
@@ -657,7 +666,7 @@
         puestos.push(caja(ok[0], ok[1], texto));
         L.marker(centro(f), { keyboard: false, zIndexOffset: 500, icon: L.divIcon({ className: "icono-libre", iconSize: [40, 40], iconAnchor: [20 - ok[0], 20 - ok[1]],
           html: `<div class="serv-dest serv-${esc(f.properties.servicio)}" title="${esc(f.properties.nombre)}"><span class="serv-dest-icono">${ICON[f.properties.servicio] || ""}</span>${texto ? `<span class="serv-dest-texto">${esc(texto)}</span>` : ""}</div>` }) })
-          .on("click", () => (f.properties.servicio === "maquinaria" ? abrirSponsor() : cartelito(f.properties.nombre))).addTo(capaServicios);
+          .on("click", () => tocarServicio(f)).addTo(capaServicios);
       });
       geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && !DESTACADOS[f.properties.servicio]).forEach((f) => {
         L.marker(centro(f), { keyboard: false, icon: L.divIcon({ className: "icono-libre", iconSize: [26, 26], iconAnchor: [13, 13],
@@ -907,6 +916,20 @@
       ${sp.texto ? `<p class="nota">${esc(sp.texto)}</p>` : ""}
       ${sp.url ? `<a class="boton-ancho sponsor-web" href="${esc(sp.url)}" target="_blank" rel="noopener" data-enlace="sponsor">Visitar la página ↗</a>` : ""}`;
     const a = $("#sponsor-contenido .sponsor-web"); if (a) a.addEventListener("click", () => medir("enlace", "sponsor|" + (sp.id || "")));
+    mostrar("#sponsor");
+  }
+
+  // ---------- Ficha de un servicio del predio (por ejemplo, la estación meteorológica) ----------
+  function abrirFichaServicio(sv) {
+    const fs = (C.fichasServicio || {})[sv]; if (!fs) return;
+    medir("servicio_ficha", sv);
+    $("#sponsor-contenido").innerHTML = `
+      <div class="fserv-cab"><span class="fserv-icono">${ICON[sv] || ""}</span>
+        <div><p class="sponsor-rotulo">${esc(fs.rotulo || "En el predio")}</p><h2>${esc(fs.titulo)}</h2>${fs.subtitulo ? `<p class="fserv-sub">${esc(fs.subtitulo)}</p>` : ""}</div></div>
+      ${(fs.datos || []).length ? `<dl class="fserv-datos">${fs.datos.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+      ${fs.texto ? `<p class="fserv-texto">${esc(fs.texto)}</p>` : ""}
+      ${(fs.enlaces || []).map((l) => `<a class="boton-ancho fserv-enlace" href="${esc(l.url)}" target="_blank" rel="noopener" data-e="${esc(l.texto)}">${esc(l.texto)} ↗</a>`).join("")}`;
+    $("#sponsor-contenido").querySelectorAll("[data-e]").forEach((a) => a.addEventListener("click", () => medir("enlace", sv + "|" + a.dataset.e)));
     mostrar("#sponsor");
   }
 
