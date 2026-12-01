@@ -21,8 +21,8 @@ window.ESTACIONES = {
     "aceites-analisis"
    ],
    "enlaces": [],
-   "foto": "img/estaciones/e1.jpg",
-   "foto_pie": "Esquema: póster «Defectos sensoriales en el proceso de extracción del aceite de oliva virgen»"
+   "foto": "img/estaciones/e1.svg",
+   "foto_pie": null
   },
   {
    "id": "e2",
@@ -45,7 +45,7 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": "img/estaciones/e2.jpg",
+   "foto": "img/estaciones/e2.svg",
    "foto_pie": null
   },
   {
@@ -66,7 +66,7 @@ window.ESTACIONES = {
     "suelo"
    ],
    "enlaces": [],
-   "foto": "img/estaciones/e3.jpg",
+   "foto": "img/estaciones/e3.svg",
    "foto_pie": null
   },
   {
@@ -85,7 +85,7 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": "img/estaciones/e4.jpg",
+   "foto": "img/estaciones/e4.svg",
    "foto_pie": null
   },
   {
@@ -111,7 +111,7 @@ window.ESTACIONES = {
     "semillas"
    ],
    "enlaces": [],
-   "foto": "img/estaciones/e5.jpg",
+   "foto": "img/estaciones/e5.svg",
    "foto_pie": null
   },
   {
@@ -134,8 +134,8 @@ window.ESTACIONES = {
     "sanidad-animal"
    ],
    "enlaces": [],
-   "foto": "img/estaciones/e6.jpg",
-   "foto_pie": "Foto: póster «Pequeños rumiantes», Campo Anexo Santa Cruz"
+   "foto": "img/estaciones/e6.svg",
+   "foto_pie": null
   },
   {
    "id": "e7",
@@ -157,7 +157,7 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": "img/estaciones/e7.jpg",
+   "foto": "img/estaciones/e7.svg",
    "foto_pie": null
   },
   {
@@ -188,8 +188,8 @@ window.ESTACIONES = {
      "url": "https://sensor.augustobellanich.workers.dev/"
     }
    ],
-   "foto": "img/estaciones/e8.jpg",
-   "foto_pie": "Foto: PROYECTO SENSOR, Laboratorio AGTECH"
+   "foto": "img/estaciones/e8.svg",
+   "foto_pie": null
   },
   {
    "id": "e9",
@@ -211,7 +211,7 @@ window.ESTACIONES = {
    "lugar": "Galería del Centro Regional",
    "intea": [],
    "enlaces": [],
-   "foto": "img/estaciones/e9.jpg",
+   "foto": "img/estaciones/e9.svg",
    "foto_pie": null
   },
   {
@@ -234,7 +234,7 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": "img/estaciones/e10.jpg",
+   "foto": "img/estaciones/e10.svg",
    "foto_pie": null
   },
   {
@@ -257,7 +257,7 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": "img/estaciones/e11.jpg",
+   "foto": "img/estaciones/e11.svg",
    "foto_pie": null
   },
   {
@@ -282,7 +282,7 @@ window.ESTACIONES = {
      "destacado": true
     }
    ],
-   "foto": "img/estaciones/e12.jpg",
+   "foto": "img/estaciones/e12.svg",
    "foto_pie": null
   },
   {
@@ -296,14 +296,15 @@ window.ESTACIONES = {
    "resumen": "Presentaciones técnicas y análisis económicos rotativos sobre sistemas productivos locales, de 9:45 a 18:00.",
    "descripcion": "Sistemas productivos, alternativas y análisis de costos: vid, producción animal, membrillo, alfalfa, INTI y SENASA. Membrillo: arraigo, desafíos organizacionales y económicos, valorización y nuevos productos. Los horarios de cada charla están en la Agenda.",
    "destacados": [
-    "Baños y agua (dispenser) en el SUM"
+    "Agua (dispenser) en el SUM",
+    "Baños del SUM para quienes están en las charlas; para el resto, baños químicos del predio"
    ],
    "profesionales": null,
    "vinculos": null,
    "lugar": "Salón de usos múltiples",
    "intea": [],
    "enlaces": [],
-   "foto": "img/estaciones/sum.jpg",
+   "foto": "img/estaciones/sum.svg",
    "foto_pie": null
   }
  ]
