@@ -21,7 +21,8 @@ window.ESTACIONES = {
     "aceites-analisis"
    ],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e1.jpg",
+   "foto_pie": "Esquema: póster «Defectos sensoriales en el proceso de extracción del aceite de oliva virgen»"
   },
   {
    "id": "e2",
@@ -44,7 +45,8 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e2.jpg",
+   "foto_pie": null
   },
   {
    "id": "e3",
@@ -64,7 +66,8 @@ window.ESTACIONES = {
     "suelo"
    ],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e3.jpg",
+   "foto_pie": null
   },
   {
    "id": "e4",
@@ -82,7 +85,8 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e4.jpg",
+   "foto_pie": null
   },
   {
    "id": "e5",
@@ -107,7 +111,8 @@ window.ESTACIONES = {
     "semillas"
    ],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e5.jpg",
+   "foto_pie": null
   },
   {
    "id": "e6",
@@ -129,7 +134,8 @@ window.ESTACIONES = {
     "sanidad-animal"
    ],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e6.jpg",
+   "foto_pie": "Foto: póster «Pequeños rumiantes», Campo Anexo Santa Cruz"
   },
   {
    "id": "e7",
@@ -151,7 +157,8 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e7.jpg",
+   "foto_pie": null
   },
   {
    "id": "e8",
@@ -181,7 +188,8 @@ window.ESTACIONES = {
      "url": "https://sensor.augustobellanich.workers.dev/"
     }
    ],
-   "foto": null
+   "foto": "img/estaciones/e8.jpg",
+   "foto_pie": "Foto: PROYECTO SENSOR, Laboratorio AGTECH"
   },
   {
    "id": "e9",
@@ -203,7 +211,8 @@ window.ESTACIONES = {
    "lugar": "Galería del Centro Regional",
    "intea": [],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e9.jpg",
+   "foto_pie": null
   },
   {
    "id": "e10",
@@ -225,7 +234,8 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e10.jpg",
+   "foto_pie": null
   },
   {
    "id": "e11",
@@ -247,7 +257,8 @@ window.ESTACIONES = {
    "lugar": null,
    "intea": [],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/e11.jpg",
+   "foto_pie": null
   },
   {
    "id": "e12",
@@ -271,7 +282,8 @@ window.ESTACIONES = {
      "destacado": true
     }
    ],
-   "foto": null
+   "foto": "img/estaciones/e12.jpg",
+   "foto_pie": null
   },
   {
    "id": "sum",
@@ -291,7 +303,8 @@ window.ESTACIONES = {
    "lugar": "Salón de usos múltiples",
    "intea": [],
    "enlaces": [],
-   "foto": null
+   "foto": "img/estaciones/sum.jpg",
+   "foto_pie": null
   }
  ]
 };
