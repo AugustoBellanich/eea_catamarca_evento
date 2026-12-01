@@ -1,5 +1,5 @@
 // Guarda el sitio, los datos y las teselas vistas para usarlo con poca señal.
-const VERSION = "pa70-v48";
+const VERSION = "pa70-v49";
 const BASE = ["./", "index.html", "estilos.css", "app.js", "metricas.js", "arboles.js", "config.js", "manifest.webmanifest",
   "iconos.js", "lib/leaflet.js", "lib/leaflet.css", "img/icono.svg", "img/logo-inta70-blanco-izquierda.png", "img/logo-inta70-color-izquierda.png", "datos/estaciones.js", "datos/mapa.js", "datos/agenda.js", "datos/servicios.js", "img/sponsors/chelala.svg", "img/estaciones/e1.jpg", "img/estaciones/e10.jpg", "img/estaciones/e11.jpg", "img/estaciones/e12.jpg", "img/estaciones/e2.jpg", "img/estaciones/e3.jpg", "img/estaciones/e4.jpg", "img/estaciones/e5.jpg", "img/estaciones/e6.jpg", "img/estaciones/e7.jpg", "img/estaciones/e8.jpg", "img/estaciones/e9.jpg", "img/estaciones/sum.jpg", "datos/posters.js", "posters.html", "datos/provisorios.js", "lib/fuentes/nunito-latin-400-normal.woff2", "lib/fuentes/nunito-latin-700-normal.woff2", "lib/fuentes/nunito-latin-800-normal.woff2", "lib/fuentes/nunito-latin-900-normal.woff2"];
 

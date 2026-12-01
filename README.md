@@ -21,8 +21,12 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
   Se abre directo con `#e1` … `#e12` y `#sum` (charlas del SUM): para los QR de cada parada.
 - **Servicios** (quinta pestaña): las líneas de negocio de la EEA vía INTEA, como una vidriera por área (laboratorios,
   agricultura, producción animal, tecnología), con lo que incluye cada una, el correo del responsable y "Ver en el mapa".
-- **Sala de pósters** (`posters.html`, desde la ficha de la estación 12): los pósters uno por uno, como en una muestra,
-  con placa de título y autores, para acercar con dos dedos y con acceso a la estación relacionada.
+- **Sala de pósters** (`posters.html`, desde la ficha de la estación 12): pared de galería con luz sobre el póster del
+  frente, placa de museo (área, título, autores), filtros por área, visita guiada que pasa sola, marca de "visto" y avance
+  del recorrido, vista de todos, compartir, y visor para leer en alta resolución (`img/posters/*-hd.jpg`) con pellizco,
+  doble toque y deslizar para cambiar de póster.
+- **Fichas de servicios del predio** (`config.js`, `fichasServicio`): hoy la estación meteorológica (NIMBUS THP), con el
+  enlace a SIGA para consultar sus registros.
 - **Entrada**: se ve el campo completo y enseguida se acerca lo más posible sin dejar afuera ninguna estación.
 - **Servicios destacados en el mapa**: baños, estacionamiento y el parque de maquinarias Chelala van grandes y a color (se
   corren solos para no taparse); el tractor abre la tarjeta de la empresa con su logo y su página (`config.js`, `sponsor`).
