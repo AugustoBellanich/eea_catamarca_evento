@@ -564,3 +564,94 @@ body { background: #eee5c8; }
   font-size: .92rem; cursor: pointer; }
 #encuesta-form .opcion input:checked + span { border-color: var(--marca); background: var(--marca); color: #fff; }
 #encuesta-form .opcion input:focus-visible + span { outline: 3px solid #ffb300; outline-offset: 2px; }
+
+/* ===== Cinco pestañas (Mapa, Agenda, Pasaporte, Foto 70, Servicios) ===== */
+.pestanas { grid-template-columns: repeat(5, 1fr); }
+.pestanas button { font-size: .72rem; padding-left: 0; padding-right: 0; }
+.barra .campana + .campana { margin-left: -2px; }
+#btn-ayuda svg { width: 25px; height: 25px; }
+
+/* ===== Ficha unificada: qué vas a ver · ilustración · sobre la estación ===== */
+.ficha-rotulo { margin: 0 0 4px; font-size: .74rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--marca); }
+.ficha-ver { margin: 2px 0 12px; padding: 12px 14px; border-radius: 14px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04), inset 0 0 0 1px rgba(0,139,210,.18); }
+.ficha-resumen { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.4; color: var(--texto); }
+.ficha-escena { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 12px; background: #f4efe2;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.ficha-bloque { margin-bottom: 6px; }
+.ficha-texto { margin: 0 0 8px; line-height: 1.5; }
+.ficha-sin-datos { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: #f3f4f6; color: var(--texto-2); font-size: .92rem; font-style: italic; }
+.ficha-destacados { list-style: none; padding: 0; margin: 6px 0 4px; display: grid; gap: 6px; }
+.ficha-destacados li { position: relative; padding: 8px 10px 8px 32px; border-radius: 10px; background: rgba(0,139,210,.07); font-size: .93rem; line-height: 1.35; }
+.ficha-destacados li::before { content: ""; position: absolute; left: 11px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: var(--marca); box-shadow: 0 0 0 3px rgba(0,139,210,.2); }
+.ficha-personas { margin: 10px 0 8px; }
+.ficha-servicios { margin: 14px 0 6px; }
+.ficha-serv { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; margin-bottom: 6px; padding: 6px 12px 6px 6px;
+  border: 0; border-radius: 14px; background: linear-gradient(90deg, #fff5f5, #fff); box-shadow: inset 0 0 0 1px rgba(227,6,19,.18);
+  text-align: left; font: inherit; font-weight: 700; color: var(--texto); cursor: pointer; }
+.ficha-serv .mini-disco { --c: var(--rojo-inta); }
+.ficha-serv span:nth-child(2) { flex: 1; }
+.ficha-serv span:last-child { font-size: 1.5rem; color: var(--rojo-inta); }
+.enlaces-arriba { margin: 0 0 12px; }
+.enlace-destacado { flex: 1; text-align: center; padding: 14px; font-size: 1.02rem; color: #fff; border-radius: 14px;
+  background: linear-gradient(135deg, #1d2a3a, #3c3c3b); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.enlace-destacado::before { content: "🖼 "; }
+
+/* ===== Servicios INTA (tienda de líneas de negocio) ===== */
+.serv-intro { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; margin-bottom: 10px;
+  background: linear-gradient(135deg, rgba(227,6,19,.08), rgba(0,139,210,.08)); font-size: .9rem; line-height: 1.4; }
+.serv-intro p { margin: 0; }
+.serv-intro a { color: var(--marca); font-weight: 800; white-space: nowrap; }
+.serv-intro-icono { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.serv-intro-icono svg { width: 38px; height: 38px; }
+.serv-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; position: sticky; top: -18px; z-index: 1;
+  background: linear-gradient(var(--vidrio) 80%, transparent); }
+.serv-chip { flex: none; padding: 8px 14px; border-radius: 999px; border: 2px solid #cfd8dc; background: #fff; font: inherit; font-size: .88rem; font-weight: 800; color: var(--texto-2); cursor: pointer; }
+.serv-chip.activo { background: var(--gris-inta); border-color: var(--gris-inta); color: #fff; }
+.serv-lista { display: grid; gap: 12px; }
+.serv-tarjeta { background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 4px 14px rgba(10,40,80,.08), inset 0 0 0 1px rgba(0,0,0,.05); scroll-margin-top: 54px; }
+.serv-tarjeta.resaltada { box-shadow: 0 0 0 3px var(--rojo-inta), 0 8px 22px rgba(227,6,19,.2); }
+.serv-cab { display: flex; gap: 12px; align-items: center; }
+.serv-cab h3 { margin: 0; font-size: 1.05rem; line-height: 1.2; }
+.serv-cat { margin: 0 0 2px; font-size: .7rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--rojo-inta); }
+.serv-icono { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 25%, #fff, #f1f5f9); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.serv-icono svg { width: 42px; height: 42px; }
+.serv-texto { margin: 10px 0 6px; line-height: 1.45; font-size: .94rem; }
+.serv-incluye { margin: 0 0 10px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.serv-incluye li { padding: 5px 10px; border-radius: 999px; background: #f1f5f9; font-size: .82rem; line-height: 1.25; }
+.serv-acciones { display: grid; gap: 6px; }
+.serv-mail, .serv-ir { display: block; padding: 10px 12px; border-radius: 12px; font: inherit; font-size: .88rem; font-weight: 800; text-decoration: none;
+  overflow-wrap: anywhere; text-align: left; cursor: pointer; }
+.serv-mail { background: var(--marca-claro); color: var(--marca-oscuro); }
+.serv-web { background: #1d2a3a; color: #fff; }
+.serv-ir { border: 2px solid var(--marca); background: #fff; color: var(--marca); }
+
+/* ===== Guía de uso ===== */
+.guia { position: fixed; inset: 0; z-index: 5000; }
+.guia-foco { position: absolute; box-shadow: 0 0 0 200vmax rgba(8,20,36,.66); transition: all .35s cubic-bezier(.2,.8,.2,1);
+  outline: 3px solid #fff; outline-offset: 0; pointer-events: none; }
+.guia-globo { position: absolute; background: #fff; border-radius: 18px; padding: 14px 16px 12px; box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  transition: top .35s, bottom .35s, left .35s; animation: guia-entrar .3s ease-out; }
+.guia-globo::after { content: ""; position: absolute; left: var(--fx, 50%); width: 16px; height: 16px; margin-left: -8px; background: #fff; transform: rotate(45deg); }
+.guia-globo[data-flecha="arriba"]::after { top: -7px; }
+.guia-globo[data-flecha="abajo"]::after { bottom: -7px; }
+.guia-globo[data-flecha=""]::after { display: none; }
+.guia-paso { margin: 0 0 2px; font-size: .72rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--marca); }
+.guia-globo h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.guia-globo p#guia-texto { margin: 0 0 12px; line-height: 1.45; font-size: .95rem; }
+.guia-botones { display: flex; align-items: center; gap: 8px; }
+.guia-puntos { flex: 1; display: flex; gap: 4px; justify-content: center; }
+.guia-puntos i { width: 6px; height: 6px; border-radius: 50%; background: #cfd8dc; }
+.guia-puntos i.activo { background: var(--marca); width: 16px; border-radius: 3px; }
+.guia-omitir { border: 0; background: none; color: var(--texto-2); font: inherit; font-weight: 700; padding: 10px 4px; cursor: pointer; }
+.guia-atras { width: 42px; height: 42px; border-radius: 12px; border: 2px solid #cfd8dc; background: #fff; font: inherit; font-weight: 900; cursor: pointer; }
+.guia-sig { min-height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--marca); color: #fff; font: inherit; font-weight: 900; cursor: pointer; }
+.guia-sig:focus-visible, .guia-atras:focus-visible, .guia-omitir:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+@keyframes guia-entrar { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .guia-foco, .guia-globo { transition: none; animation: none; } }
+.guia-globo { box-sizing: border-box; }
+.guia-puntos { min-width: 0; overflow: hidden; }
+@media (max-width: 420px) { .guia-puntos { display: none; } .guia-botones .guia-omitir { margin-right: auto; } }
+@media (max-width: 420px) { .barra .campana { width: 40px; height: 40px; } .barra { gap: 6px; } }
+.ficha a.enlace-destacado { color: #fff; }

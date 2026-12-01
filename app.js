@@ -789,7 +789,7 @@
     const ct = $("#cartelito"); if (ct) ct.classList.remove("visible");
     document.querySelectorAll(".hoja").forEach((h) => (h.hidden = true));
     if (sel) $(sel).hidden = false;
-    const pest = { "#agenda": "agenda", "#pasaporte": "pasaporte", "#encuesta": "pasaporte", "#foto": "foto" }[sel] || "mapa";
+    const pest = { "#agenda": "agenda", "#pasaporte": "pasaporte", "#encuesta": "pasaporte", "#foto": "foto", "#servicios": "servicios" }[sel] || "mapa";
     document.querySelectorAll(".pestanas button").forEach((b) => b.classList.toggle("activa", b.dataset.pestana === pest));
   }
   document.querySelectorAll("[data-cerrar]").forEach((b) =>
@@ -803,45 +803,137 @@
     if (p === "agenda") { armarAgenda(); mostrar("#agenda"); medir("agenda"); }
     if (p === "pasaporte") { armarPasaporte(); mostrar("#pasaporte"); medir("pasaporte"); }
     if (p === "foto") abrirFoto();
+    if (p === "servicios") abrirServicios();
   }));
 
   // ---------- Fichas ----------
+  // Ilustración de cabecera: paisaje simple según el lote de la estación (patron) y su ícono en grande.
+  // Es una ilustración propia, provisoria hasta que llegue una foto de la estación (campo "foto").
+  function escena(e) {
+    const c = zona(e).color, W = 360, H = 132, suelo = 92;
+    const rnd = ((n) => () => (n = (n * 9301 + 49297) % 233280) / 233280)((e.id || "x").split("").reduce((a, ch) => a + ch.charCodeAt(0), 7));
+    let campo = "";
+    const p = e.patron;
+    if (p === "arboles") for (let i = 0; i < 9; i++) { const x = 150 + i * 26 + rnd() * 6, y = suelo + 6 + (i % 2) * 14, r = 11 + rnd() * 3;
+      campo += `<rect x="${x - 1.5}" y="${y}" width="3" height="9" fill="#7b5a3c"/><circle cx="${x + 2}" cy="${y + 2}" r="${r}" fill="#000" opacity=".08"/><circle cx="${x}" cy="${y - 2}" r="${r}" fill="${i % 3 ? "#6f9a4a" : "#5b8a3c"}"/><circle cx="${x - r / 3}" cy="${y - r / 2.2}" r="${r / 2.6}" fill="#fff" opacity=".18"/>`; }
+    else if (p === "hileras") for (let i = 0; i < 5; i++) { const y = suelo + 6 + i * 8;
+      campo += `<path d="M140 ${y} L${W} ${y - 6}" stroke="#7b5a3c" stroke-width="1.2"/>` + Array.from({ length: 12 }, (_, k) => `<circle cx="${148 + k * 18 + (i % 2) * 6}" cy="${y - 3 - k * .5}" r="${4.2 + rnd() * 1.4}" fill="${k % 2 ? "#6f9a4a" : "#88b05a"}"/>`).join(""); }
+    else if (p === "surcos") for (let i = 0; i < 6; i++) { const y = suelo + 5 + i * 7;
+      campo += `<path d="M130 ${y} L${W} ${y - 4}" stroke="#a7825a" stroke-width="3" opacity=".5"/>` + Array.from({ length: 16 }, (_, k) => `<path d="M${138 + k * 14 + (i % 2) * 5} ${y - k * .25}c-2-5 0-8 1-9c1 1 3 4 1 9z" fill="${i % 2 ? "#7cb342" : "#9ccc65"}"/>`).join(""); }
+    else if (p === "pasto") { for (let i = 0; i < 40; i++) { const x = 130 + rnd() * 230, y = suelo + 6 + rnd() * 34;
+      campo += `<path d="M${x} ${y}l-3-8M${x} ${y}l1-10M${x} ${y}l4-7" stroke="${i % 2 ? "#7cb342" : "#9ccc65"}" stroke-width="1.6" stroke-linecap="round"/>`; }
+      campo += `<path d="M150 ${suelo + 22}h190M150 ${suelo + 32}h190" stroke="#8d6e63" stroke-width="2"/>` + [160, 200, 240, 280, 320].map((x) => `<rect x="${x}" y="${suelo + 16}" width="3" height="20" fill="#8d6e63"/>`).join(""); }
+    else { // edificio
+      campo = `<rect x="168" y="${suelo - 30}" width="150" height="54" rx="3" fill="#f6efe3" stroke="#3b2f2a" stroke-width="1.4"/>
+        <path d="M160 ${suelo - 28}L243 ${suelo - 58}L326 ${suelo - 28}z" fill="#c8664a" stroke="#3b2f2a" stroke-width="1.4"/>
+        ${[184, 214, 262, 292].map((x) => `<rect x="${x}" y="${suelo - 16}" width="16" height="14" fill="#cfe8fb" stroke="#3b2f2a"/>`).join("")}
+        <rect x="236" y="${suelo - 2}" width="16" height="26" fill="#8d6e63" stroke="#3b2f2a"/>
+        <path d="M150 ${suelo + 30}h200" stroke="#d6c7ad" stroke-width="6" stroke-linecap="round"/>`;
+    }
+    const icono = (ICON[e.icono] || "").replace("<svg ", `<svg x="34" y="30" width="72" height="72" `);
+    return `<svg class="ficha-escena" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ilustración de la estación ${esc(e.corto || e.nombre)}">
+      <defs><linearGradient id="cielo-${esc(e.id)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs>
+      <rect width="${W}" height="${H}" fill="url(#cielo-${esc(e.id)})"/>
+      <circle cx="318" cy="26" r="13" fill="#fdd835" opacity=".85"/>
+      <path d="M0 ${suelo - 8} Q70 ${suelo - 34} 140 ${suelo - 14} T290 ${suelo - 20} T${W} ${suelo - 12} V${H} H0z" fill="#b9cf9a" opacity=".7"/>
+      <path d="M0 ${suelo} Q120 ${suelo - 10} ${W} ${suelo - 4} V${H} H0z" fill="#e8dcc3"/>
+      ${campo}
+      <circle cx="70" cy="66" r="44" fill="#000" opacity=".1" transform="translate(2 4)"/>
+      <circle cx="70" cy="66" r="44" fill="#fff" stroke="${c}" stroke-width="5"/>
+      ${icono}
+    </svg>`;
+  }
+
+  // Tarjetas chicas de los servicios INTEA relacionados con una estación (llevan a la sección Servicios).
+  const lineaServicio = (id) => ((window.SERVICIOS || {}).lineas || []).find((l) => l.id === id);
   function abrirFicha(id, centrar = true) {
     const e = estacion(id);
     if (!e) return;
     medir("ficha", id);
     const z = zona(e);
-    const filas = [
-      ["Qué se muestra", e.resumen], ["Objetivo del trabajo", e.objetivo], ["Responsables", e.responsables],
-      ["Equipo", e.equipo], ["Trabajo conjunto con", e.vinculos], ["Servicios INTEA", e.intea],
-    ].filter(([, v]) => v);
-    const enlaces = (e.enlaces || []).map((l) =>
-      `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`).join("");
+    const enlaces = (e.enlaces || []).map((l) => {
+      const interno = !/^https?:/.test(l.url);
+      return `<a class="enlace${l.destacado ? " enlace-destacado" : ""}" href="${esc(l.url)}"${interno ? "" : ' target="_blank" rel="noopener"'} data-enlace="${esc(l.texto)}">${esc(l.texto)}${interno ? "" : " ↗"}</a>`;
+    }).join("");
     const acts = actividades.filter((a) => a.estacion === id);
     const sellada = sellos.includes(id);
+    const servs = (e.intea || []).map(lineaServicio).filter(Boolean);
+    const personas = [["Profesionales", e.profesionales], ["Trabajo conjunto con", e.vinculos]].filter(([, v]) => v);
     $("#ficha-contenido").innerHTML = `
       <article class="ficha">
         <header class="ficha-cabecera" style="--c:${z.color}">
           <div class="ficha-disco">${ICON[e.icono] || ""}</div>
-          <div><p class="ficha-zona">${esc(z.nombre)}${e.numero ? ` · Estación ${esc(e.numero)}` : ""}</p>
-            <h2>${esc(e.nombre)}</h2>${e.lugar ? `<p class="ficha-lugar">${esc(e.lugar)}</p>` : ""}</div>
+          <div><p class="ficha-zona">${e.numero ? `Estación ${esc(e.numero)} · ` : ""}${esc(z.nombre)}</p>
+            <h2>${esc(e.nombre)}</h2>${e.lugar ? `<p class="ficha-lugar">📍 ${esc(e.lugar)}</p>` : ""}</div>
         </header>
+        <section class="ficha-ver"><p class="ficha-rotulo">Qué vas a ver</p><p class="ficha-resumen">${esc(e.resumen)}</p></section>
         ${esProvisoria(id) ? `<p class="ficha-prov">📍 Ubicación provisoria en el mapa. ${esc(lotesDe(id)[0].properties.nota || "")}</p>` : ""}
-        ${lotesDe(id).length ? `<button type="button" class="boton-ancho" id="btn-llegar">Cómo llegar</button>` : ""}
-        ${e.foto ? `<img class="ficha-foto" src="${esc(e.foto)}" alt="">` : ""}
+        ${enlaces && (e.enlaces || []).some((l) => l.destacado) ? `<div class="enlaces enlaces-arriba">${enlaces}</div>` : ""}
+        ${e.foto ? `<img class="ficha-foto" src="${esc(e.foto)}" alt="Foto de la estación ${esc(e.corto || e.nombre)}">` : escena(e)}
+        <section class="ficha-bloque"><p class="ficha-rotulo">Sobre la estación</p>
+          ${e.descripcion ? `<p class="ficha-texto">${esc(e.descripcion)}</p>`
+            : `<p class="ficha-sin-datos">Sin datos por ahora. La información de esta estación se suma en estos días.</p>`}
+          ${(e.destacados || []).length ? `<ul class="ficha-destacados">${e.destacados.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+        </section>
+        ${personas.length ? `<dl class="ficha-personas">${personas.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
         ${acts.length ? `<div class="ficha-agenda"><b>Horarios en esta estación</b>${acts.map(filaAgenda).join("")}</div>` : ""}
-        <dl>${filas.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-        ${enlaces ? `<div class="enlaces">${enlaces}</div>` : ""}
-        <p class="ficha-pie">Consultas: <a href="mailto:${esc(C.contacto)}?subject=${encodeURIComponent("Consulta: " + e.nombre)}">${esc(C.contacto)}</a></p>
+        ${servs.length ? `<section class="ficha-servicios"><p class="ficha-rotulo">INTA te ofrece en esta área</p>
+          ${servs.map((l) => `<button type="button" class="ficha-serv" data-servicio="${esc(l.id)}"><span class="mini-disco">${ICON[l.icono] || ""}</span><span>${esc(l.nombre)}</span><span aria-hidden="true">›</span></button>`).join("")}</section>` : ""}
+        ${enlaces && !(e.enlaces || []).some((l) => l.destacado) ? `<div class="enlaces">${enlaces}</div>` : ""}
+        ${lotesDe(id).length ? `<button type="button" class="boton-ancho" id="btn-llegar">Cómo llegar</button>` : ""}
         <p class="ficha-sello ${sellada ? "ok" : ""}">${sellada ? "✓ Estación sellada en tu pasaporte"
           : "Sellala en tu pasaporte escaneando el QR de la estación o acercándote al lugar."}</p>
+        <p class="ficha-pie">Consultas: <a href="mailto:${esc(C.contacto)}?subject=${encodeURIComponent("Consulta: " + e.nombre)}">${esc(C.contacto)}</a></p>
       </article>`;
     $("#ficha-contenido").querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => abrirFicha(b.dataset.ir)));
+    $("#ficha-contenido").querySelectorAll("[data-servicio]").forEach((b) => b.addEventListener("click", () => abrirServicios(b.dataset.servicio)));
+    $("#ficha-contenido").querySelectorAll("[data-enlace]").forEach((a) => a.addEventListener("click", () => medir("enlace", id + "|" + a.dataset.enlace)));
     const bl = $("#btn-llegar"); if (bl) bl.addEventListener("click", () => comoLlegar(id));
     mostrar("#ficha");
+    $("#ficha").scrollTop = 0;
     history.replaceState(null, "", location.pathname + location.search + "#" + id);
     const c = centroEstacion(id);
     if (c && centrar) mapa.flyTo(c, Math.max(mapa.getZoom(), C.zoomParadas + 1), { duration: 0.5 });
+  }
+
+  // ---------- Servicios INTA (líneas de negocio vía INTEA) ----------
+  let filtroServ = "todos";
+  function abrirServicios(foco) {
+    const S = window.SERVICIOS || { lineas: [], categorias: [] };
+    medir("servicios", foco || "");
+    if (foco) filtroServ = "todos";
+    const tarjeta = (l) => {
+      const est = l.estacion ? estacion(l.estacion) : null;
+      return `<article class="serv-tarjeta" id="serv-${esc(l.id)}" data-cat="${esc(l.categoria)}">
+        <div class="serv-cab"><span class="serv-icono">${ICON[l.icono] || ""}</span>
+          <div><p class="serv-cat">${esc((S.categorias.find((c) => c.id === l.categoria) || {}).nombre || "")}</p><h3>${esc(l.nombre)}</h3></div></div>
+        <p class="serv-texto">${esc(l.texto)}</p>
+        ${(l.incluye || []).length ? `<ul class="serv-incluye">${l.incluye.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+        <div class="serv-acciones">
+          ${(l.contactos || []).map((m) => `<a class="serv-mail" href="mailto:${esc(m)}?subject=${encodeURIComponent("Consulta desde Puertas Abiertas: " + l.nombre)}" data-contacto="${esc(l.id)}">✉ ${esc(m)}</a>`).join("")}
+          ${l.enlace ? `<a class="serv-mail serv-web" href="${esc(l.enlace.url)}" target="_blank" rel="noopener" data-contacto="${esc(l.id)}">${esc(l.enlace.texto)} ↗</a>` : ""}
+          ${est ? `<button type="button" class="serv-ir" data-ir="${esc(est.id)}">📍 Ver en el mapa · ${esc(est.numero ? "Estación " + est.numero : est.corto)}</button>` : ""}
+        </div>
+      </article>`;
+    };
+    const chips = [{ id: "todos", nombre: "Todo" }].concat(S.categorias).map((c) =>
+      `<button type="button" class="serv-chip${c.id === filtroServ ? " activo" : ""}" data-cat="${esc(c.id)}">${esc(c.nombre)}</button>`).join("");
+    $("#servicios-contenido").innerHTML = `
+      <div class="serv-intro"><span class="serv-intro-icono">${ICON.tienda || ""}</span>
+        <p>${esc(S.intea ? S.intea.texto : "")}${S.intea && S.intea.telefono ? ` <a href="tel:${esc(S.intea.telefono)}">Tel. ${esc(S.intea.telefono)}</a>` : ""}</p></div>
+      <div class="serv-chips" role="group" aria-label="Filtrar por área">${chips}</div>
+      <div class="serv-lista">${S.lineas.map(tarjeta).join("")}</div>`;
+    const filtrar = () => $("#servicios-contenido").querySelectorAll(".serv-tarjeta").forEach((t) => (t.hidden = filtroServ !== "todos" && t.dataset.cat !== filtroServ));
+    $("#servicios-contenido").querySelectorAll(".serv-chip").forEach((b) => b.addEventListener("click", () => {
+      filtroServ = b.dataset.cat; $("#servicios-contenido").querySelectorAll(".serv-chip").forEach((x) => x.classList.toggle("activo", x === b)); filtrar();
+    }));
+    $("#servicios-contenido").querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => abrirFicha(b.dataset.ir)));
+    $("#servicios-contenido").querySelectorAll("[data-contacto]").forEach((a) => a.addEventListener("click", () => medir("servicio_contacto", a.dataset.contacto)));
+    filtrar();
+    mostrar("#servicios");
+    const t = foco && document.getElementById("serv-" + foco);
+    if (t) { t.classList.add("resaltada"); setTimeout(() => t.scrollIntoView({ block: "start", behavior: "smooth" }), 60); }
+    else $("#servicios").scrollTop = 0;
   }
 
   function armarLista(soloIds) {
@@ -1119,6 +1211,66 @@
     document.body.appendChild(capa); setTimeout(() => capa.remove(), 1800);
   }
 
+  // ---------- Guía de uso ----------
+  // Se muestra sola la primera vez (después de la portada) y con el botón "?" del encabezado. Se puede omitir.
+  const PASOS = [
+    { sel: null, t: "Así funciona la guía", x: "En 30 segundos te mostramos para qué sirve cada botón. Podés omitirla y volver a verla cuando quieras con el botón ?." },
+    { sel: "#mapa", t: "El mapa del predio", x: "Cada gota blanca con un número es una estación. Tocala para ver qué vas a encontrar, quiénes te reciben y cómo llegar. Acercá con dos dedos para ver los lotes.", centro: true },
+    { sel: "#btn-lista", t: "Lista de estaciones", x: "Todas las estaciones juntas, ordenadas por área. También te lleva a la más cercana." },
+    { sel: "#btn-ubicacion", t: "Dónde estoy", x: "Activá la ubicación para verte en el mapa. Al pasar cerca de una estación, se sella sola en tu pasaporte." },
+    { sel: ".capas .boton-modo", t: "Capas", x: "Cambiá a la imagen satelital y mostrá u ocultá baños, estacionamiento, riego y cultivos." },
+    { sel: "#btn-avisos", t: "Avisos", x: "Novedades de la organización durante la jornada. Si hay algo nuevo, la campana lo marca." },
+    { sel: '[data-pestana="agenda"]', t: "Agenda", x: "El cronograma del día y los horarios de las charlas del SUM, con lo que está pasando ahora." },
+    { sel: '[data-pestana="pasaporte"]', t: "Pasaporte", x: "Juntá los sellos de las estaciones escaneando su QR o pasando cerca. Se guarda en tu teléfono, sin registrarte." },
+    { sel: '[data-pestana="foto"]', t: "Foto 70 años", x: "Sacate una foto con el marco de los 70 años de INTA y compartila. La foto no sale de tu teléfono." },
+    { sel: '[data-pestana="servicios"]', t: "Servicios", x: "Lo que INTA ofrece: análisis de laboratorio, semillas, aceite, animales, sensores y más, con el contacto de cada área." },
+    { sel: "#btn-ayuda", t: "¿Dudas?", x: "Tocá este botón cuando quieras para volver a ver la guía. ¡Buen recorrido!" },
+  ];
+  let pasoGuia = 0;
+  function ponerPaso() {
+    const p = PASOS[pasoGuia], el = p.sel ? document.querySelector(p.sel) : null;
+    const foco = $("#guia-foco"), globo = $("#guia-globo");
+    $("#guia-paso").textContent = `Paso ${pasoGuia + 1} de ${PASOS.length}`;
+    $("#guia-titulo").textContent = p.t; $("#guia-texto").textContent = p.x;
+    $("#guia-puntos").innerHTML = PASOS.map((_, i) => `<i class="${i === pasoGuia ? "activo" : ""}"></i>`).join("");
+    $("#guia-atras").hidden = pasoGuia === 0;
+    $("#guia-sig").textContent = pasoGuia === PASOS.length - 1 ? "¡Listo!" : "Siguiente";
+    $("#guia-omitir").hidden = pasoGuia === PASOS.length - 1;
+    const vw = innerWidth, vh = innerHeight;
+    let r = el && el.getClientRects().length ? el.getBoundingClientRect() : null;
+    if (r && p.centro) { const w = Math.min(220, r.width - 40), h = Math.min(220, r.height - 40); r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2.4, width: w, height: h }; }
+    if (!r) { foco.style.cssText = `left:${vw / 2}px;top:${vh / 2}px;width:0;height:0;border-radius:50%`; }
+    else { const m = 6; foco.style.cssText = `left:${r.left - m}px;top:${r.top - m}px;width:${r.width + 2 * m}px;height:${r.height + 2 * m}px;border-radius:${p.centro ? 50 : Math.min(28, (r.height + 2 * m) / 2)}px`; }
+    globo.style.left = globo.style.top = globo.style.bottom = "";
+    const gw = Math.min(340, vw - 24);
+    globo.style.width = gw + "px";
+    if (!r) { globo.style.left = (vw - gw) / 2 + "px"; globo.style.top = Math.max(16, vh / 2 - 110) + "px"; globo.dataset.flecha = ""; return; }
+    const cx = r.left + r.width / 2;
+    globo.style.left = Math.max(12, Math.min(vw - gw - 12, cx - gw / 2)) + "px";
+    globo.style.setProperty("--fx", Math.max(22, Math.min(gw - 22, cx - parseFloat(globo.style.left))) + "px");
+    const abajo = r.top + r.height / 2 < vh / 2;
+    if (abajo) { globo.style.top = r.top + r.height + 18 + "px"; globo.dataset.flecha = "arriba"; }
+    else { globo.style.bottom = vh - r.top + 18 + "px"; globo.dataset.flecha = "abajo"; }
+  }
+  function abrirGuia() {
+    mostrar(null);
+    const cp = botonCapas.caja.querySelector(".capas-panel"); if (cp) cp.hidden = true;
+    pasoGuia = 0; $("#guia").hidden = false; ponerPaso(); medir("guia");
+    $("#guia-sig").focus();
+  }
+  function cerrarGuia(omitida) {
+    $("#guia").hidden = true; escribir("pa70-guia", true);
+    if (omitida) medir("guia_omitir", String(pasoGuia + 1));
+  }
+  $("#btn-ayuda").addEventListener("click", abrirGuia);
+  $("#guia-sig").addEventListener("click", () => { if (pasoGuia >= PASOS.length - 1) cerrarGuia(false); else { pasoGuia++; ponerPaso(); } });
+  $("#guia-atras").addEventListener("click", () => { if (pasoGuia > 0) { pasoGuia--; ponerPaso(); } });
+  $("#guia-omitir").addEventListener("click", () => cerrarGuia(true));
+  addEventListener("resize", () => { if (!$("#guia").hidden) ponerPaso(); });
+  addEventListener("keydown", (ev) => { if ($("#guia").hidden) return;
+    if (ev.key === "Escape") cerrarGuia(true); if (ev.key === "ArrowRight") $("#guia-sig").click(); if (ev.key === "ArrowLeft") $("#guia-atras").click(); });
+  const guiaPendiente = () => !leer("pa70-guia", false) && !EDITOR;
+
   // Bienvenida: la primera vez que se abre el sitio.
   function bienvenida() {
     if (leer("pa70-bienvenida", false) || EDITOR) return;
@@ -1128,6 +1280,7 @@
       $("#bienvenida").classList.add("saliendo");
       setTimeout(() => ($("#bienvenida").hidden = true), 350);
       escribir("pa70-bienvenida", true); medir("bienvenida");
+      if (guiaPendiente()) setTimeout(abrirGuia, 450); // después de la portada, la guía de botones (se puede omitir)
     });
   }
 
@@ -1465,6 +1618,8 @@
     if (C.agendaCSV || C.avisosCSV) setInterval(actualizarRemotos, 60000);
     setInterval(() => { if (!$("#agenda").hidden) armarAgenda(); }, 60000); // "Ahora" y "Próximo" avanzan solos
     const id = idEstacion(decodeURIComponent(location.hash.slice(1))) || decodeURIComponent(location.hash.slice(1));
+    // Quien ya vio la portada pero no la guía (por ejemplo, entró antes de que existiera) la ve una vez, salvo si llegó por un QR.
+    if (guiaPendiente() && leer("pa70-bienvenida", false) && !id) setTimeout(abrirGuia, 700);
     if (recuperarPasaporte(id)) { armarPasaporte(); mostrar("#pasaporte"); }
     else if (id && estacion(id)) { medir("qr", id); sellar(id, true); abrirFicha(id); } // llegó por el QR de la estación
     // QR escaneado con el sitio ya abierto: algunos navegadores reutilizan la pestaña y solo cambian el #.

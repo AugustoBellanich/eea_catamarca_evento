@@ -18,6 +18,9 @@
     <h1 id="titulo">INTA a Puertas Abiertas</h1>
     <p id="subtitulo">70 años · EEA Catamarca</p>
   </div>
+  <button id="btn-ayuda" class="campana" type="button" aria-label="Cómo usar la guía">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg>
+  </button>
   <button id="btn-avisos" class="campana" type="button" aria-label="Avisos">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
     <span id="avisos-cuenta" class="cuenta" hidden></span>
@@ -73,6 +76,8 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Pasaporte</button>
   <button type="button" data-pestana="foto">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Foto 70</button>
+  <button type="button" data-pestana="servicios">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.2 11H5.2z M8.5 9V7a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Servicios</button>
 </nav>
 
 <!-- Ficha de estación -->
@@ -87,6 +92,13 @@
   <h2>Estaciones</h2>
   <button id="btn-cercana" type="button" class="boton-ancho">Ir a la más cercana</button>
   <ol id="lista-estaciones" class="lista"></ol>
+</section>
+
+<!-- Servicios INTA (líneas de negocio vía INTEA) -->
+<section class="hoja hoja-alta" id="servicios" hidden>
+  <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+  <h2>INTA te ofrece</h2>
+  <div id="servicios-contenido"></div>
 </section>
 
 <!-- Agenda -->
@@ -161,6 +173,22 @@
   <div id="concurso" hidden></div>
 </section>
 
+<!-- Guía de uso: la primera vez y con el botón "?" -->
+<div id="guia" class="guia" hidden>
+  <div class="guia-foco" id="guia-foco"></div>
+  <div class="guia-globo" id="guia-globo" role="dialog" aria-modal="true" aria-labelledby="guia-titulo">
+    <p class="guia-paso" id="guia-paso"></p>
+    <h3 id="guia-titulo"></h3>
+    <p id="guia-texto"></p>
+    <div class="guia-botones">
+      <button type="button" id="guia-omitir" class="guia-omitir">Omitir</button>
+      <span class="guia-puntos" id="guia-puntos"></span>
+      <button type="button" id="guia-atras" class="guia-atras" aria-label="Paso anterior">←</button>
+      <button type="button" id="guia-sig" class="guia-sig">Siguiente</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modo editor (solo con ?editar) -->
 <section class="editor" id="editor" hidden>
   <strong>Editor de estaciones</strong>
@@ -185,6 +213,7 @@
 <script src="datos/mapa.js"></script>
 <script src="datos/provisorios.js"></script>
 <script src="datos/agenda.js"></script>
+<script src="datos/servicios.js"></script>
 <script src="metricas.js"></script>
 <script src="arboles.js"></script>
 <script src="app.js"></script>

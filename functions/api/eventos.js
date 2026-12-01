@@ -23,7 +23,8 @@ const idValido = (v) => typeof v === "string" && /^[A-Za-z0-9-]{8,40}$/.test(v);
 // Eventos que se aceptan (lo demás se descarta).
 const EVENTOS = new Set(["visita", "bienvenida", "ficha", "qr", "sello", "recorrido_completo", "como_llegar", "cercana", "lista",
   "agenda", "avisos", "pasaporte", "llevar_pasaporte", "foto_abrir", "foto_armada", "foto_compartir", "foto_descargar",
-  "instagram", "modo", "capa", "ubicacion", "encuesta_abrir", "encuesta_enviada", "enlace"]);
+  "instagram", "modo", "capa", "ubicacion", "encuesta_abrir", "encuesta_enviada", "enlace",
+  "servicios", "servicio_contacto", "posters", "poster", "poster_ampliar", "guia", "guia_omitir"]);
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "base no configurada" }, 503);
