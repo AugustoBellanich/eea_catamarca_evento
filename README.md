@@ -28,11 +28,13 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
 - **Fichas de servicios del predio** (`config.js`, `fichasServicio`): hoy la estación meteorológica (NIMBUS THP), con el
   enlace a SIGA para consultar sus registros.
 - **Entrada**: se ve el campo completo y enseguida se acerca lo más posible sin dejar afuera ninguna estación.
-- **Servicios destacados en el mapa**: baños, estacionamiento y el parque de maquinarias Chelala van grandes y a color (se
-  corren solos para no taparse); el tractor abre la tarjeta de la empresa con su logo y su página (`config.js`, `sponsor`).
-- **Láminas de cada estación** (`img/estaciones/`, `herramientas/imagenes_estaciones.py`): foto real tratada cuando la hay
-  (hoy, recortes de los pósters, en `fuentes/fotos/`) o lámina con el nombre científico, curvas de nivel y la ubicación real.
-  Para cambiar por una foto: ponerla en `fuentes/fotos/`, indicarla en `LAMINAS` y volver a correr el script.
+- **Empresa presente**: el tractor abre la tarjeta de la empresa con su logo y su página (`config.js`, `sponsor`).
+- **Ilustración de cada estación** (`img/estaciones/*.svg`, `herramientas/ilustraciones.py`): todas con el mismo estilo
+  (paisaje del valle a la tarde y, adelante, lo que representa la estación). Para cambiar una, editar su función en el script
+  y volver a correrlo.
+- **Servicios en el mapa**: baños químicos y estacionamiento con símbolo propio desde la vista media; el tractor de la
+  empresa (Chelala) aparece de cerca y abre su tarjeta. Los baños del SUM figuran en la ficha del SUM (para quienes están
+  en las charlas). Al acercar o alejar, las marcas se apagan durante la animación y vuelven ya acomodadas.
 - **Guía de uso**: botón "?" del encabezado; se muestra sola la primera vez (después de la portada) y se puede omitir.
 - Foto con marco de los 70 años para compartir o descargar. La foto no sale del teléfono.
 - Funciona con poca señal después de la primera carga (service worker).
