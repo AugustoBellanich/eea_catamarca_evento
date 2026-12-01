@@ -1,12 +1,21 @@
 // Agenda y avisos de respaldo (se usan si config.js no tiene enlaces a la planilla, o sin señal).
-// Las filas marcadas como ejemplo son solo para ver cómo se muestra: se reemplazan por la agenda real.
+// Cronograma general y charlas del SUM según el programa de la jornada (1/12/2026).
 window.AGENDA = {
   actividades: [
-    { inicio: "09:00", fin: "09:30", titulo: "Ejemplo: Bienvenida e inicio de recorridos", estacion: "", lugar: "Ingreso principal", ejemplo: true },
-    { inicio: "10:00", fin: "10:45", titulo: "Ejemplo: Charla en el SUM", estacion: "e6", lugar: "SUM", ejemplo: true },
-    { inicio: "11:00", fin: "11:30", titulo: "Ejemplo: Demostración en la estación de riego", estacion: "e10", lugar: "", ejemplo: true },
+    { inicio: "08:30", fin: "09:00", titulo: "Apertura del predio", estacion: "", lugar: "Ingreso libre del público",
+      descripcion: "Entrada libre y gratuita." },
+    { inicio: "09:00", fin: "09:45", titulo: "Acto inaugural", estacion: "", lugar: "",
+      descripcion: "Bienvenida de las autoridades del INTA y de las instituciones participantes. Presentación de la jornada y de los recorridos." },
+    { inicio: "09:45", fin: "18:00", titulo: "Recorrido por estaciones y ciclo de charlas", estacion: "", lugar: "Todo el predio",
+      descripcion: "Abren a la vez las estaciones a campo, los laboratorios y las charlas continuas en el SUM." },
+    { inicio: "10:00", fin: "10:15", titulo: "Charla: Vid", estacion: "sum", lugar: "SUM" },
+    { inicio: "10:20", fin: "10:45", titulo: "Charla: Secretaría de Relaciones Internacionales", estacion: "sum", lugar: "SUM" },
+    { inicio: "11:00", fin: "11:15", titulo: "Charla: Membrillo", estacion: "sum", lugar: "SUM",
+      descripcion: "Arraigo, desafíos organizacionales y económicos. Valorización y nuevos productos." },
+    { inicio: "11:20", fin: "11:35", titulo: "Charla: SENASA", estacion: "sum", lugar: "SUM" },
+    { inicio: "11:40", fin: "11:55", titulo: "Charla: Alfalfa", estacion: "sum", lugar: "SUM" },
+    { inicio: "12:00", fin: "12:15", titulo: "Charla: Ministerio de Producción", estacion: "sum", lugar: "SUM" },
+    { inicio: "18:00", fin: "18:15", titulo: "Cierre de la jornada", estacion: "", lugar: "", descripcion: "Finalizan las actividades en el predio." },
   ],
-  avisos: [
-    { hora: "08:30", titulo: "Ejemplo de aviso", texto: "Así se ven los anuncios que envía la organización durante la jornada.", prioridad: "alta", ejemplo: true },
-  ],
+  avisos: [],
 };
