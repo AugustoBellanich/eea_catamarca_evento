@@ -679,24 +679,24 @@
     "coordinates": [
      [
       [
-       -65.7280431,
-       -28.468007
+       -65.7282651,
+       -28.4690687
       ],
       [
-       -65.7280609,
-       -28.4681744
+       -65.7281527,
+       -28.4690687
       ],
       [
-       -65.727719,
-       -28.4682046
+       -65.7281527,
+       -28.4689782
       ],
       [
-       -65.7277397,
-       -28.4679926
+       -65.7282651,
+       -28.4689782
       ],
       [
-       -65.7280431,
-       -28.468007
+       -65.7282651,
+       -28.4690687
       ]
      ]
     ]
@@ -706,6 +706,43 @@
    "type": "Feature",
    "properties": {
     "id": "k23",
+    "tipo": "lote",
+    "nombre": "Corrales",
+    "cultivo": "ganado",
+    "patron": "pasto"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -65.7282651,
+       -28.4689511
+      ],
+      [
+       -65.7281527,
+       -28.4689511
+      ],
+      [
+       -65.7281527,
+       -28.4688606
+      ],
+      [
+       -65.7282651,
+       -28.4688606
+      ],
+      [
+       -65.7282651,
+       -28.4689511
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "k24",
     "tipo": "lote",
     "nombre": "Cítricos",
     "cultivo": "naranja",
@@ -742,7 +779,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k24",
+    "id": "k25",
     "tipo": "lote",
     "nombre": "Lima",
     "cultivo": "lima",
@@ -779,7 +816,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k25",
+    "id": "k26",
     "tipo": "lote",
     "nombre": "Portainjertos de cítricos",
     "cultivo": "naranja",
@@ -816,7 +853,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k26",
+    "id": "k27",
     "tipo": "lote",
     "nombre": "Desmonte",
     "cultivo": "desmonte",
@@ -885,7 +922,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k27",
+    "id": "k28",
     "tipo": "lote",
     "nombre": "Desmonte",
     "cultivo": "desmonte",
@@ -926,7 +963,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k28",
+    "id": "k29",
     "tipo": "lote",
     "nombre": "Desmonte",
     "cultivo": "desmonte",
@@ -975,7 +1012,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k29",
+    "id": "k30",
     "tipo": "lote",
     "nombre": "Desmonte",
     "cultivo": "desmonte",
@@ -1016,7 +1053,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k30",
+    "id": "k31",
     "tipo": "lote",
     "nombre": "Frutal mixto",
     "cultivo": "frutal",
@@ -1053,7 +1090,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k31",
+    "id": "k32",
     "tipo": "lote",
     "nombre": "Monte frutal",
     "cultivo": "frutal",
@@ -1090,7 +1127,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k32",
+    "id": "k33",
     "tipo": "lote",
     "nombre": "Monte frutal",
     "cultivo": "frutal",
@@ -1127,7 +1164,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k33",
+    "id": "k34",
     "tipo": "lote",
     "nombre": "Generadores eléctricos ESAPEN",
     "cultivo": "generadores",
@@ -1164,7 +1201,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k34",
+    "id": "k35",
     "tipo": "lote",
     "nombre": "Girasol perenne",
     "cultivo": "girasol",
@@ -1201,7 +1238,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k35",
+    "id": "k36",
     "tipo": "lote",
     "nombre": "Higuera",
     "cultivo": "higo",
@@ -1238,7 +1275,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k36",
+    "id": "k37",
     "tipo": "lote",
     "nombre": "Higueras",
     "cultivo": "higo",
@@ -1275,7 +1312,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k37",
+    "id": "k38",
     "tipo": "lote",
     "nombre": "Higuera",
     "cultivo": "higo",
@@ -1312,7 +1349,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k38",
+    "id": "k39",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1349,7 +1386,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k39",
+    "id": "k40",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1386,7 +1423,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k40",
+    "id": "k41",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1427,7 +1464,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k41",
+    "id": "k42",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1468,7 +1505,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k42",
+    "id": "k43",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1505,7 +1542,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k43",
+    "id": "k44",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1542,7 +1579,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k44",
+    "id": "k45",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1579,7 +1616,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k45",
+    "id": "k46",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1612,7 +1649,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k46",
+    "id": "k47",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1649,7 +1686,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k47",
+    "id": "k48",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1686,7 +1723,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k48",
+    "id": "k49",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1731,7 +1768,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k49",
+    "id": "k50",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1768,7 +1805,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k50",
+    "id": "k51",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1805,7 +1842,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k51",
+    "id": "k52",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1838,7 +1875,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k52",
+    "id": "k53",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1875,7 +1912,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k53",
+    "id": "k54",
     "tipo": "lote",
     "nombre": "Lote arado",
     "cultivo": "arado",
@@ -1912,7 +1949,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k54",
+    "id": "k55",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -1953,7 +1990,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k55",
+    "id": "k56",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -1998,7 +2035,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k56",
+    "id": "k57",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -2039,7 +2076,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k57",
+    "id": "k58",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -2120,7 +2157,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k58",
+    "id": "k59",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -2157,7 +2194,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k59",
+    "id": "k60",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -2198,7 +2235,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k60",
+    "id": "k61",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -2235,7 +2272,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k61",
+    "id": "k62",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -2272,7 +2309,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k62",
+    "id": "k63",
     "tipo": "lote",
     "nombre": "Monte nativo",
     "cultivo": "monte",
@@ -2317,7 +2354,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k63",
+    "id": "k64",
     "tipo": "lote",
     "nombre": "Nogal",
     "cultivo": "nogal",
@@ -2354,7 +2391,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k64",
+    "id": "k65",
     "tipo": "lote",
     "nombre": "Nogal",
     "cultivo": "nogal",
@@ -2395,7 +2432,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k65",
+    "id": "k66",
     "tipo": "lote",
     "nombre": "Observatorio climático",
     "cultivo": "observatorio",
@@ -2432,7 +2469,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k66",
+    "id": "k67",
     "tipo": "lote",
     "nombre": "Olivos",
     "cultivo": "olivo",
@@ -2469,7 +2506,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k67",
+    "id": "k68",
     "tipo": "lote",
     "nombre": "Olivos",
     "cultivo": "olivo",
@@ -2506,7 +2543,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k68",
+    "id": "k69",
     "tipo": "lote",
     "nombre": "Olivos",
     "cultivo": "olivo",
@@ -2543,7 +2580,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k69",
+    "id": "k70",
     "tipo": "lote",
     "nombre": "Olivos",
     "cultivo": "olivo",
@@ -2580,7 +2617,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k70",
+    "id": "k71",
     "tipo": "lote",
     "nombre": "Olivos",
     "cultivo": "olivo",
@@ -2617,7 +2654,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k71",
+    "id": "k72",
     "tipo": "lote",
     "nombre": "Olivo",
     "cultivo": "olivo",
@@ -2662,7 +2699,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k72",
+    "id": "k73",
     "tipo": "lote",
     "nombre": "Olivo",
     "cultivo": "olivo",
@@ -2703,7 +2740,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k73",
+    "id": "k74",
     "tipo": "lote",
     "nombre": "Olivo",
     "cultivo": "olivo",
@@ -2740,7 +2777,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k74",
+    "id": "k75",
     "tipo": "lote",
     "nombre": "Olivo",
     "cultivo": "olivo",
@@ -2777,7 +2814,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k75",
+    "id": "k76",
     "tipo": "lote",
     "nombre": "Olivo",
     "cultivo": "olivo",
@@ -2814,7 +2851,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k76",
+    "id": "k77",
     "tipo": "lote",
     "nombre": "Olivo",
     "cultivo": "olivo",
@@ -2851,7 +2888,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k77",
+    "id": "k78",
     "tipo": "lote",
     "nombre": "Olivo",
     "cultivo": "olivo",
@@ -2888,7 +2925,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k78",
+    "id": "k79",
     "tipo": "lote",
     "nombre": "Pasturas nativas",
     "cultivo": "pastura",
@@ -2925,7 +2962,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k79",
+    "id": "k80",
     "tipo": "lote",
     "nombre": "Pecanes",
     "cultivo": "pecan",
@@ -2962,7 +2999,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k80",
+    "id": "k81",
     "tipo": "lote",
     "nombre": "Pecanes jóvenes",
     "cultivo": "pecan_joven",
@@ -3003,7 +3040,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k81",
+    "id": "k82",
     "tipo": "lote",
     "nombre": "Suelo desnudo",
     "cultivo": "suelo_desnudo",
@@ -3048,7 +3085,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k82",
+    "id": "k83",
     "tipo": "lote",
     "nombre": "Suelo desnudo",
     "cultivo": "suelo_desnudo",
@@ -3085,7 +3122,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k83",
+    "id": "k84",
     "tipo": "lote",
     "nombre": "Tuna",
     "cultivo": "tuna",
@@ -3122,7 +3159,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k84",
+    "id": "k85",
     "tipo": "lote",
     "nombre": "Vid",
     "cultivo": "vid",
@@ -3163,7 +3200,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k85",
+    "id": "k86",
     "tipo": "lote",
     "nombre": "Invernadero de cítricos",
     "cultivo": "naranja",
@@ -3201,7 +3238,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k86",
+    "id": "k87",
     "tipo": "lote",
     "nombre": "Secadero",
     "cultivo": "edificio",
@@ -3239,7 +3276,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k87",
+    "id": "k88",
     "tipo": "lote",
     "nombre": "Invernadero",
     "cultivo": "sanidad",
@@ -3277,7 +3314,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k88",
+    "id": "k89",
     "tipo": "lote",
     "nombre": "Laboratorio de aceite",
     "cultivo": "aceite",
@@ -3315,7 +3352,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k89",
+    "id": "k90",
     "tipo": "lote",
     "nombre": "SUM",
     "cultivo": "charla",
@@ -3357,7 +3394,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k90",
+    "id": "k91",
     "tipo": "lote",
     "nombre": "Edificio EEA",
     "cultivo": "edificio",
@@ -3395,7 +3432,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k91",
+    "id": "k92",
     "tipo": "lote",
     "nombre": "Laboratorio Suelo",
     "cultivo": "suelo",
@@ -3433,7 +3470,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k92",
+    "id": "k93",
     "tipo": "lote",
     "nombre": "Centro Regional",
     "cultivo": "edificio",
@@ -3471,7 +3508,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k93",
+    "id": "k94",
     "tipo": "lote",
     "nombre": "Depósito",
     "cultivo": "edificio",
@@ -3509,7 +3546,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k94",
+    "id": "k95",
     "tipo": "lote",
     "nombre": "Edificio de frutales",
     "cultivo": "edificio",
@@ -3547,7 +3584,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k95",
+    "id": "k96",
     "tipo": "lote",
     "nombre": "Edificio MIP",
     "cultivo": "edificio",
@@ -3585,7 +3622,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k96",
+    "id": "k97",
     "tipo": "lote",
     "nombre": "Galpón maquinarias",
     "cultivo": "edificio",
@@ -3623,7 +3660,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k97",
+    "id": "k98",
     "tipo": "lote",
     "nombre": "Invernadero",
     "cultivo": "sanidad",
@@ -3661,7 +3698,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k98",
+    "id": "k99",
     "tipo": "lote",
     "nombre": "Invernadero",
     "cultivo": "sanidad",
@@ -3699,7 +3736,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k99",
+    "id": "k100",
     "tipo": "lote",
     "nombre": "Edificio APINTA",
     "cultivo": "edificio",
@@ -3737,7 +3774,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k100",
+    "id": "k101",
     "tipo": "lote",
     "nombre": "Residuos agroquímicos",
     "cultivo": "edificio",
@@ -3775,7 +3812,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k101",
+    "id": "k102",
     "tipo": "lote",
     "nombre": "Galpón deposito",
     "cultivo": "edificio",
@@ -3813,7 +3850,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k102",
+    "id": "k103",
     "tipo": "servicio",
     "nombre": "Ingreso principal",
     "servicio": "ingreso"
@@ -3829,7 +3866,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k103",
+    "id": "k104",
     "tipo": "servicio",
     "nombre": "Estación meteorológica",
     "servicio": "clima"
@@ -3845,7 +3882,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k104",
+    "id": "k105",
     "tipo": "servicio",
     "nombre": "Ingreso sector 2",
     "servicio": "ingreso"
@@ -3861,7 +3898,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k105",
+    "id": "k106",
     "tipo": "servicio",
     "nombre": "Baños químicos",
     "servicio": "banos"
@@ -3877,7 +3914,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k106",
+    "id": "k107",
     "tipo": "servicio",
     "nombre": "Baños del SUM",
     "servicio": "banos"
@@ -3893,7 +3930,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k107",
+    "id": "k108",
     "tipo": "servicio",
     "nombre": "Estacionamiento",
     "servicio": "estacionamiento"
@@ -3909,7 +3946,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k108",
+    "id": "k109",
     "tipo": "servicio",
     "nombre": "Parque de maquinarias Chelala (empresa)",
     "servicio": "maquinaria"
@@ -3925,7 +3962,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "ruta-109",
+    "id": "ruta-110",
     "tipo": "ruta",
     "nombre": "RP N° 33"
    },
@@ -3970,7 +4007,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "ruta-110",
+    "id": "ruta-111",
     "tipo": "ruta",
     "nombre": "RP N° 41"
    },
@@ -4031,7 +4068,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "calle-111",
+    "id": "calle-112",
     "tipo": "calle",
     "nombre": "Calle Manuel Soria",
     "superficie": "asfalto"
@@ -4069,7 +4106,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "calle-112",
+    "id": "calle-113",
     "tipo": "calle",
     "nombre": "Calle America",
     "superficie": "tierra"
@@ -4119,7 +4156,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "calle-113",
+    "id": "calle-114",
     "tipo": "calle",
     "nombre": "Calle Cristobal Colon",
     "superficie": "asfalto"
@@ -4165,7 +4202,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-114",
+    "id": "camino-115",
     "tipo": "camino",
     "nombre": "Camino interno principal"
    },
@@ -4186,7 +4223,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-115",
+    "id": "camino-116",
     "tipo": "camino",
     "nombre": "camino interno"
    },
@@ -4207,7 +4244,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-116",
+    "id": "camino-117",
     "tipo": "camino",
     "nombre": "camino inerno"
    },
@@ -4228,7 +4265,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-117",
+    "id": "camino-118",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4249,7 +4286,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-118",
+    "id": "camino-119",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4278,7 +4315,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-119",
+    "id": "camino-120",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4299,7 +4336,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-120",
+    "id": "camino-121",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4320,7 +4357,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-121",
+    "id": "camino-122",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4341,7 +4378,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-122",
+    "id": "camino-123",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4362,7 +4399,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-123",
+    "id": "camino-124",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4383,7 +4420,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-124",
+    "id": "camino-125",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4404,7 +4441,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-125",
+    "id": "camino-126",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4425,7 +4462,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-126",
+    "id": "camino-127",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4446,7 +4483,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-127",
+    "id": "camino-128",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4467,7 +4504,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-128",
+    "id": "canal-129",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4489,7 +4526,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-129",
+    "id": "canal-130",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4603,7 +4640,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-130",
+    "id": "canal-131",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4681,7 +4718,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-131",
+    "id": "canal-132",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4727,7 +4764,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-132",
+    "id": "canal-133",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4761,7 +4798,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-133",
+    "id": "canal-134",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4791,7 +4828,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-134",
+    "id": "canal-135",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4821,7 +4858,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-135",
+    "id": "canal-136",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4847,7 +4884,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-136",
+    "id": "canal-137",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4885,7 +4922,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-137",
+    "id": "canal-138",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4919,7 +4956,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-138",
+    "id": "canal-139",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4941,7 +4978,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-139",
+    "id": "canal-140",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4963,7 +5000,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-140",
+    "id": "canal-141",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4985,7 +5022,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-141",
+    "id": "canal-142",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -5007,7 +5044,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-142",
+    "id": "canal-143",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -5029,7 +5066,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-143",
+    "id": "canal-144",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -5051,7 +5088,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-144",
+    "id": "canal-145",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5081,7 +5118,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-145",
+    "id": "canal-146",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5119,7 +5156,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-146",
+    "id": "canal-147",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5141,7 +5178,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-147",
+    "id": "canal-148",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5163,7 +5200,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k148",
+    "id": "k149",
     "tipo": "riego",
     "nombre": "Tanque australiano",
     "servicio": "tanque"
@@ -5179,7 +5216,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k149",
+    "id": "k150",
     "tipo": "riego",
     "nombre": "Pozo de agua",
     "servicio": "pozo"
@@ -5195,7 +5232,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k150",
+    "id": "k151",
     "tipo": "riego",
     "nombre": "Pozo de agua",
     "servicio": "pozo"
@@ -5211,7 +5248,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k151",
+    "id": "k152",
     "tipo": "riego",
     "nombre": "Chimenea de riego",
     "servicio": "chimenea"
@@ -5227,7 +5264,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k152",
+    "id": "k153",
     "tipo": "riego",
     "nombre": "Chimenea de riego",
     "servicio": "chimenea"
@@ -5243,7 +5280,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k153",
+    "id": "k154",
     "tipo": "riego",
     "nombre": "Chimenea de riego",
     "servicio": "chimenea"
@@ -5259,7 +5296,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k154",
+    "id": "k155",
     "tipo": "lote",
     "nombre": "Estanque",
     "cultivo": "estanque",
