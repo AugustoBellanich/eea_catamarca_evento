@@ -3916,22 +3916,6 @@
    "properties": {
     "id": "k107",
     "tipo": "servicio",
-    "nombre": "Baños del SUM",
-    "servicio": "banos"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -65.7278075,
-     -28.4683633
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "k108",
-    "tipo": "servicio",
     "nombre": "Estacionamiento",
     "servicio": "estacionamiento"
    },
@@ -3946,7 +3930,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k109",
+    "id": "k108",
     "tipo": "servicio",
     "nombre": "Parque de maquinarias Chelala (empresa)",
     "servicio": "maquinaria"
@@ -3962,7 +3946,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "ruta-110",
+    "id": "ruta-109",
     "tipo": "ruta",
     "nombre": "RP N° 33"
    },
@@ -4007,7 +3991,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "ruta-111",
+    "id": "ruta-110",
     "tipo": "ruta",
     "nombre": "RP N° 41"
    },
@@ -4068,7 +4052,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "calle-112",
+    "id": "calle-111",
     "tipo": "calle",
     "nombre": "Calle Manuel Soria",
     "superficie": "asfalto"
@@ -4106,7 +4090,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "calle-113",
+    "id": "calle-112",
     "tipo": "calle",
     "nombre": "Calle America",
     "superficie": "tierra"
@@ -4156,7 +4140,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "calle-114",
+    "id": "calle-113",
     "tipo": "calle",
     "nombre": "Calle Cristobal Colon",
     "superficie": "asfalto"
@@ -4202,7 +4186,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-115",
+    "id": "camino-114",
     "tipo": "camino",
     "nombre": "Camino interno principal"
    },
@@ -4223,7 +4207,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-116",
+    "id": "camino-115",
     "tipo": "camino",
     "nombre": "camino interno"
    },
@@ -4244,7 +4228,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-117",
+    "id": "camino-116",
     "tipo": "camino",
     "nombre": "camino inerno"
    },
@@ -4265,7 +4249,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-118",
+    "id": "camino-117",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4286,7 +4270,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-119",
+    "id": "camino-118",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4315,7 +4299,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-120",
+    "id": "camino-119",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4336,7 +4320,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-121",
+    "id": "camino-120",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4357,7 +4341,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-122",
+    "id": "camino-121",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4378,7 +4362,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-123",
+    "id": "camino-122",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4399,7 +4383,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-124",
+    "id": "camino-123",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4420,7 +4404,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-125",
+    "id": "camino-124",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4441,7 +4425,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-126",
+    "id": "camino-125",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4462,7 +4446,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-127",
+    "id": "camino-126",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4483,7 +4467,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "camino-128",
+    "id": "camino-127",
     "tipo": "camino",
     "nombre": "Camino interno"
    },
@@ -4504,7 +4488,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-129",
+    "id": "canal-128",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4526,7 +4510,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-130",
+    "id": "canal-129",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4640,7 +4624,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-131",
+    "id": "canal-130",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4718,7 +4702,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-132",
+    "id": "canal-131",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4764,7 +4748,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-133",
+    "id": "canal-132",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -4798,7 +4782,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-134",
+    "id": "canal-133",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4828,7 +4812,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-135",
+    "id": "canal-134",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4858,7 +4842,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-136",
+    "id": "canal-135",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4884,7 +4868,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-137",
+    "id": "canal-136",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4922,7 +4906,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-138",
+    "id": "canal-137",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4956,7 +4940,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-139",
+    "id": "canal-138",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -4978,7 +4962,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-140",
+    "id": "canal-139",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -5000,7 +4984,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-141",
+    "id": "canal-140",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -5022,7 +5006,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-142",
+    "id": "canal-141",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -5044,7 +5028,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-143",
+    "id": "canal-142",
     "tipo": "canal",
     "nombre": "Acequia",
     "clase": "acequia"
@@ -5066,7 +5050,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-144",
+    "id": "canal-143",
     "tipo": "canal",
     "nombre": "Canal abierto",
     "clase": "canal"
@@ -5088,7 +5072,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-145",
+    "id": "canal-144",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5118,7 +5102,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-146",
+    "id": "canal-145",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5156,7 +5140,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-147",
+    "id": "canal-146",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5178,7 +5162,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "canal-148",
+    "id": "canal-147",
     "tipo": "canal",
     "nombre": "Cañería subterránea",
     "clase": "caneria"
@@ -5200,7 +5184,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k149",
+    "id": "k148",
     "tipo": "riego",
     "nombre": "Tanque australiano",
     "servicio": "tanque"
@@ -5216,7 +5200,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k150",
+    "id": "k149",
     "tipo": "riego",
     "nombre": "Pozo de agua",
     "servicio": "pozo"
@@ -5232,7 +5216,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k151",
+    "id": "k150",
     "tipo": "riego",
     "nombre": "Pozo de agua",
     "servicio": "pozo"
@@ -5248,7 +5232,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k152",
+    "id": "k151",
     "tipo": "riego",
     "nombre": "Chimenea de riego",
     "servicio": "chimenea"
@@ -5264,7 +5248,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k153",
+    "id": "k152",
     "tipo": "riego",
     "nombre": "Chimenea de riego",
     "servicio": "chimenea"
@@ -5280,7 +5264,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k154",
+    "id": "k153",
     "tipo": "riego",
     "nombre": "Chimenea de riego",
     "servicio": "chimenea"
@@ -5296,7 +5280,7 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "k155",
+    "id": "k154",
     "tipo": "lote",
     "nombre": "Estanque",
     "cultivo": "estanque",
