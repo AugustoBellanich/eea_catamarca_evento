@@ -16,8 +16,14 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
   activada. Con el recorrido completo, la foto lleva la insignia "Recorrido completo".
 - Vista de demostración con lotes inventados: `?demo`.
 - "Estás aquí" con el GPS del teléfono y botón "Más cercana".
-- Ficha de cada estación; se abre directo con `#e1`, `#e2`… (la 13, Girasol y romero, también con `#girasol-romero`):
-  para los QR de cada parada.
+- Ficha de cada estación con el mismo orden en todas: "Qué vas a ver" (una frase), ilustración (o foto cuando llegue),
+  "Sobre la estación" (o "Sin datos por ahora"), puntos destacados, profesionales y los servicios de INTA de esa área.
+  Se abre directo con `#e1` … `#e12` y `#sum` (charlas del SUM): para los QR de cada parada.
+- **Servicios** (quinta pestaña): las líneas de negocio de la EEA vía INTEA, como una vidriera por área (laboratorios,
+  agricultura, producción animal, tecnología), con lo que incluye cada una, el correo del responsable y "Ver en el mapa".
+- **Sala de pósters** (`posters.html`, desde la ficha de la estación 12): los pósters uno por uno, como en una muestra,
+  con placa de título y autores, para acercar con dos dedos y con acceso a la estación relacionada.
+- **Guía de uso**: botón "?" del encabezado; se muestra sola la primera vez (después de la portada) y se puede omitir.
 - Foto con marco de los 70 años para compartir o descargar. La foto no sale del teléfono.
 - Funciona con poca señal después de la primera carga (service worker).
 
@@ -26,7 +32,10 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
 | Archivo | Qué se toca |
 |---|---|
 | `config.js` | Centro del predio, imagen base, zonas y colores, radio de sello, contacto, Instagram, hashtag, concurso |
-| `datos/agenda.js` | Agenda y avisos de respaldo (sin planilla o sin señal) |
+| `datos/agenda.js` | Agenda y avisos de respaldo (sin planilla o sin señal): hoy, el cronograma y las charlas del SUM |
+| `datos/servicios.js` | Líneas de negocio de la sección Servicios (de la lista de la organización y el POA 2026 del PPV) |
+| `datos/posters.js`, `img/posters/` | Pósters de la sala virtual: título, área, autores (solo si figuran) e imagen de la primera página del PDF (`-mini` para la grilla) |
+| `posters.html` | Sala de pósters (página aparte, sin Leaflet) |
 | `plantillas/` | Encabezados de la planilla de agenda y avisos |
 | `datos/provisorios.js` | Formato viejo de ubicaciones provisorias; hoy vacío (las provisorias son marcadores del KML) |
 | `lib/fuentes/` | Tipografía Nunito (licencia SIL OFL), incluida para que ande sin señal |
@@ -35,7 +44,7 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
 | `herramientas/kml_a_geojson.py` | Pasa el KML/KMZ de Google Earth a `datos/estaciones.geojson` |
 | `herramientas/kml_editable.py` | Reordena un KML en carpetas y con colores (estaciones, lotes por cultivo, vías, canales), para seguir dibujando en Google Earth |
 | `fuentes/` | KML originales |
-| `datos/estaciones.json` | Fichas: nombre corto del cartel, ícono, zona, textura (`patron`), textos, foto y `enlaces` (`[{"texto": "Video", "url": "…"}]`). Los `null` se completan con lo que mande cada responsable |
+| `datos/estaciones.json` | Fichas: nombre corto del cartel, ícono, zona, textura (`patron`), `resumen` (qué vas a ver), `descripcion` (`null` = "Sin datos por ahora"), `destacados`, `profesionales`, `vinculos`, `intea` (ids de `datos/servicios.js`), `foto` y `enlaces` (`[{"texto": "Video", "url": "…", "destacado": true}]`). Los `null` se completan con lo que mande cada responsable |
 | `datos/demo.geojson` | Lotes inventados, solo para mostrar el estilo |
 | `datos/estaciones.geojson` | Ubicación de cada estación (sale del modo editor) |
 | `estilos.css` | Colores (el verde es provisorio hasta tener los oficiales de la campaña) |
@@ -195,7 +204,9 @@ solo el número; después número e ícono; de cerca, también el nombre). Los c
 
 ## Ubicar las estaciones desde Google Earth (recomendado)
 
-El KML vigente es `fuentes/predio-2026-11-25c.kml` (el `25` es el que exportó Augusto con canales, acequias y cañerías, tal cual; el `25b` es ese reordenado; el `25c` saca el sendero del algodón y pone la estación 12 en el punto de encuentro, junto al ingreso del Sector 2): carpetas (predio, estaciones, lotes por cultivo, edificios, servicios,
+El KML vigente es `fuentes/predio-2026-12-01.kml`: el `25c` con las estaciones y servicios del KML que pasó Augusto el 1/12/2026
+(numeración del cronograma: en ese KML la 11 era Pósters y la 12 Apicultura; se tomó el número del cronograma y el punto de cada
+una) más baños, estacionamiento y el parque de maquinarias Chelala. Antes: `fuentes/predio-2026-11-25c.kml` (el `25` es el que exportó Augusto con canales, acequias y cañerías, tal cual; el `25b` es ese reordenado; el `25c` saca el sendero del algodón y pone la estación 12 en el punto de encuentro, junto al ingreso del Sector 2): carpetas (predio, estaciones, lotes por cultivo, edificios, servicios,
 vías, canales), los colores de cada zona, las correcciones ya aplicadas y, en cada elemento, qué entiende el sitio. Abrirlo en
 Google Earth, agregar lo nuevo y exportar la carpeta completa. Para reordenar en carpetas un KML exportado:
 `python herramientas/kml_editable.py fuentes/archivo.kml fuentes/salida.kml`. El conversor saltea toda carpeta cuyo nombre
