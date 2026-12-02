@@ -202,6 +202,12 @@ caminos cargados, "Cómo llegar" puede seguirlos en lugar de ir en línea recta.
 vista previa) y clave `CLAVE_METRICAS` cargada como Secret (la tiene Augusto; para cambiarla: Settings → Variables and
 secrets). Sirve también para `sorteo.html`.
 
+**Panel en vivo:** `https://inta70-catamarca.pages.dev/panel.html` (con la clave de métricas; no está enlazado desde el
+sitio). Muestra visitantes, activos por media hora, estaciones (ficha, QR y sellos), cómo llegaron, QR y escáner, empresas,
+pósters, servicios, enlaces, encuesta y todas las acciones, solo del día de la jornada o todo. Se actualiza cada 5 minutos;
+`/api/resumen` guarda su respuesta 3 minutos en la caché para no gastar el cupo diario de lecturas de D1 (5 millones de
+filas). "Descargar" baja el resumen en JSON.
+
 ## Sorteo del pasaporte
 
 Quien completa el pasaporte (las 13 paradas) puede dejar su correo, con una casilla de consentimiento, para participar del

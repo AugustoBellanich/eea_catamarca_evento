@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel en vivo · INTA a Puertas Abiertas 70 años</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<!-- Panel de la organización: lo que va pasando en el sitio durante la jornada. Lee /api/resumen con la clave de métricas
+     (CLAVE_METRICAS). No muestra datos personales: solo conteos. Se actualiza solo cada 5 minutos. -->
+<style>
+  @font-face { font-family: Nunito; font-weight: 400 900; src: url(lib/fuentes/nunito-latin-400-normal.woff2); }
+  @font-face { font-family: Nunito; font-weight: 800; src: url(lib/fuentes/nunito-latin-800-normal.woff2); }
+  :root { --azul: #008bd2; --azul-o: #005f91; --rojo: #e30613; --gris: #3c3c3b; --suave: #6b7a86; --borde: #e3e8ec; --fondo: #f4f7f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--gris); background: var(--fondo); }
+  header { background: var(--azul); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  header img { height: 38px; }
+  header h1 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+  header p { margin: 2px 0 0; font-size: .85rem; opacity: .9; }
+  .herr { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .herr button, .herr select { font: inherit; font-weight: 800; font-size: .85rem; border: 0; border-radius: 99px; padding: 8px 14px; background: #fff; color: var(--azul-o); cursor: pointer; }
+  .herr .estado { font-size: .8rem; opacity: .9; }
+  main { max-width: 1200px; margin: 0 auto; padding: 18px 16px 40px; }
+  .acceso { max-width: 420px; margin: 40px auto; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .acceso input { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; margin: 8px 0 12px; }
+  .acceso button { font: inherit; font-weight: 800; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--azul); color: #fff; cursor: pointer; }
+  .error { color: var(--rojo); font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #fff; border-radius: 14px; padding: 14px 16px; border: 1px solid var(--borde); }
+  .kpi b { display: block; font-size: 2rem; font-weight: 900; color: var(--azul-o); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: .85rem; font-weight: 700; color: var(--suave); }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .caja { background: #fff; border-radius: 14px; padding: 14px 16px 10px; border: 1px solid var(--borde); }
+  .caja.ancha { grid-column: 1 / -1; }
+  .caja h2 { margin: 0 0 2px; font-size: 1rem; font-weight: 900; }
+  .caja .sub { margin: 0 0 10px; font-size: .8rem; color: var(--suave); }
+  .barra { display: grid; grid-template-columns: minmax(90px, 40%) 1fr 44px; gap: 8px; align-items: center; font-size: .85rem; margin: 5px 0; }
+  .barra .et { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barra .pista { display: block; height: 14px; background: #eef3f6; border-radius: 99px; overflow: hidden; }
+  .barra .llena { display: block; height: 100%; background: var(--azul); border-radius: 99px; }
+  .barra .n { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .vacio { color: var(--suave); font-size: .85rem; margin: 6px 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 6px; border-bottom: 1px solid var(--borde); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: .75rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+  .franjas { display: flex; align-items: flex-end; gap: 4px; height: 170px; padding-top: 18px; overflow-x: auto; }
+  .franja { flex: 1 0 26px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .franja .col { width: 100%; background: var(--azul); border-radius: 6px 6px 0 0; min-height: 2px; position: relative; }
+  .franja .col i { position: absolute; top: -17px; left: 0; right: 0; text-align: center; font-style: normal; font-size: .7rem; font-weight: 800; }
+  .franja small { font-size: .65rem; color: var(--suave); margin-top: 4px; }
+  .preg { margin-bottom: 12px; } .preg h3 { margin: 6px 0 4px; font-size: .88rem; }
+  footer { text-align: center; font-size: .75rem; color: var(--suave); margin-top: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo-inta70-blanco-izquierda.png" alt="INTA 70 años">
+  <div><h1>Panel en vivo · INTA a Puertas Abiertas</h1><p>Uso del mapa de la jornada (conteos anónimos)</p></div>
+  <div class="herr" id="herr" hidden>
+    <select id="dia"><option value="dia">Solo el día de la jornada</option><option value="todo">Todo (incluye pruebas)</option></select>
+    <button type="button" id="actualizar">Actualizar</button>
+    <button type="button" id="descargar">Descargar</button>
+    <span class="estado" id="estado"></span>
+  </div>
+</header>
+<main>
+  <form class="acceso" id="acceso">
+    <label for="clave"><b>Clave de métricas</b></label>
+    <input id="clave" type="password" autocomplete="current-password">
+    <button type="submit">Entrar</button>
+    <p class="error" id="error"></p>
+  </form>
+  <div id="panel" hidden></div>
+  <footer>Se actualiza solo cada 5 minutos (los datos del servidor se renuevan cada 3). Sin señal, los teléfonos guardan los
+    eventos y los mandan después: los números pueden seguir subiendo al terminar la jornada.</footer>
+</main>
+<script src="config.js"></script>
+<script src="datos/estaciones.js"></script>
+<script src="datos/posters.js"></script>
+<script>
+(() => {
+  const C = window.CONFIG || {}, $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const EST = {}; ((window.ESTACIONES || {}).estaciones || []).forEach((e) => (EST[e.id] = e.id === "sum" ? "SUM" : `${e.numero}. ${e.corto || e.nombre}`));
+  const POS = {}; (window.POSTERS || []).forEach((p) => (POS[p.id] = p.titulo));
+  const EMP = {}; (C.empresas || []).forEach((e) => (EMP[e.id] = e.nombre));
+  const ORIGEN = { entrada: "QR de la entrada", qr: "QR de una estación", directo: "Enlace directo (WhatsApp, redes…)" };
+  const NOMBRE_EV = { visita: "Abrió el sitio", bienvenida: "Pasó la portada", ficha: "Abrió una ficha", qr: "Leyó un QR", sello: "Selló una estación",
+    recorrido_completo: "Completó el pasaporte", como_llegar: "Pidió cómo llegar", cercana: "Buscó la estación más cercana", lista: "Abrió la lista",
+    agenda: "Abrió la agenda", avisos: "Abrió los avisos", pasaporte: "Abrió el pasaporte", llevar_pasaporte: "Se llevó el pasaporte",
+    foto_abrir: "Abrió la foto 70", foto_armada: "Armó su foto", foto_compartir: "Compartió su foto", foto_descargar: "Descargó su foto",
+    instagram: "Fue a Instagram", modo: "Cambió el modo del mapa", capa: "Cambió una capa", ubicacion: "Activó la ubicación",
+    encuesta_abrir: "Abrió la encuesta", encuesta_enviada: "Respondió la encuesta", enlace: "Tocó un enlace", servicios: "Abrió Servicios",
+    servicio_contacto: "Tocó un contacto de servicio", servicio_ficha: "Abrió un servicio del predio", posters: "Entró a los pósters",
+    poster: "Vio un póster", poster_ampliar: "Amplió un póster", guia: "Vio la guía", guia_omitir: "Salteó la guía", sponsor: "Abrió una empresa",
+    posters_filtro: "Filtró pósters", sorteo_anotado: "Se anotó al sorteo", escanear: "Usó el escáner del pasaporte" };
+  const SERV = Object.assign({}, ...Object.entries(C.fichasServicio || {}).map(([k, v]) => ({ [k]: v.titulo || k })));
+  let clave = "", datos = null, reloj = null;
+  try { clave = localStorage.getItem("pa70-panel-clave") || ""; } catch (_) {}
+
+  const barras = (filas, max) => {
+    if (!filas.length) return `<p class="vacio">Todavía sin datos.</p>`;
+    const tope = max || Math.max(...filas.map((f) => f[1]), 1);
+    return filas.map(([et, n]) => `<div class="barra"><span class="et" title="${esc(et)}">${esc(et)}</span><span class="pista"><span class="llena" style="width:${(100 * n / tope).toFixed(1)}%"></span></span><span class="n">${n}</span></div>`).join("");
+  };
+  const caja = (titulo, sub, cuerpo, ancha) => `<section class="caja${ancha ? " ancha" : ""}"><h2>${esc(titulo)}</h2>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}${cuerpo}</section>`;
+  const suma = (lista, f) => lista.filter(f).reduce((t, r) => t + r.personas, 0);
+
+  function dibujar(d) {
+    const ev = (n) => d.eventos.find((e) => e.evento === n) || { veces: 0, personas: 0 };
+    // última media hora con datos = "ahora", si es la franja actual
+    const ahoraF = (() => { const t = new Date(Date.now() - 3 * 3600e3); return `${String(t.getUTCHours()).padStart(2, "0")}:${t.getUTCMinutes() < 30 ? "00" : "30"}`; })();
+    const enLaFranja = (d.franjas.find((f) => f.franja === ahoraF) || {}).personas || 0;
+    const kpis = [
+      [d.visitantes, "Visitantes (teléfonos distintos)"], [enLaFranja, `Activos en esta media hora (${ahoraF})`],
+      [ev("sello").veces, "Sellos puestos"], [d.recorrido_completo, "Completaron el pasaporte"], [d.sorteo_anotados, "Anotados al sorteo"],
+      [d.encuestas, "Encuestas respondidas"], [ev("foto_compartir").personas, "Compartieron su foto"], [ev("como_llegar").personas, "Pidieron cómo llegar"],
+    ];
+    // estaciones: fichas, QR (cámara o escáner) y sellos por modo
+    const ids = Object.keys(EST);
+    const filaEst = ids.map((id) => {
+      const fichas = (d.fichas.find((f) => f.detalle === id) || {}).personas || 0;
+      const qr = suma(d.qr, (r) => (r.evento === "qr" && r.detalle === id) || (r.evento === "escanear" && /^ok\|/.test(r.detalle) && r.detalle.endsWith("|" + id)));
+      const sq = (d.sellos.find((s) => s.detalle === id + "|qr") || {}).personas || 0;
+      const sg = (d.sellos.find((s) => s.detalle === id + "|gps") || {}).personas || 0;
+      return { id, fichas, qr, sq, sg };
+    });
+    const qrEntrada = suma(d.qr, (r) => r.evento === "qr" && r.detalle === "entrada");
+    const esc_ = d.qr.filter((r) => r.evento === "escanear");
+    const escAbrir = suma(esc_, (r) => r.detalle === "abrir"), escOk = suma(esc_, (r) => /^ok\|/.test(r.detalle)), escSinCam = suma(esc_, (r) => r.detalle === "sin_camara");
+    const maxF = Math.max(...d.franjas.map((f) => f.personas), 1);
+    const encuesta = ((C.encuesta || {}).preguntas || []).map((p) => {
+      const r = d.encuesta[p.id] || {}, filas = p.opciones.map(([k, t]) => [t, r[k] || 0]).filter((f) => f[1] > 0);
+      return `<div class="preg"><h3>${esc(p.texto)}</h3>${barras(filas)}</div>`;
+    }).join("");
+    const ultimo = d.ultimo ? new Date(d.ultimo).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }) : "—";
+    $("#panel").innerHTML = `
+      <div class="kpis">${kpis.map(([n, t]) => `<div class="kpi"><b>${n}</b><span>${esc(t)}</span></div>`).join("")}</div>
+      <div class="grilla">
+        ${caja("Personas activas por media hora", `Teléfonos distintos que usaron el mapa en cada franja (hora argentina). Último evento recibido: ${ultimo}.`,
+          d.franjas.length ? `<div class="franjas">${d.franjas.map((f) => `<div class="franja" title="${f.franja}: ${f.personas} personas"><div class="col" style="height:${(100 * f.personas / maxF).toFixed(1)}%"><i>${f.personas}</i></div><small>${f.franja}</small></div>`).join("")}</div>` : `<p class="vacio">Todavía sin datos.</p>`, true)}
+        ${caja("Estaciones", "Personas distintas por estación: abrieron la ficha, leyeron su QR y la sellaron (por QR o al pasar cerca con GPS).",
+          `<table><thead><tr><th>Estación</th><th>Ficha</th><th>QR</th><th>Sello QR</th><th>Sello GPS</th></tr></thead><tbody>${filaEst.map((f) =>
+            `<tr><td>${esc(EST[f.id])}</td><td>${f.fichas}</td><td>${f.qr}</td><td>${f.sq}</td><td>${f.sg}</td></tr>`).join("")}</tbody></table>`, true)}
+        ${caja("¿Cómo llegaron al sitio?", "Primera entrada de cada teléfono.", barras(d.origenes.map((o) => [ORIGEN[o.origen] || o.origen, o.personas])))}
+        ${caja("QR y escáner", "", barras([["Leyeron el QR de la entrada", qrEntrada], ["Abrieron el escáner del pasaporte", escAbrir], ["Sellaron con el escáner", escOk], ["El escáner no pudo usar la cámara", escSinCam]]))}
+        ${caja("Empresas", "Personas que abrieron la tarjeta de cada empresa.", barras(d.empresas.map((r) => [EMP[r.detalle] || r.detalle, r.personas])))}
+        ${caja("Pósters", "Personas que vieron cada póster.", barras(d.posters.map((r) => [POS[r.detalle] || r.detalle, r.personas])))}
+        ${caja("Servicios del predio y líneas INTEA", "Fichas de servicios abiertas y contactos tocados.", barras(d.servicios.map((r) => [SERV[r.detalle] || r.detalle, r.personas])))}
+        ${caja("Enlaces más tocados", "", barras(d.enlaces.slice(0, 12).map((r) => [r.detalle, r.personas])))}
+        ${caja("Encuesta", `${d.encuestas} respuestas.`, encuesta || `<p class="vacio">Todavía sin respuestas.</p>`, true)}
+        ${caja("Todo lo que hicieron", "Veces y personas distintas por acción.", `<table><thead><tr><th>Acción</th><th>Veces</th><th>Personas</th></tr></thead><tbody>${d.eventos.map((e) =>
+          `<tr><td>${esc(NOMBRE_EV[e.evento] || e.evento)}</td><td>${e.veces}</td><td>${e.personas}</td></tr>`).join("")}</tbody></table>`, true)}
+      </div>`;
+  }
+
+  async function cargar() {
+    const dia = $("#dia").value === "dia" ? `&dia=${encodeURIComponent(C.fechaISO || "")}` : "";
+    $("#estado").textContent = "Actualizando…";
+    try {
+      const r = await fetch(`api/resumen?clave=${encodeURIComponent(clave)}${dia}`, { cache: "no-store" });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error === "clave" ? "Clave incorrecta." : d.error === "no configurado" ? "La base o la clave no están configuradas en Cloudflare." : "No se pudo leer.");
+      datos = d; dibujar(d);
+      $("#acceso").hidden = true; $("#panel").hidden = false; $("#herr").hidden = false;
+      try { localStorage.setItem("pa70-panel-clave", clave); } catch (_) {}
+      $("#estado").textContent = "Actualizado " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+    } catch (e) {
+      $("#estado").textContent = "Sin conexión: se reintenta en 5 min";
+      if (!datos) { $("#error").textContent = e.message; $("#acceso").hidden = false; }
+    }
+  }
+  $("#acceso").addEventListener("submit", (e) => { e.preventDefault(); clave = $("#clave").value.trim(); $("#error").textContent = ""; cargar(); });
+  $("#actualizar").addEventListener("click", cargar);
+  $("#dia").addEventListener("change", cargar);
+  $("#descargar").addEventListener("click", () => {
+    if (!datos) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" }));
+    a.download = `metricas-puertas-abiertas-${datos.dia}-${new Date().toISOString().slice(11, 16).replace(":", "")}.json`; a.click();
+  });
+  clearInterval(reloj); reloj = setInterval(() => { if (clave && !document.hidden) cargar(); }, 5 * 60e3);
+  if (clave) cargar();
+})();
+</script>
+</body>
+</html>
