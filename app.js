@@ -1343,6 +1343,13 @@
     if (leer("pa70-bienvenida", false) || EDITOR) return;
     $("#bienvenida").hidden = false;
     if (C.logo) $("#bv-logo").src = C.logo; else $("#bv-logo").hidden = true;
+    // logos de las empresas presentes (solo las que tienen su logo cargado; sin dibujar ni recolorear)
+    const conLogo = (C.empresas || []).filter((e) => e.logo);
+    if (conLogo.length) {
+      $("#bv-empresas .pt-logos").innerHTML = conLogo.map((e) =>
+        `<span class="pt-logo-emp${e.logoOscuro ? " oscuro" : ""}"><img src="${esc(e.logo)}" alt="${esc(e.nombre)}" loading="lazy"></span>`).join("");
+      $("#bv-empresas").hidden = false;
+    }
     $("#bienvenida-empezar").addEventListener("click", () => {
       $("#bienvenida").classList.add("saliendo");
       setTimeout(() => ($("#bienvenida").hidden = true), 350);
