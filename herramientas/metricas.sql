@@ -34,5 +34,8 @@ CREATE TABLE IF NOT EXISTS sorteo (
 -- Visitantes distintos:          SELECT COUNT(DISTINCT dispositivo) FROM eventos;
 -- Fichas más vistas:             SELECT detalle, COUNT(DISTINCT dispositivo) p FROM eventos WHERE evento='ficha' GROUP BY detalle ORDER BY p DESC;
 -- Sellos por QR o GPS:           SELECT detalle, COUNT(*) FROM eventos WHERE evento='sello' GROUP BY detalle;
+-- Entradas por el QR general:    SELECT COUNT(DISTINCT dispositivo) FROM eventos WHERE evento='qr' AND detalle='entrada';
+-- QR leídos por estación:        SELECT detalle, COUNT(DISTINCT dispositivo) FROM eventos WHERE evento='qr' GROUP BY detalle;
+-- Escáner del pasaporte:         SELECT detalle, COUNT(*) FROM eventos WHERE evento='escanear' GROUP BY detalle;
 -- Visitantes por hora (Arg.):    SELECT strftime('%H', hora, '-3 hours') h, COUNT(DISTINCT dispositivo) FROM eventos GROUP BY h;
 -- Respuestas por procedencia:    SELECT json_extract(respuestas,'$.procedencia') v, COUNT(*) FROM encuestas GROUP BY v;

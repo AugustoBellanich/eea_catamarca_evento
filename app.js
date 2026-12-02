@@ -9,6 +9,10 @@
   const params = new URLSearchParams(location.search);
   const EDITOR = params.has("editar");
   const DEMO = params.has("demo");
+  // QR general de la entrada (?qr=entrada): se cuenta una vez (metricas.js lo marca en la visita) y se saca de la
+  // dirección para que una recarga o un enlace compartido no vuelvan a contar como entrada por QR.
+  const POR_ENTRADA = params.get("qr") === "entrada";
+  if (POR_ENTRADA) { params.delete("qr"); history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : "") + location.hash); }
   const KE = { respuestas: "pa70-encuesta", enviada: "pa70-encuesta-enviada", pendiente: "pa70-encuesta-pendiente", ofrecida: "pa70-encuesta-ofrecida" };
   const K = { borrador: "pa70-geojson-borrador", sellos: "pa70-sellos", leidos: "pa70-avisos-leidos", agenda: "pa70-agenda-cache" };
 
@@ -31,6 +35,7 @@
 
   // Métricas anónimas de uso (metricas.js): qué se abre y qué se usa, sin datos personales ni ubicación.
   const medir = (evento, detalle) => { if (window.Metricas) Metricas.evento(evento, detalle); };
+  if (POR_ENTRADA) medir("qr", "entrada");
   function leer(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (_) { return def; } }
   function escribir(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* sin almacenamiento */ } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
@@ -1252,7 +1257,7 @@
     { sel: ".capas .boton-modo", t: "Capas", x: "Cambiá a la imagen satelital y mostrá u ocultá baños, estacionamiento, riego y cultivos." },
     { sel: "#btn-avisos", t: "Avisos", x: "Novedades de la organización durante la jornada. Si hay algo nuevo, la campana lo marca." },
     { sel: '[data-pestana="agenda"]', t: "Agenda", x: "El cronograma del día y los horarios de las charlas del SUM, con lo que está pasando ahora." },
-    { sel: '[data-pestana="pasaporte"]', t: "Pasaporte", x: "Juntá los sellos de las estaciones escaneando su QR o pasando cerca. Se guarda en tu teléfono, sin registrarte." },
+    { sel: '[data-pestana="pasaporte"]', t: "Pasaporte", x: "Juntá los sellos de las estaciones escaneando su QR (botón Escanear) o pasando cerca. Se guarda en tu teléfono, sin registrarte." },
     { sel: '[data-pestana="foto"]', t: "Foto 70 años", x: "Sacate una foto con el marco de los 70 años de INTA y compartila. La foto no sale de tu teléfono." },
     { sel: '[data-pestana="servicios"]', t: "Servicios", x: "Lo que INTA ofrece: análisis de laboratorio, semillas, aceite, animales, sensores y más, con el contacto de cada área." },
     { sel: "#btn-ayuda", t: "¿Dudas?", x: "Tocá este botón cuando quieras para volver a ver la guía. ¡Buen recorrido!" },
@@ -1348,6 +1353,115 @@
     try { await navigator.clipboard.writeText(url); avisar("Enlace copiado: abrilo en el otro navegador."); }
     catch (_) { $("#llevar-url").hidden = false; $("#llevar-url").textContent = url; }
   });
+  // ---------- Escáner de QR (botón del pasaporte) ----------
+  // Sella sin salir del sitio: abre la cámara trasera, lee el QR de la estación y la sella como si se hubiera abierto
+  // su enlace. La imagen se procesa en el teléfono y no se guarda ni se manda. Usa el lector del navegador
+  // (BarcodeDetector) y, donde no existe (iPhone, Firefox), lib/jsQR.js, que se carga recién al abrir el escáner.
+  const ESC = { flujo: null, activo: false, ultimo: "" };
+  const hostPublico = (() => { try { return new URL(C.sitioPublico).host; } catch (_) { return ""; } })();
+  function cargarJsQR() {
+    if (window.jsQR) return Promise.resolve(window.jsQR);
+    return new Promise((ok, mal) => {
+      const s = document.createElement("script"); s.src = "lib/jsQR.js";
+      s.onload = () => (window.jsQR ? ok(window.jsQR) : mal(new Error("jsQR"))); s.onerror = mal;
+      document.head.appendChild(s);
+    });
+  }
+  async function prepararLector() {
+    if ("BarcodeDetector" in window) {
+      try {
+        const formatos = await BarcodeDetector.getSupportedFormats();
+        if (formatos.includes("qr_code")) {
+          const d = new BarcodeDetector({ formats: ["qr_code"] });
+          return async (v) => { const r = await d.detect(v); return r.length ? r[0].rawValue : null; };
+        }
+      } catch (_) { /* se usa jsQR */ }
+    }
+    const jsQR = await cargarJsQR();
+    const lienzo = document.createElement("canvas"), cx = lienzo.getContext("2d", { willReadFrequently: true });
+    return async (v) => {
+      const w = v.videoWidth, h = v.videoHeight; if (!w || !h) return null;
+      const k = Math.min(1, 720 / Math.max(w, h));
+      lienzo.width = Math.round(w * k); lienzo.height = Math.round(h * k);
+      cx.drawImage(v, 0, 0, lienzo.width, lienzo.height);
+      const img = cx.getImageData(0, 0, lienzo.width, lienzo.height);
+      const r = jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
+      return r ? r.data : null;
+    };
+  }
+  // Qué trae el QR: una estación del recorrido, el QR general de la entrada u otra cosa.
+  function leerQR(texto) {
+    let u; try { u = new URL(texto, location.href); } catch (_) { return { tipo: "otro" }; }
+    const nuestro = u.host === location.host || (hostPublico && (u.host === hostPublico || u.host.endsWith("." + hostPublico)));
+    if (!nuestro) return { tipo: "otro" };
+    if (u.searchParams.get("qr") === "entrada") return { tipo: "entrada" };
+    let h = u.hash.slice(1); try { h = decodeURIComponent(h); } catch (_) { /* tal cual */ }
+    const id = idEstacion(h);
+    return id && estacion(id) ? { tipo: "estacion", id } : { tipo: "otro" };
+  }
+  function cerrarEscaner() {
+    ESC.activo = false;
+    if (ESC.flujo) ESC.flujo.getTracks().forEach((t) => t.stop());
+    ESC.flujo = null;
+    const v = $("#escaner-video"); v.pause(); v.srcObject = null;
+    $("#escaner").hidden = true;
+  }
+  function sinCamara(texto) {
+    medir("escanear", "sin_camara");
+    if (ESC.flujo) { ESC.flujo.getTracks().forEach((t) => t.stop()); ESC.flujo = null; }
+    $("#escaner-estado").textContent = texto || "No se pudo usar la cámara. Revisá el permiso del navegador o escaneá el QR con la cámara del teléfono.";
+  }
+  // Devuelve true cuando el QR ya resolvió (y el escáner se cerró); false para seguir mirando.
+  function resolverQR(texto) {
+    if (texto === ESC.ultimo) return false; // el mismo QR que ya se avisó: no repetir el mensaje
+    ESC.ultimo = texto;
+    const q = leerQR(texto);
+    if (q.tipo === "estacion") {
+      const ya = sellos.includes(q.id), e = estacion(q.id);
+      medir("escanear", (ya ? "repetido|" : "ok|") + q.id);
+      cerrarEscaner();
+      if (ya) avisar(`Ya tenías sellada: ${e.corto || e.nombre}`); else sellar(q.id, false, "qr");
+      armarPasaporte();
+      abrirFicha(q.id);
+      return true;
+    }
+    medir("escanear", q.tipo);
+    $("#escaner-estado").textContent = q.tipo === "entrada"
+      ? "Ese es el QR de la entrada. Buscá el cartel con el QR en cada estación."
+      : "Ese QR no es de una estación del recorrido.";
+    return false;
+  }
+  async function abrirEscaner() {
+    medir("escanear", "abrir");
+    const video = $("#escaner-video"), estado = $("#escaner-estado");
+    estado.textContent = "Abriendo la cámara…"; ESC.ultimo = "";
+    $("#escaner").hidden = false;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { sinCamara(); return; }
+    try {
+      ESC.flujo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+    } catch (_) { sinCamara(); return; }
+    if ($("#escaner").hidden) { cerrarEscaner(); return; } // se canceló mientras se pedía el permiso
+    video.srcObject = ESC.flujo;
+    await video.play().catch(() => {});
+    let detectar;
+    try { detectar = await prepararLector(); } catch (_) { sinCamara("No se pudo cargar el lector de QR. Escaneá con la cámara del teléfono."); return; }
+    if ($("#escaner").hidden) return;
+    estado.textContent = "Apuntá al QR del cartel de la estación";
+    ESC.activo = true;
+    const paso = async () => {
+      if (!ESC.activo) return;
+      let txt = null;
+      try { txt = await detectar(video); } catch (_) { /* cuadro sin leer */ }
+      if (txt && ESC.activo && resolverQR(txt)) return;
+      if (ESC.activo) setTimeout(paso, 180);
+    };
+    paso();
+  }
+  $("#btn-escanear").addEventListener("click", abrirEscaner);
+  $("#escaner-cerrar").addEventListener("click", () => { medir("escanear", "cancelar"); cerrarEscaner(); });
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !$("#escaner").hidden) cerrarEscaner(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !$("#escaner").hidden) cerrarEscaner(); });
+
   function armarPasaporte() {
     const n = sellos.length, t = estaciones.length;
     $("#pasaporte-progreso").textContent = `${n} de ${t} estaciones`;

@@ -46,7 +46,9 @@
 
   // Contexto de la visita (sin datos personales): si viene por un QR, si está instalada como app, idioma y tamaño de pantalla.
   const standalone = matchMedia && matchMedia("(display-mode: standalone)").matches;
-  evento("visita", [location.hash ? "qr" : "directo", standalone ? "app" : "web", (navigator.language || "").slice(0, 5),
+  // Origen: "entrada" (QR general de la entrada, ?qr=entrada), "qr" (QR de una estación, #e1…) o "directo".
+  const origen = /[?&]qr=entrada(&|$)/.test(location.search) ? "entrada" : location.hash ? "qr" : "directo";
+  evento("visita", [origen, standalone ? "app" : "web", (navigator.language || "").slice(0, 5),
     screen.width < 600 ? "telefono" : screen.width < 1100 ? "tableta" : "computadora"].join("|"));
 
   window.Metricas = { evento, enviar, activo: !apagado, dispositivo: () => disp };

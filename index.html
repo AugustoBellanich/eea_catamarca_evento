@@ -128,6 +128,7 @@
   <h2>Pasaporte 70 años</h2>
   <p class="nota">Cada estación se sella al escanear su QR o al pasar cerca con la ubicación activada.
     Con el recorrido completo, tu foto 70 años lleva la insignia.</p>
+  <button type="button" id="btn-escanear" class="boton-ancho destacado">📷 Escanear el QR de la estación</button>
   <p class="pasaporte-progreso"><b id="pasaporte-progreso"></b></p>
   <div class="barra-progreso"><div id="pasaporte-barra"></div></div>
   <div id="pasaporte-sellos" class="sellos"></div>
@@ -146,6 +147,14 @@
     para que la EEA sepa cómo se vivió la jornada. El único dato personal es el correo que dejes para el sorteo, si querés
     participar: se usa solo para avisar al ganador y se borra al entregar el premio.</p>
 </section>
+
+<!-- Escáner de QR del pasaporte (la imagen se procesa en el teléfono, no se guarda ni se manda) -->
+<div class="escaner" id="escaner" hidden role="dialog" aria-modal="true" aria-label="Escanear el QR de la estación">
+  <video id="escaner-video" playsinline muted></video>
+  <div class="escaner-marco" aria-hidden="true"></div>
+  <p class="escaner-estado" id="escaner-estado" role="status"></p>
+  <button type="button" class="escaner-cerrar" id="escaner-cerrar">Cancelar</button>
+</div>
 
 <!-- Encuesta anónima -->
 <section class="hoja hoja-alta" id="encuesta" hidden>

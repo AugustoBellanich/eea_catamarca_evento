@@ -13,7 +13,9 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
 - **Medallas grandes por estación**: disco del color de la zona con ícono propio, número y cartel. De lejos se
   achican y quedan los nombres de zona; de cerca aparece el cartel.
 - **Pasaporte de sellos**: cada estación se sella al escanear su QR o al pasar a menos de 60 m con la ubicación
-  activada. Con el recorrido completo, la foto lleva la insignia "Recorrido completo".
+  activada. Con el recorrido completo, la foto lleva la insignia "Recorrido completo". El QR se puede leer con la cámara
+  del teléfono o con el botón **"Escanear el QR de la estación"** del pasaporte (cámara dentro del sitio: usa el lector
+  del navegador y, donde no hay, `lib/jsQR.js`; la imagen se procesa en el teléfono, no se guarda ni se manda).
 - Vista de demostración con lotes inventados: `?demo`.
 - "Estás aquí" con el GPS del teléfono y botón "Más cercana".
 - Ficha de cada estación con el mismo orden en todas: "Qué vas a ver" (una frase), ilustración (o foto cuando llegue),
@@ -63,6 +65,24 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
 | `app.js`, `sw.js` | Código; no hace falta tocarlo para cargar contenido |
 | `metricas.js`, `functions/api/` | Métricas anónimas y encuesta (ver "Métricas y encuesta") |
 | `herramientas/metricas.sql` | Tablas de la base D1 de métricas y consultas de ejemplo |
+| `herramientas/qr_imprimibles.py` → `imprimir/` | QR para imprimir: cartel de la entrada y uno por estación (PDF A4 y SVG sueltos). Ver "QR para imprimir" |
+
+## QR para imprimir
+
+`python herramientas/qr_imprimibles.py` (necesita `segno`; para los PDF, `playwright` con Chromium) arma en `imprimir/`:
+
+| Archivo | Qué es | Qué abre |
+|---|---|---|
+| `qr-entrada.pdf` | Cartel de bienvenida, A4 (se puede imprimir en A3 ampliando) | `…/?qr=entrada`: el mapa, y la visita se cuenta como "entrada" en las métricas |
+| `qr-estaciones.pdf` | 13 carteles A4, uno por estación (1 a 12 y SUM), con el color de su zona | `…/#e1` … `#e12`, `#sum`: la ficha, y sella la estación en el pasaporte |
+| `qr/*.svg` | Los códigos sueltos, para otra cartelería | lo mismo |
+
+La dirección sale de `sitioPublico` en `config.js`. Si cambia, o cambian nombres o zonas de las estaciones, volver a
+correr el script e imprimir de nuevo. Corrección de errores Q (25 %), para que se lean con sol, polvo o una esquina
+doblada. Imprimir sin escalar ("tamaño real"); el QR de estación mide 12,8 cm y el de la entrada 10,4 cm.
+
+En las métricas (`/api/resumen`): `origenes` (primera entrada de cada teléfono: `entrada`, `qr` de estación o
+`directo`) y `qr` (lecturas por QR: `entrada`, cada estación y el escáner del pasaporte, `escanear`).
 
 ## Agenda y avisos
 
@@ -193,7 +213,8 @@ Track / GPC), no se mandan métricas. El aviso está al pie del pasaporte.
 
 1. **Visitas** (Cloudflare Web Analytics): en Cloudflare → el proyecto de Pages → Metrics → Web Analytics → Enable. No
    requiere código: da visitas, páginas, dispositivos, países y de dónde llegan.
-2. **Uso del mapa** (`metricas.js` → `functions/api/eventos.js`): fichas abiertas, QR, sellos (por QR o GPS), recorrido
+2. **Uso del mapa** (`metricas.js` → `functions/api/eventos.js`): origen de la visita (QR de la entrada, QR de estación o
+   directo), fichas abiertas, QR, escáner del pasaporte, sellos (por QR o GPS), recorrido
    completo, "Cómo llegar", lista, agenda, pasaporte, capas, foto (armada, compartida, descargada), Instagram. Los eventos
    se juntan en el teléfono y se mandan de a tandas; sin señal se guardan y se mandan después.
 3. **Encuesta** (`config.js`, `encuesta` → `functions/api/encuesta.js`): 9 preguntas de opciones, todas optativas
@@ -287,7 +308,8 @@ HTTPS es obligatorio para el GPS y la cámara: Pages ya lo da.
       (`gdal2tiles.py --xyz -z 16-20 orto.tif teselas/` y cambiar `teselas.url` a `teselas/{z}/{x}/{y}.png`).
 - [ ] Fichas completas (`datos/estaciones.json`).
 - [ ] Subir la versión del caché en `sw.js` (`pa70-v1` → `pa70-v2`…) en cada publicación con cambios de código.
-- [ ] Prueba en el predio: señal, GPS, sol, QR, foto y compartir en Android y iPhone.
+- [ ] Imprimir `imprimir/qr-entrada.pdf` y `imprimir/qr-estaciones.pdf` y probar cada cartel con Android y iPhone.
+- [ ] Prueba en el predio: señal, GPS, sol, QR (cámara y botón del pasaporte), foto y compartir en Android y iPhone.
 
 ## Publicación
 

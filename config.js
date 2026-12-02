@@ -9,6 +9,8 @@ window.CONFIG = {
   subtitulo: "70 años · EEA Catamarca · Sumalao",
   fecha: "3 de diciembre de 2026",
   fechaISO: "2026-12-03",
+  // Dirección pública del sitio: la usan los QR impresos (herramientas/qr_imprimibles.py) y el escáner del pasaporte.
+  sitioPublico: "https://inta70-catamarca.pages.dev/",
   anioInicio: 1956, anioActual: 2026,       // el sello de la bienvenida cuenta los años (INTA se creó en 1956) // día de la jornada: la agenda marca "Ahora" y "Próximo" solo ese día
 
   // Centro del predio (del KML de Augusto, 19/11/2026). Al cargar, el mapa se ajusta al límite del predio.

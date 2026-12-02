@@ -1,0 +1,2 @@
+jsQR 1.4.0 (https://github.com/cozmo/jsQR), licencia Apache-2.0. Copia sin modificar de dist/jsQR.js del paquete npm.
+Se usa en el escáner del pasaporte donde el navegador no trae BarcodeDetector (iPhone, Firefox).
