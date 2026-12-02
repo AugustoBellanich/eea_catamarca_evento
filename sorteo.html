@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sorteo del pasaporte · INTA a Puertas Abiertas · EEA Catamarca</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Nunito"; font-weight: 400; src: url(lib/fuentes/nunito-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; src: url(lib/fuentes/nunito-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 900; src: url(lib/fuentes/nunito-latin-900-normal.woff2) format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: "Nunito", system-ui, sans-serif; color: #263238; background: linear-gradient(160deg, #e3f2fd, #fdecea); }
+main { max-width: 560px; margin: 0 auto; padding: 28px 18px 40px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; font-weight: 900; }
+.sub { margin: 0 0 22px; color: #546e7a; }
+.tarjeta { background: #fff; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+label { display: block; font-weight: 800; font-size: .85rem; margin-bottom: 6px; color: #546e7a; }
+input { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 2px solid #cfd8dc; font: inherit; font-size: 1rem; }
+button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; font: inherit; font-weight: 900; font-size: 1rem; cursor: pointer; }
+.principal { width: 100%; margin-top: 12px; background: #008bd2; color: #fff; }
+.rojo { background: #e30613; color: #fff; }
+.gris { background: #eceff1; color: #37474f; }
+.numero { font-size: 2.6rem; font-weight: 900; color: #008bd2; line-height: 1; }
+.fila { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.sorteado { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #f5f7f8; margin-top: 10px; }
+.sorteado.g { background: #fff8e1; box-shadow: inset 0 0 0 2px #f6b40e; }
+.sorteado b { display: block; font-size: 1.05rem; word-break: break-all; }
+.sorteado small { color: #78909c; }
+.puesto { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: #cfd8dc; }
+.g .puesto { background: #f6b40e; color: #fff; }
+.estado { min-height: 1.4em; margin: 10px 0 0; color: #c62828; font-weight: 800; }
+.nota { font-size: .85rem; color: #607d8b; line-height: 1.45; }
+.ruleta { font-size: 1.4rem; font-weight: 900; text-align: center; padding: 18px 0; color: #008bd2; letter-spacing: .02em; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎁 Sorteo del pasaporte</h1>
+  <p class="sub">INTA a Puertas Abiertas · EEA Catamarca. Para la organización.</p>
+
+  <section class="tarjeta" id="acceso">
+    <label for="clave">Clave del sorteo</label>
+    <input id="clave" type="password" autocomplete="current-password">
+    <button class="principal" id="entrar">Entrar</button>
+    <p class="estado" id="estado-acceso"></p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="tarjeta">
+      <div class="fila"><div><div class="numero" id="inscriptos">0</div><div>personas anotadas con el pasaporte completo</div></div>
+        <button class="gris" id="actualizar">Actualizar</button></div>
+    </div>
+    <div class="tarjeta">
+      <div class="ruleta" id="ruleta" hidden></div>
+      <button class="principal" id="sortear">Sortear ganador</button>
+      <p class="nota">Cada toque saca un correo al azar entre los que quedan: el primero es el ganador y los siguientes,
+        suplentes por si no responde. Lo sorteado queda guardado: si se recarga la página, se ve igual.</p>
+      <div id="sorteados"></div>
+      <p class="estado" id="estado"></p>
+    </div>
+    <div class="tarjeta">
+      <p class="nota"><b>Después de entregar el premio</b>, borrá la lista: es lo que promete el aviso del pasaporte.
+        Antes, anotá el correo del ganador si lo necesitás.</p>
+      <button class="rojo" id="borrar">Borrar la lista de correos</button>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  let clave = "";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  async function api(accion, extra = {}) {
+    const r = await fetch("api/sorteo-admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clave, accion, ...extra }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error === "clave" ? "Clave incorrecta." : d.error === "no configurado" ? "La base o la clave no están configuradas en Cloudflare." : d.error || "No se pudo.");
+    return d;
+  }
+  function mostrar(d) {
+    $("#inscriptos").textContent = d.inscriptos;
+    $("#sorteados").innerHTML = d.sorteados.map((s) => `<div class="sorteado${s.orden === 1 ? " g" : ""}"><span class="puesto">${s.orden === 1 ? "★" : s.orden}</span>
+      <div><small>${s.orden === 1 ? "Ganador" : "Suplente " + (s.orden - 1)}</small><b>${esc(s.correo)}</b></div></div>`).join("");
+    $("#sortear").textContent = d.sorteados.length ? "Sacar un suplente" : "Sortear ganador";
+    $("#sortear").disabled = d.sorteados.length >= d.inscriptos;
+  }
+  $("#entrar").addEventListener("click", async () => {
+    clave = $("#clave").value; $("#estado-acceso").textContent = "";
+    try { mostrar(await api("estado")); $("#acceso").hidden = true; $("#panel").hidden = false; }
+    catch (e) { $("#estado-acceso").textContent = e.message; }
+  });
+  $("#clave").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#entrar").click(); });
+  $("#actualizar").addEventListener("click", async () => { try { mostrar(await api("estado")); } catch (e) { $("#estado").textContent = e.message; } });
+  $("#sortear").addEventListener("click", async () => {
+    $("#estado").textContent = ""; $("#sortear").disabled = true;
+    const ru = $("#ruleta"); ru.hidden = false;
+    const giro = ["🎲", "🎁", "🌱", "🍇", "🫒", "🐐", "🐝"]; let i = 0;
+    const t = setInterval(() => (ru.textContent = "Sorteando… " + giro[i++ % giro.length]), 120);
+    try { const [d] = await Promise.all([api("sortear"), new Promise((r) => setTimeout(r, 1800))]); mostrar(d); }
+    catch (e) { $("#estado").textContent = e.message; $("#sortear").disabled = false; }
+    clearInterval(t); ru.hidden = true;
+  });
+  $("#borrar").addEventListener("click", async () => {
+    const c = prompt("Esto borra todos los correos, también el del ganador. Para confirmar, escribí BORRAR");
+    if (c !== "BORRAR") return;
+    try { mostrar(await api("borrar", { confirmar: "BORRAR" })); $("#estado").textContent = ""; alert("Lista borrada."); }
+    catch (e) { $("#estado").textContent = e.message; }
+  });
+})();
+</script>
+</body>
+</html>

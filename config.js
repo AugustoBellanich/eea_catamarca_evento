@@ -89,6 +89,18 @@ window.CONFIG = {
   // Métricas de uso anónimas (metricas.js → functions/api/eventos.js). Sin nombre, contacto ni ubicación.
   metricas: { activo: true },
 
+  // Sorteo entre quienes completan el pasaporte: dejan un correo (con consentimiento) y se sortea después de la jornada
+  // desde sorteo.html. El correo no se cruza con las métricas ni con la encuesta y se borra al entregar el premio.
+  // sellosMinimos y el cierre también están en functions/api/sorteo.js (SELLOS_MINIMOS, CIERRE): cambiarlos juntos.
+  sorteo: {
+    activo: true,
+    sellosMinimos: 13,
+    premio: "un producto INTA",
+    cuando: "después de la jornada",
+    cierre: "2026-12-03T23:59:59-03:00",
+    responsable: "INTA EEA Catamarca",
+  },
+
   // Encuesta breve, voluntaria y anónima (functions/api/encuesta.js). Se ofrece en el pasaporte y, una vez, al llegar
   // a "ofrecerConSellos" estaciones selladas. "id" de pregunta y de opción: minúsculas y guion bajo (así se guardan).
   // "varias": se pueden marcar varias opciones. Todas las preguntas son optativas.

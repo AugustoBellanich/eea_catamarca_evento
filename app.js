@@ -1328,6 +1328,7 @@
     festejar(sellos.length === estaciones.length ? 90 : 36);
     if (!silencioso) avisar(`Sellaste: ${estacion(id).corto || estacion(id).nombre} (${sellos.length} de ${estaciones.length})`);
     if (sellos.length === estaciones.length) avisar("¡Completaste el recorrido! Tu foto 70 años lleva la insignia.", 6000);
+    if (sorteoAbierto() && sellos.length === sorteoMinimo() && !leer(KS.correo, null)) setTimeout(() => avisar("Ya podés participar del sorteo: anotate en el Pasaporte.", 6000), 6500);
   }
   // El pasaporte vive en este navegador (sin cuentas). Para no perderlo al cambiar de navegador (por ejemplo,
   // si se abrió un QR desde Instagram o WhatsApp), se puede llevar con un enlace: #p-<estaciones selladas>.
@@ -1357,10 +1358,83 @@
         <span class="mini-disco">${ICON[e.icono] || ""}</span><span>${esc(e.corto || e.nombre)}</span></button>`;
     }).join("");
     $("#pasaporte-sellos").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => abrirFicha(b.dataset.id)));
+    armarSorteo();
     const enc = C.encuesta && C.encuesta.activa;
     $("#pasaporte-encuesta").hidden = !enc;
     if (enc) $("#btn-encuesta").textContent = leer(KE.enviada, false) ? "Cambiar mis respuestas" : "Responder la encuesta";
   }
+
+  // ---------- Sorteo del pasaporte (config.js, "sorteo"; functions/api/sorteo.js) ----------
+  // Con el pasaporte completo, el visitante deja un correo para el sorteo (después de la jornada). Es el único dato
+  // personal del sitio: va aparte de las métricas y de la encuesta, con un número de equipo propio. Sin señal, queda
+  // pendiente en el teléfono y se manda después.
+  const KS = { correo: "pa70-sorteo-correo", equipo: "pa70-sorteo-equipo", pendiente: "pa70-sorteo-pendiente" };
+  const S = C.sorteo || {};
+  const sorteoMinimo = () => Math.min(S.sellosMinimos || estaciones.length, estaciones.length);
+  const sorteoAbierto = () => S.activo && (!S.cierre || Date.now() < Date.parse(S.cierre));
+  const ocultarCorreo = (c) => c.replace(/^(.)[^@]*(@.).*(\.[^.]+)$/, "$1…$2…$3");
+  function equipoSorteo() {
+    let e = leer(KS.equipo, null);
+    if (!e) { e = "s-" + Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, "0")).join(""); escribir(KS.equipo, e); }
+    return e;
+  }
+  async function mandarSorteo() {
+    const p = leer(KS.pendiente, null); if (!p) return;
+    try {
+      const r = await fetch("api/sorteo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) { escribir(KS.correo, p.correo); localStorage.removeItem(KS.pendiente); medir("sorteo_anotado"); armarSorteo(); return d.repetido ? "repetido" : "ok"; }
+      if (r.status === 503 || r.status >= 500) return "sin-red"; // la base todavía no está: queda pendiente
+      localStorage.removeItem(KS.pendiente);
+      return d.error === "cerrado" ? "cerrado" : d.error === "correo" ? "correo" : "error";
+    } catch (_) { return "sin-red"; }
+  }
+  function armarSorteo() {
+    const caja = $("#pasaporte-sorteo"); if (!caja) return;
+    caja.hidden = !S.activo; if (!S.activo) return;
+    const min = sorteoMinimo(), n = Math.min(sellos.length, min), anotado = leer(KS.correo, null), pend = leer(KS.pendiente, null);
+    const titulo = `<p class="sorteo-titulo">🎁 Sorteo de ${esc(S.premio || "un producto INTA")}</p>`;
+    if (anotado && !caja.dataset.editando) {
+      caja.innerHTML = `${titulo}<p><b>Ya estás participando</b> con ${esc(ocultarCorreo(anotado))}. El sorteo es ${esc(S.cuando || "después de la jornada")}:
+        si ganás, te escribimos a ese correo.</p><button type="button" class="enlace-chico" id="sorteo-cambiar">Corregir mi correo</button>`;
+      $("#sorteo-cambiar").addEventListener("click", () => { caja.dataset.editando = "1"; armarSorteo(); });
+      return;
+    }
+    if (pend) {
+      caja.innerHTML = `${titulo}<p>Tu correo (${esc(ocultarCorreo(pend.correo))}) <b>se va a enviar cuando haya señal</b>. Dejá el sitio abierto un momento o volvé a entrar más tarde.</p>`;
+      return;
+    }
+    if (!sorteoAbierto()) { caja.innerHTML = `${titulo}<p>La inscripción ya cerró. ¡Gracias por recorrer la Estación!</p>`; return; }
+    if (n < min) {
+      caja.innerHTML = `${titulo}<p>Completá el pasaporte para participar: te ${min - n === 1 ? "falta 1 estación" : `faltan ${min - n} estaciones`}.
+        Con todas selladas, dejás tu correo y entrás en el sorteo, ${esc(S.cuando || "después de la jornada")}.</p>`;
+      return;
+    }
+    caja.innerHTML = `${titulo}<p>¡Completaste el pasaporte! Dejá tu correo para participar. El sorteo es ${esc(S.cuando || "después de la jornada")}.</p>
+      <form id="sorteo-form" novalidate>
+        <label class="sorteo-campo"><span>Correo electrónico</span>
+          <input type="email" id="sorteo-correo" autocomplete="email" inputmode="email" required placeholder="nombre@correo.com" value="${esc(anotado || "")}"></label>
+        <label class="sorteo-acepto"><input type="checkbox" id="sorteo-acepto">
+          <span>Acepto que ${esc(S.responsable || "INTA EEA Catamarca")} use este correo solo para avisarme si gano el sorteo. No se comparte ni se usa para otra cosa, y se borra al entregar el premio.</span></label>
+        <button type="submit" class="boton-ancho destacado">Participar del sorteo</button>
+        <p class="nota" id="sorteo-estado" role="status"></p>
+      </form>`;
+    $("#sorteo-form").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const correo = $("#sorteo-correo").value.trim().toLowerCase(), est = $("#sorteo-estado");
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(correo)) { est.textContent = "Revisá el correo: parece incompleto."; $("#sorteo-correo").focus(); return; }
+      if (!$("#sorteo-acepto").checked) { est.textContent = "Para participar tenés que aceptar el uso del correo."; return; }
+      est.textContent = "Enviando…";
+      escribir(KS.pendiente, { correo, equipo: equipoSorteo(), acepto: true, sellos: sellos.length });
+      delete caja.dataset.editando;
+      const r = await mandarSorteo();
+      if (r === "ok" || r === "repetido") { avisar(r === "repetido" ? "Ese correo ya estaba anotado: participás una vez." : "¡Listo! Ya estás participando del sorteo.", 5000); armarSorteo(); }
+      else if (r === "sin-red") { armarSorteo(); avisar("Sin señal: tu correo se envía apenas haya conexión.", 5000); }
+      else { armarSorteo(); const e2 = $("#sorteo-estado"); if (e2) e2.textContent = r === "cerrado" ? "La inscripción ya cerró." : r === "correo" ? "Revisá el correo." : "No se pudo anotar. Probá de nuevo en un rato."; }
+    });
+  }
+  addEventListener("online", mandarSorteo);
+  setTimeout(mandarSorteo, 3000);
 
   // ---------- Encuesta (config.js, "encuesta") ----------
   // Voluntaria y anónima: opciones múltiples, sin nombre ni contacto. Se manda con el mismo número al azar del teléfono
