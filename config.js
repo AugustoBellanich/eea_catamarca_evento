@@ -96,10 +96,25 @@ window.CONFIG = {
       logo: null, // A COMPLETAR
       url: "https://agritecglobal.com/es",
     },
+    {
+      id: "elcardon", icono: "tienda", corto: "El Cardón",
+      nombre: "El Cardón",
+      titulo: "Servicios interactivos para eventos",
+      texto: "El Cardón, empresa de fotocabinas, pantallas interactivas y otros servicios para eventos, acompaña la jornada.",
+      logo: "img/sponsors/elcardon.png", logoOscuro: true, // logo enviado por Augusto (2/12/2026), sobre fondo negro
+      url: "https://www.instagram.com/elcardoninteractivo/",
+      textoUrl: "Ver su Instagram",
+    },
   ],
 
   // Fichas de servicios del predio: se abren al tocar su símbolo en el mapa.
   fichasServicio: {
+    // Espacio de productores (punto que marcó Augusto el 2/12/2026): genérico, sin nombres hasta tener la lista.
+    productores: {
+      rotulo: "Espacio de productores",
+      titulo: "Productoras y productores de la región",
+      texto: "Productoras y productores acompañan la jornada en este espacio. Acercate a conocer lo que hacen y producen.",
+    },
     clima: {
       rotulo: "Servicio del predio",
       titulo: "Estación meteorológica automática",

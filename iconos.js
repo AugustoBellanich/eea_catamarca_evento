@@ -169,6 +169,16 @@ window.ICONOS = (function () {
       <ellipse cx="18" cy="27" rx="7" ry="9" fill="#f5e6cf" ${O}/><ellipse cx="30" cy="25" rx="7.5" ry="10" fill="#fffaf0" ${O}/>
       <circle cx="34" cy="10" r="5" fill="#3b2f2a"/><path d="M38 10l4 1-4 2z" fill="#f9a825"/><circle cx="35" cy="9" r="1" fill="#fff"/>`),
     // Servicios de la jornada
+    // productores: persona con sombrero de ala ancha y un brote (espacio de productoras y productores)
+    productores: svg(`
+      <rect x="5" y="5" width="38" height="38" rx="8" fill="#2e7d32"/>
+      <path d="M11 17c3-1.6 11-1.6 14 0" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M14 16c0-4 1.8-6 4-6s4 2 4 6z" fill="#f2c14e"/>
+      <circle cx="18" cy="21" r="3.4" fill="#fff"/>
+      <path d="M11.5 38v-7.5c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5V38z" fill="#fff"/>
+      <path d="M33 38V27" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M33 29c-4.5 0-6.5-2.8-6.5-6.5 4.5 0 6.5 2.8 6.5 6.5zM33 26c0-4 2.4-6.5 6.5-6.5 0 4-2.4 6.5-6.5 6.5z" fill="#a5d6a7"/>
+      <path d="M27 38h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`),
     banos: svg(`
       <rect x="5" y="5" width="38" height="38" rx="8" fill="#0277bd"/>
       <circle cx="16" cy="13" r="3.2" fill="#fff"/><path d="M12 19h8v10h-2v11h-4V29h-2z" fill="#fff"/>

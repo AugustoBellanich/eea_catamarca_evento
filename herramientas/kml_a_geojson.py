@@ -82,6 +82,8 @@ NOMBRES = {
     "empresa. schlab":       {"tipo": "servicio", "servicio": "empresa", "empresa": "schlab", "nombre": "Schlab (empresa)"},
     "empresa. alltecbio":    {"tipo": "servicio", "servicio": "empresa", "empresa": "alltecbio", "nombre": "AllTecBio (empresa)"},
     "empresa. agritec global": {"tipo": "servicio", "servicio": "empresa", "empresa": "agritec", "nombre": "Agritec Global (empresa)"},
+    "empresa. el cardon":    {"tipo": "servicio", "servicio": "empresa", "empresa": "elcardon", "nombre": "El Cardón (empresa)"},
+    "espacio de productores": {"tipo": "servicio", "servicio": "productores", "nombre": "Espacio de productores"},
     # Riego y agua (capa "Riego y agua" del sitio)
     "pozo de agua":          {"tipo": "riego", "servicio": "pozo", "nombre": "Pozo de agua"},
     "tanque australiano":    {"tipo": "riego", "servicio": "tanque", "nombre": "Tanque australiano"},

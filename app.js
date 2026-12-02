@@ -634,6 +634,7 @@
   const DESTACADOS = {
     banos: { texto: "Baños" },  // baños químicos del público (los del SUM figuran en la ficha del SUM)
     estacionamiento: { texto: "Estacionamiento" },
+    productores: { texto: "Productores", soloCerca: true }, // espacio de productores: abre su ficha (config.js, fichasServicio)
   };
   // Empresas presentes (config.js, "empresas"): se reconocen por su símbolo (Chelala: "maquinaria") o por "empresa": id.
   const EMPRESAS = C.empresas || (C.sponsor ? [{ ...C.sponsor, servicio: "maquinaria" }] : []);
@@ -915,10 +916,10 @@
     medir("sponsor", sp.id || "");
     $("#sponsor-contenido").innerHTML = `
       <p class="sponsor-rotulo">Empresa presente en la jornada</p>
-      ${sp.logo ? `<img class="sponsor-logo" src="${esc(sp.logo)}" alt="${esc(sp.nombre)}">` : `<p class="sponsor-nombre">${esc(sp.nombre)}</p>`}
+      ${sp.logo ? `<img class="sponsor-logo${sp.logoOscuro ? " logo-oscuro" : ""}" src="${esc(sp.logo)}" alt="${esc(sp.nombre)}">` : `<p class="sponsor-nombre">${esc(sp.nombre)}</p>`}
       ${sp.titulo && sp.titulo !== sp.nombre ? `<h2>${esc(sp.titulo)}</h2>` : ""}
       ${sp.texto ? `<p class="nota">${esc(sp.texto)}</p>` : ""}
-      ${sp.url ? `<a class="boton-ancho sponsor-web" href="${esc(sp.url)}" target="_blank" rel="noopener" data-e="web">Visitar la página ↗</a>` : ""}
+      ${sp.url ? `<a class="boton-ancho sponsor-web" href="${esc(sp.url)}" target="_blank" rel="noopener" data-e="web">${esc(sp.textoUrl || "Visitar la página")} ↗</a>` : ""}
       ${(sp.enlaces || []).map((l) => `<a class="boton-ancho sponsor-enlace" href="${esc(l.url)}" target="_blank" rel="noopener" data-e="${esc(l.texto)}">${esc(l.texto)} ↗</a>`).join("")}`;
     $("#sponsor-contenido").querySelectorAll("[data-e]").forEach((a) => a.addEventListener("click", () => medir("enlace", "sponsor|" + (sp.id || "") + "|" + a.dataset.e)));
     mostrar("#sponsor");

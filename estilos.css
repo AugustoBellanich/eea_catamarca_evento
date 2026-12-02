@@ -666,6 +666,7 @@ body { background: #eee5c8; }
   box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
 .serv-banos { --sc: #0277bd; }
 .serv-estacionamiento { --sc: #1565c0; }
+.serv-productores { --sc: #2e7d32; cursor: pointer; }
 .serv-maquinaria { --sc: #c62828; cursor: pointer; }
 .serv-maquinaria .serv-dest-icono { border-radius: 50%; }
 .serv-empresa { --sc: #c62828; cursor: pointer; }
@@ -678,6 +679,7 @@ body { background: #eee5c8; }
 .sponsor-logo { display: block; width: min(100%, 300px); height: auto; margin: 0 auto 14px; padding: 14px 18px; background: #fff; border-radius: 16px;
   box-shadow: 0 4px 14px rgba(0,0,0,.1); }
 .sponsor h2 { margin: 0 0 4px; }
+.sponsor-logo.logo-oscuro { background: #000; width: min(100%, 220px); padding: 0; }
 .sponsor-nombre { margin: 0 auto 12px; padding: 18px 16px; max-width: 300px; border-radius: 16px; background: #fff; border: 2px solid #eceff1;
   font-size: 1.7rem; font-weight: 900; letter-spacing: .01em; color: var(--texto); }
 .sponsor-enlace { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 800; }
