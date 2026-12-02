@@ -234,7 +234,8 @@ button { cursor: pointer; }
   const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (_) { return d; } };
   const escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
   const img = (p) => `img/posters/${p.id}.jpg`, mini = (p) => `img/posters/${p.id}-mini.jpg`, hd = (p) => `img/posters/${p.id}-hd.jpg`;
-  const PROP = { "necesidades-hidricas-almendro": [2, 3] }; // la mayoría es 100 × 120 cm; este es más alto
+  // la mayoría es 100 × 120 cm; estos son más altos (los dos del CREAS son formato A)
+  const PROP = { "necesidades-hidricas-almendro": [2, 3], "nogales-4g": [100, 141], "nogales-criollos-concepcion": [100, 141] };
   const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const color = (p) => (GR[p.grupo] || {}).color || "#ffb74d";
   let vistos = leer("pa70-posters-vistos", []).filter((id) => TODOS.some((p) => p.id === id));
