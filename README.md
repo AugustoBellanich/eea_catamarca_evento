@@ -169,6 +169,22 @@ que manda sobre la tabla.
 Los "Pecanes jóvenes" de la estación 5 se dibujan como plantines recién implantados (tazón de riego y tutor). Más adelante, con los
 caminos cargados, "Cómo llegar" puede seguirlos en lugar de ir en línea recta.
 
+## Sorteo del pasaporte
+
+Quien completa el pasaporte (las 13 paradas) puede dejar su correo, con una casilla de consentimiento, para participar del
+sorteo de un producto INTA **después de la jornada**. Es el único dato personal del sitio: va en la tabla `sorteo`, aparte
+de las métricas y de la encuesta (con un número de "equipo" propio del sorteo), un correo por teléfono. Sin señal, el
+correo queda pendiente en el teléfono y se manda al volver la conexión. La inscripción cierra al terminar el 3/12/2026.
+
+- Ajustes: `config.js` → `sorteo` (premio, sellos necesarios, cierre, texto). Los sellos necesarios y el cierre también
+  están en `functions/api/sorteo.js` (`SELLOS_MINIMOS`, `CIERRE`, o la variable `SORTEO_CIERRE` en Cloudflare): cambiarlos juntos.
+- Puesta en marcha: además de lo de "Métricas y encuesta" (base D1 enlazada como `DB`), volver a ejecutar
+  `herramientas/metricas.sql` en la consola de D1 (crea la tabla `sorteo`; no toca lo existente). Opcional: una clave
+  propia `CLAVE_SORTEO` (Secret); si no está, se usa `CLAVE_METRICAS`.
+- Para sortear: abrir `https://inta70-catamarca.pages.dev/sorteo.html`, poner la clave y tocar **Sortear ganador**. Cada
+  toque siguiente saca un suplente. El sorteo usa azar criptográfico en el servidor y queda guardado.
+- Al entregar el premio: **Borrar la lista de correos** (es lo que promete el aviso del pasaporte).
+
 ## Métricas y encuesta (anónimas)
 
 Para que la EEA sepa cómo se vivió la jornada, sin juntar datos personales (ni nombre, ni contacto, ni ubicación, ni IP).
