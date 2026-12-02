@@ -39,7 +39,7 @@
         "Alternativas de control sustentables",
         "Capacitación y vinculación con estudiantes, productores, técnicos e instituciones"
       ],
-      "profesionales": "Andrea Villafañez, Virginia Campos Olmos y Sonia Aybar",
+      "profesionales": "Andrea Villafañez, Virginia Campos Olmos, Sonia Aybar y Franca Carrasco",
       "vinculos": "Agencias de Extensión Rural (AER) · Universidad Nacional de Catamarca",
       "lugar": null,
       "intea": [],
@@ -56,7 +56,7 @@
       "zona": "laboratorios",
       "patron": "edificio",
       "resumen": "Las capacidades técnicas del laboratorio y los servicios de análisis disponibles para el sector productivo.",
-      "descripcion": null,
+      "descripcion": "El Laboratorio de Análisis de Suelo y Agua de la EEA Catamarca es un espacio técnico dedicado a evaluar la calidad y salud del suelo de nuestra región. Integrado por un equipo que brinda servicios analíticos a investigadores, productores agropecuarios, instituciones y público en general, realiza determinaciones físico-químicas fundamentales bajo normas estandarizadas y controles de calidad en red (RILSAV).\n\nSu objetivo es transformar cada muestra en información confiable que permita diagnosticar problemas productivos, optimizar el uso de fertilizantes y promover un manejo sustentable del ambiente. En esta Jornada de Puertas Abiertas, los invitamos a conocer cómo trabajamos para cuidar el suelo y el agua de Catamarca.",
       "destacados": [],
       "profesionales": null,
       "vinculos": null,
@@ -64,7 +64,13 @@
       "intea": [
         "suelo"
       ],
-      "enlaces": [],
+      "enlaces": [
+        {
+          "texto": "Ver el video del laboratorio",
+          "url": "https://www.instagram.com/reel/DfSMqxjsBoq/",
+          "destacado": true
+        }
+      ],
       "foto": "img/estaciones/e3.svg",
       "foto_pie": null
     },
@@ -77,10 +83,16 @@
       "zona": "frutales",
       "patron": "arboles",
       "resumen": "Variedades de nogal de INTA Catamarca (INTA-CONICET) y el cultivo de pecán como alternativa productiva regional.",
-      "descripcion": null,
-      "destacados": [],
-      "profesionales": null,
-      "vinculos": null,
+      "descripcion": "Se mostrará la colección de cultivares evaluados en la Experimental, las variedades de Nogal INTA y el pecán como una alternativa frutícola estratégica para los valles irrigados de Catamarca. Además, se observará el desarrollo actual de las plantas, las características de los frutos y las oportunidades que ofrecen estos frutos secos para la producción local.\n\nTambién se verá el trabajo en colaboración entre el CREAS (CONICET-UNCA) y el INTA: la presentación de Nogales 4G, una aplicación que permite consultar desde el celular datos agroclimáticos de una finca de Pomán, y cómo se consultan las horas de frío acumuladas durante el invierno, un dato de interés para el manejo del cultivo. Del trabajo sobre la diversidad de nogales criollos en Concepción, Capayán, se compartirán los resultados de la evaluación de 34 árboles y la caracterización de 825 nueces, junto con los registros de brotación y floración.",
+      "destacados": [
+        "Colección de cultivares evaluados en la Experimental",
+        "Variedades de Nogal INTA",
+        "Pecán: alternativa frutícola para los valles irrigados",
+        "Nogales 4G: datos agroclimáticos y horas de frío en el celular",
+        "Nogales criollos de Concepción (Capayán): 34 árboles y 825 nueces caracterizadas"
+      ],
+      "profesionales": "Georgina Orce (CREAS-CONICET), Dr. Eber Delgado, Nadia Valverdi y Gretel Rodriguez",
+      "vinculos": "CREAS (CONICET-UNCA)",
       "lugar": null,
       "intea": [],
       "enlaces": [],
@@ -268,7 +280,7 @@
       "zona": "encuentro",
       "patron": "edificio",
       "resumen": "Pósters con las líneas de investigación de los equipos de la EEA Catamarca. También podés recorrerlos desde el teléfono.",
-      "descripcion": "Una muestra de los trabajos 2023–2026 en formato póster: aceite de oliva, almendro, riego y agua, pequeños rumiantes, genética aviar, sanidad animal, monitoreo del ganado y sensores. Abrí la sala virtual para verlos uno por uno, acercar y leer con calma.",
+      "descripcion": "Una muestra de los trabajos 2023–2026 en formato póster: aceite de oliva, almendro, riego y agua, pequeños rumiantes, genética aviar, sanidad animal, monitoreo del ganado, sensores, calidad del agua de riego y, como trabajos invitados del CREAS (CONICET-UNCA) con el INTA, nogales criollos y la aplicación Nogales 4G. Abrí la sala virtual para verlos uno por uno, acercar y leer con calma.",
       "destacados": [],
       "profesionales": null,
       "vinculos": null,

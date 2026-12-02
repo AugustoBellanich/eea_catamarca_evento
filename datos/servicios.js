@@ -35,7 +35,8 @@ window.SERVICIOS = {
       nombre: "Bioinsumos y diagnóstico fitopatológico",
       texto: "Detección de hongos, bacterias y pseudohongos patógenos en material vegetal y suelo, y control de calidad de bioinsumos a base de microorganismos.",
       incluye: ["Aislamiento e identificación de patógenos (semilla, raíz, madera, hoja, fruto y suelo)", "Concentración, viables y contaminantes de bioinsumos",
-        "Ensayos de efectividad en laboratorio o invernadero", "Muestreo a campo, diagnóstico y recomendaciones de manejo"],
+        "Ensayos de efectividad en laboratorio o invernadero", "Muestreo a campo, diagnóstico y recomendaciones de manejo",
+        "Peletización de semillas"], // sumado por Augusto el 2/12/2026
       contactos: ["carrasco.franca@inta.gob.ar"],
     },
     {
