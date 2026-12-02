@@ -18,6 +18,18 @@ CREATE TABLE IF NOT EXISTS encuestas (
   respuestas  TEXT NOT NULL           -- JSON: {"procedencia": "valle_viejo", "interes": ["frutales", "charlas"], …}
 );
 
+-- Sorteo del pasaporte (único dato personal del sitio: el correo, con consentimiento, solo para avisar al ganador).
+-- No se cruza con las métricas ni con la encuesta: "equipo" es otro número al azar, propio del sorteo.
+-- Después de entregar el premio se borra todo desde sorteo.html ("Borrar la lista").
+CREATE TABLE IF NOT EXISTS sorteo (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  correo   TEXT NOT NULL UNIQUE,      -- en minúsculas
+  equipo   TEXT NOT NULL UNIQUE,      -- un correo por teléfono
+  recibido TEXT NOT NULL,
+  sellos   INTEGER,
+  orden    INTEGER                    -- 1 = ganador, 2 y 3 = suplentes; null = no salió
+);
+
 -- Consultas útiles (pegar en la consola de D1):
 -- Visitantes distintos:          SELECT COUNT(DISTINCT dispositivo) FROM eventos;
 -- Fichas más vistas:             SELECT detalle, COUNT(DISTINCT dispositivo) p FROM eventos WHERE evento='ficha' GROUP BY detalle ORDER BY p DESC;

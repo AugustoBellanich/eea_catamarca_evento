@@ -25,7 +25,7 @@ const EVENTOS = new Set(["visita", "bienvenida", "ficha", "qr", "sello", "recorr
   "agenda", "avisos", "pasaporte", "llevar_pasaporte", "foto_abrir", "foto_armada", "foto_compartir", "foto_descargar",
   "instagram", "modo", "capa", "ubicacion", "encuesta_abrir", "encuesta_enviada", "enlace",
   "servicios", "servicio_contacto", "posters", "poster", "poster_ampliar", "guia", "guia_omitir", "sponsor",
-  "servicio_ficha", "poster_compartir", "posters_visita", "posters_filtro"]);
+  "servicio_ficha", "poster_compartir", "posters_visita", "posters_filtro", "sorteo_anotado"]);
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "base no configurada" }, 503);
