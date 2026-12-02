@@ -169,6 +169,21 @@ window.ICONOS = (function () {
       <ellipse cx="18" cy="27" rx="7" ry="9" fill="#f5e6cf" ${O}/><ellipse cx="30" cy="25" rx="7.5" ry="10" fill="#fffaf0" ${O}/>
       <circle cx="34" cy="10" r="5" fill="#3b2f2a"/><path d="M38 10l4 1-4 2z" fill="#f9a825"/><circle cx="35" cy="9" r="1" fill="#fff"/>`),
     // Servicios de la jornada
+    // Sensorización del campo (PROYECTO SENSOR): sonda de suelo, módulo de clima y antena receptora
+    sonda: svg(`
+      <path d="M4 30h40v14H4z" fill="#c9a87a"/><path d="M4 30h40" stroke="#8d6e4a" stroke-width="2"/>
+      <rect x="20" y="6" width="8" height="12" rx="2" fill="#fff" ${O}/><circle cx="24" cy="11" r="1.6" fill="#26a69a"/>
+      <path d="M24 18v24" stroke="#3b2f2a" stroke-width="2.4"/>
+      <circle cx="24" cy="33" r="2.6" fill="#29b6f6" ${O}/><circle cx="24" cy="38" r="2.6" fill="#29b6f6" ${O}/><circle cx="24" cy="43" r="2.6" fill="#29b6f6" ${O}/>`),
+    modclima: svg(`
+      <path d="M24 26v18" stroke="#3b2f2a" stroke-width="2.4"/>
+      <path d="M14 8h20l-2 4H16zM15 13h18l-2 4H17zM16 18h16l-2 4H18z" fill="#fff" ${O}/>
+      <path d="M38 6v12" stroke="#e53935" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="20" r="3" fill="#e53935"/>
+      <path d="M8 14c-2.5 3.5-2.5 6.5 0 7.5 2.5-1 2.5-4 0-7.5z" fill="#29b6f6"/>`),
+    sensores: svg(`
+      <path d="M24 20L16 44M24 20l8 24M19 34h10" stroke="#546e7a" stroke-width="2.4" fill="none"/>
+      <circle cx="24" cy="18" r="3.5" fill="#26c6da" ${O}/>
+      <path d="M17 11a10 10 0 0 0 0 14M31 11a10 10 0 0 1 0 14M12 6a17 17 0 0 0 0 24M36 6a17 17 0 0 1 0 24" stroke="#26c6da" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
     // Empresas presentes: un dibujo por actividad (no son sus logos)
     biotecnologia: svg(`
       <path d="M19 6h10M21 6v12L10 37a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6L27 18V6" fill="#e8f5e9" ${O}/>

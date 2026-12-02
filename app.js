@@ -33,6 +33,7 @@
   const capas = Object.assign({ estaciones: true, servicios: true, empresas: true }, leer("pa70-capas", {}), { lotes: true, estaciones: true, servicios: true });
   if (capas.cultivos === undefined) capas.cultivos = false;
   if (capas.riego === undefined) capas.riego = true; // canales, acequias, cañerías, pozos, chimeneas y tanques
+  if (capas.sensores === undefined) capas.sensores = true; // equipos de PROYECTO SENSOR y la estación meteorológica
 
   // Métricas anónimas de uso (metricas.js): qué se abre y qué se usa, sin datos personales ni ubicación.
   const medir = (evento, detalle) => { if (window.Metricas) Metricas.evento(evento, detalle); };
@@ -183,6 +184,7 @@
           <label><input type="checkbox" data-capa="servicios"> Ingresos y servicios</label>
           <label><input type="checkbox" data-capa="empresas"> Empresas y productores</label>
           <label><input type="checkbox" data-capa="riego"> Riego y agua</label>
+          <label><input type="checkbox" data-capa="sensores"> Sensores del campo</label>
         </div>`;
       L.DomEvent.disableClickPropagation(caja); L.DomEvent.disableScrollPropagation(caja);
       const boton = caja.querySelector(".boton-modo"), panel = caja.querySelector(".capas-panel");
@@ -644,7 +646,8 @@
     return EMPRESAS.find((e) => (p.empresa ? e.id === p.empresa : e.servicio && e.servicio === p.servicio)) || null; };
   // Capa de cada símbolo: las empresas y el espacio de productores van en "empresas"; el resto, en "servicios".
   const deEmpresas = (f) => !!empresaDe(f) || f.properties.servicio === "productores";
-  const capaVisible = (f) => (deEmpresas(f) ? capas.empresas : capas.servicios);
+  // la estación meteorológica va con los sensores del campo
+  const capaVisible = (f) => (f.properties.servicio === "clima" ? capas.sensores : deEmpresas(f) ? capas.empresas : capas.servicios);
   // Servicio destacado (grande y con nombre): baños, estacionamiento y empresas (estas, solo de cerca).
   const destacado = (f) => DESTACADOS[f.properties.servicio] || (empresaDe(f) ? { texto: empresaDe(f).corto || empresaDe(f).nombre, soloCerca: true, empresa: true } : null);
   // Qué pasa al tocar un servicio destacado: la empresa abre su tarjeta; los que tienen ficha en config.js
@@ -667,7 +670,8 @@
         html: `<div class="serv-pq riego riego-${esc(f.properties.servicio)}" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
         .on("click", () => cartelito("💧 " + f.properties.nombre)).addTo(capaServicios);
     });
-    if (!capas.servicios && !capas.empresas) { capaServicios.addTo(mapa); return; }
+    if (capas.sensores) dibujarSensores();
+    if (!capas.servicios && !capas.empresas && !capas.sensores) { capaServicios.addTo(mapa); return; }
     if (PARQUE) { // símbolos chicos y de bajo contraste, sin texto; baños, estacionamiento y empresas, grandes y con nombre
       // Baños y estacionamiento desde el nivel medio; la empresa, solo de cerca (no compite con las paradas).
       geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && capaVisible(f) && destacado(f)).forEach((f) => {
@@ -681,7 +685,7 @@
       });
       geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && capaVisible(f) && !destacado(f)).forEach((f) => {
         L.marker(centro(f), { keyboard: false, icon: L.divIcon({ className: "icono-libre", iconSize: [26, 26], iconAnchor: [13, 13],
-          html: `<div class="serv-pq" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
+          html: `<div class="serv-pq${f.properties.servicio === "clima" ? " sensor" : ""}" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
           .on("click", () => tocarServicio(f)).addTo(capaServicios);
       });
       capaServicios.addTo(mapa);
@@ -693,6 +697,19 @@
         html: `<div class="servicio-caja"><span class="servicio${texto ? "" : " solo-icono"}">${ICON[f.properties.servicio] || ""}${esc(texto)}</span></div>` }) }).addTo(capaServicios);
     });
     capaServicios.addTo(mapa);
+  }
+
+  // Sensorización del campo (datos/sensores.js): símbolos chicos y una línea suave de cada módulo al receptor (enlace LoRa).
+  const ICONO_SENSOR = { suelo: "sonda", clima: "modclima", receptor: "sensores" };
+  function dibujarSensores() {
+    const lista = window.SENSORES || [], rec = lista.find((x) => x.tipo === "receptor");
+    if (rec) lista.filter((x) => x !== rec).forEach((x) =>
+      L.polyline([[x.lat, x.lng], [rec.lat, rec.lng]], { interactive: false, color: "#26a5b8", weight: 1.5, opacity: .5, dashArray: "2 6", lineCap: "round" }).addTo(capaServicios));
+    lista.forEach((x) => {
+      L.marker([x.lat, x.lng], { keyboard: false, title: x.nombre, icon: L.divIcon({ className: "icono-libre", iconSize: [24, 24], iconAnchor: [12, 12],
+        html: `<div class="serv-pq sensor sensor-${esc(x.tipo)}">${ICON[ICONO_SENSOR[x.tipo]] || ""}</div>` }) })
+        .on("click", () => abrirFichaServicio("sensores", [["Este equipo", x.nombre]])).addTo(capaServicios);
+    });
   }
 
   // Paradas: de lejos, solo el pin de INTA; desde el nivel medio, banderines agrupados si se superponen.
@@ -931,8 +948,9 @@
   }
 
   // ---------- Ficha de un servicio del predio (por ejemplo, la estación meteorológica) ----------
-  function abrirFichaServicio(sv) {
-    const fs = (C.fichasServicio || {})[sv]; if (!fs) return;
+  function abrirFichaServicio(sv, datosExtra) {
+    const f0 = (C.fichasServicio || {})[sv]; if (!f0) return;
+    const fs = datosExtra ? { ...f0, datos: [...datosExtra, ...(f0.datos || [])] } : f0;
     medir("servicio_ficha", sv);
     $("#sponsor-contenido").innerHTML = `
       <div class="fserv-cab"><span class="fserv-icono">${ICON[sv] || ""}</span>

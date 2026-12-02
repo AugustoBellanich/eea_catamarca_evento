@@ -517,6 +517,10 @@ body { background: #eee5c8; }
 .serv-pq.riego { width: 24px; height: 24px; background: rgba(234,246,249,.92); box-shadow: 0 0 0 1.5px #7FAFBF; }
 .serv-pq.riego svg { width: 17px; height: 17px; filter: none; opacity: .9; }
 .serv-pq.riego-chimenea { transform: scale(.8); }
+/* Sensores del campo: discretos, con aro verde agua (AgTech) */
+.serv-pq.sensor { width: 24px; height: 24px; background: rgba(240,250,251,.94); box-shadow: 0 0 0 1.5px #4fb3c2; cursor: pointer; }
+.serv-pq.sensor svg { width: 18px; height: 18px; filter: none; opacity: 1; }
+.serv-pq.sensor-receptor { box-shadow: 0 0 0 1.5px #4fb3c2, 0 0 0 5px rgba(79,179,194,.2); }
 
 /* Cartelito al tocar un lote: píldora oliva oscura */
 #cartelito { position: fixed; left: 50%; bottom: calc(var(--alto-acciones, 64px) + 14px); z-index: 1200;

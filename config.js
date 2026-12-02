@@ -116,6 +116,14 @@ window.CONFIG = {
       titulo: "Productoras y productores de la región",
       texto: "Productoras y productores acompañan la jornada en este espacio. Acercate a conocer lo que hacen y producen.",
     },
+    // Sensorización del campo (capa "Sensores del campo", datos/sensores.js). Texto según sensor-central (estado.md).
+    sensores: {
+      rotulo: "Sensorización del campo",
+      titulo: "Sensores de PROYECTO SENSOR",
+      subtitulo: "Laboratorio AGTECH · INTA EEA Catamarca",
+      texto: "Equipos modulares y de bajo costo desarrollados en la EEA. Los módulos de suelo miden la humedad a tres profundidades y la temperatura del suelo; el de clima, la temperatura y la humedad del aire. Mandan los datos por radio (LoRa) a un receptor, que los sube a internet por WiFi para verlos en el celular o la computadora.",
+      enlaces: [{ texto: "Conocé PROYECTO SENSOR", url: "https://sensor.augustobellanich.workers.dev/" }],
+    },
     clima: {
       rotulo: "Servicio del predio",
       titulo: "Estación meteorológica automática",
