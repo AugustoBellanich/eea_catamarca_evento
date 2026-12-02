@@ -70,14 +70,14 @@ window.SERVICIOS = {
     },
     {
       id: "pollitas", categoria: "animal", icono: "huevo", estacion: "e6",
-      nombre: "Pollitas ponedoras, genética INTA",
+      nombre: "Pollitas ponedoras: genética INTA",
       texto: "Pollitas de genética INTA y producción avícola del Campo Anexo Santa Cruz.",
       incluye: ["Pollitas bebé", "Gallinas de descarte", "Huevos de descarte aptos para consumo"],
       contactos: ["dominguez.pablo@inta.gob.ar"],
     },
     {
       id: "rumiantes", categoria: "animal", icono: "ganado", estacion: "e6",
-      nombre: "Pequeños rumiantes",
+      nombre: "Pequeños rumiantes: genética caprina y ovina", // nombre del 2/12/2026
       texto: "Venta de animales reproductores caprinos y ovinos y de pequeños rumiantes.",
       incluye: ["Reproductores caprinos", "Reproductores ovinos", "Pequeños rumiantes"],
       contactos: ["castro.ornella@inta.gob.ar"],

@@ -137,14 +137,20 @@
       "zona": "ganaderia",
       "patron": "pasto",
       "resumen": "Ganadería caprina y ovina, el módulo avícola, los trabajos del Laboratorio de Sanidad Animal y la articulación territorial con municipios.",
-      "descripcion": null,
-      "destacados": [],
+      "descripcion": "Durante la jornada se podrán apreciar en vivo ejemplares de las razas caprinas Anglo Nubian y Boer, de la raza ovina Manchega y pollitos de la raza Negra INTA. Estas especies son evaluadas en el Campo Anexo Santa Cruz según su comportamiento y adaptación a los sitios de producción de la provincia, considerando su objetivo productivo y su utilidad en el territorio provincial.\n\nSe expondrán resultados del monitoreo con collares GPS y sensores, que permite conocer cómo se distribuyen y desplazan los animales en pastizales extensivos, información clave para ubicar aguadas y orientar el manejo. Se presentarán las actividades del laboratorio de parasitología en ovinos y caprinos, la articulación con municipios mediante talleres en territorio sobre producción pecuaria, y el trabajo conjunto con la Facultad de Ciencias Agrarias y las escuelas agrotécnicas, que integra a estudiantes en pasantías y prácticas profesionales en el Campo Anexo Santa Cruz.",
+      "destacados": [
+        "Caprinos Anglo Nubian y Boer, ovinos Manchegos y pollitos Negra INTA, en vivo",
+        "Monitoreo con collares GPS y sensores en pastizales extensivos",
+        "Laboratorio de parasitología en ovinos y caprinos",
+        "Talleres con municipios sobre producción pecuaria",
+        "Pasantías y prácticas profesionales en el Campo Anexo Santa Cruz"
+      ],
       "profesionales": null,
-      "vinculos": null,
+      "vinculos": "Municipios · Facultad de Ciencias Agrarias · Escuelas agrotécnicas",
       "lugar": null,
       "intea": [
-        "pollitas",
         "rumiantes",
+        "pollitas",
         "sanidad-animal"
       ],
       "enlaces": [],
@@ -266,8 +272,8 @@
         "Mieles líquidas y seccionadas",
         "Organización, comercialización y costos familiares"
       ],
-      "profesionales": "Ing. Agr. Aristóbulo Rizo y Enól. Javier Oviedo",
-      "vinculos": null,
+      "profesionales": "Ing. Agr. Aristóbulo Rizo, Enól. Javier Oviedo, Ing. Alejandra Villalba (Ministerio de Desarrollo Productivo) e Ing. Gabriela Olmedo (Ministerio de Desarrollo Productivo)",
+      "vinculos": "Ministerio de Desarrollo Productivo",
       "lugar": null,
       "intea": [],
       "enlaces": [],
