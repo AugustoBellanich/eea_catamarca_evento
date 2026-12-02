@@ -578,7 +578,7 @@ body { background: #eee5c8; }
 .ficha-escena { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 12px; background: #f4efe2;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
 .ficha-bloque { margin-bottom: 6px; }
-.ficha-texto { margin: 0 0 8px; line-height: 1.5; }
+.ficha-texto { margin: 0 0 8px; line-height: 1.5; white-space: pre-line; } /* \n\n en la descripción: párrafos */
 .ficha-sin-datos { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: #f3f4f6; color: var(--texto-2); font-size: .92rem; font-style: italic; }
 .ficha-destacados { list-style: none; padding: 0; margin: 6px 0 4px; display: grid; gap: 6px; }
 .ficha-destacados li { position: relative; padding: 8px 10px 8px 32px; border-radius: 10px; background: rgba(0,139,210,.07); font-size: .93rem; line-height: 1.35; }
@@ -668,6 +668,8 @@ body { background: #eee5c8; }
 .serv-estacionamiento { --sc: #1565c0; }
 .serv-maquinaria { --sc: #c62828; cursor: pointer; }
 .serv-maquinaria .serv-dest-icono { border-radius: 50%; }
+.serv-empresa { --sc: #c62828; cursor: pointer; }
+.serv-empresa .serv-dest-icono { border-radius: 50%; }
 #mapa:not(.ilustrado) .serv-dest { transform: scale(.85); }
 
 /* ===== Empresa presente (sponsor) ===== */
@@ -676,6 +678,9 @@ body { background: #eee5c8; }
 .sponsor-logo { display: block; width: min(100%, 300px); height: auto; margin: 0 auto 14px; padding: 14px 18px; background: #fff; border-radius: 16px;
   box-shadow: 0 4px 14px rgba(0,0,0,.1); }
 .sponsor h2 { margin: 0 0 4px; }
+.sponsor-nombre { margin: 0 auto 12px; padding: 18px 16px; max-width: 300px; border-radius: 16px; background: #fff; border: 2px solid #eceff1;
+  font-size: 1.7rem; font-weight: 900; letter-spacing: .01em; color: var(--texto); }
+.sponsor-enlace { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 800; }
 .sponsor .nota { margin: 0 0 14px; }
 .sponsor-web { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900; background: #c62828; border-color: #c62828; color: #fff; }
 
@@ -695,6 +700,9 @@ body { background: #eee5c8; }
 .fserv-datos dt { font-size: .72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-2); }
 .fserv-datos dd { margin: 2px 0 6px; }
 .fserv-texto { text-align: left; line-height: 1.45; margin: 0 0 14px; }
+.fserv-bloque { text-align: left; margin: 0 0 14px; padding: 12px 14px 2px; border-radius: 14px; background: #e5f3fb; }
+.fserv-bloque h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 900; color: var(--marca-oscuro); }
+.fserv-bloque .fserv-texto { margin-bottom: 10px; }
 .fserv-enlace { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900; background: #00838f; border-color: #00838f; color: #fff; }
 
 /* Zoom: las marcas se apagan durante la animación y aparecen ya acomodadas */

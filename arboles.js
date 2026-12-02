@@ -243,7 +243,8 @@
     return q;
   }
   // Edificios con volumen: paredes hacia abajo a la derecha y techo claro.
-  // techo: "vidrio" (invernadero), "tejas" (a dos aguas, terracota), "chapa" (galpón: dos aguas bajas, metálico y ondulado);
+  // techo: "vidrio" (invernadero), "tejas" (a dos aguas, terracota), "chapa" (galpón: dos aguas bajas, metálico y ondulado),
+  // "cuatro-aguas" (tejas a cuatro aguas con un cuerpo central más alto: el SUM);
   // "losa" o sin dato, techo plano claro.
   function edificio(c, pts, alto, techo) {
     const vidrio = techo === "vidrio";
@@ -255,7 +256,7 @@
     c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x + alto * .8, y + alto * .5) : c.moveTo(x + alto * .8, y + alto * .5))); c.fill();
     for (let i = 0; i < pts.length; i++) { // paredes
       const a = pts[i], b = pts[(i + 1) % pts.length];
-      poli([a, b, [b[0], b[1] - alto], [a[0], a[1] - alto]], vidrio ? "rgba(196,222,222,.75)" : techo === "tejas" ? "#D8C8A8" : techo === "chapa" ? "#B4B2A6" : "#B9A98A");
+      poli([a, b, [b[0], b[1] - alto], [a[0], a[1] - alto]], vidrio ? "rgba(196,222,222,.75)" : techo === "tejas" || techo === "cuatro-aguas" ? "#D8C8A8" : techo === "chapa" ? "#B4B2A6" : "#B9A98A");
     }
     c.lineWidth = 1;
     if (pts.length !== 4 || !techo || techo === "losa") { poli(top, techo === "chapa" ? "#C4CACD" : "#E4D8C0", techo === "chapa" ? "#8E979C" : "#A99878"); return; }
@@ -293,6 +294,49 @@
         for (let k = 1; k < ondas; k++) { c.beginPath(); c.moveTo(...mix(p, q, k / ondas)); c.lineTo(...mix(s2, r, k / ondas)); c.stroke(); }
       });
       c.strokeStyle = "#7E878C"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(...c1); c.lineTo(...c2); c.stroke(); c.lineWidth = 1; // cumbrera
+      return;
+    }
+    if (techo === "cuatro-aguas") { // tejas a cuatro aguas con un cuerpo central más alto (el SUM, como en la foto satelital)
+      const yMedio = (q) => q.reduce((t, p) => t + p[1], 0) / q.length;
+      const ancho = largo((s0 + 1) % 4), lg = largo(s0);
+      // tejado a cuatro aguas sobre el rectángulo a-b-d-e: cumbrera a lo largo, metida medio ancho desde cada punta
+      const tejado = (A, B, D, E, sube, claro, oscuro, borde, lineas) => {
+        const an = Math.hypot(D[0] - B[0], D[1] - B[1]), L2 = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
+        const t = Math.min(.5, an / 2 / L2);
+        const m1 = mix(mix(E, A, .5), mix(B, D, .5), t), m2 = mix(mix(E, A, .5), mix(B, D, .5), 1 - t);
+        const R1 = [m1[0], m1[1] - sube], R2 = [m2[0], m2[1] - sube];
+        const caras = [[A, B, R2, R1], [B, D, R2], [D, E, R1, R2], [E, A, R1]]
+          .map((q) => ({ q, y: yMedio(q) })).sort((x, y) => x.y - y.y); // de atrás (arriba) hacia adelante
+        caras.forEach(({ q }, i) => {
+          poli(q, i < 2 ? claro : oscuro, borde);
+          if (!lineas || q.length !== 4) return; // hileras de tejas en los faldones largos
+          const [p0, p1, p2, p3] = q, filas = Math.max(3, Math.round(Math.hypot(p3[0] - p0[0], p3[1] - p0[1]) / 3));
+          c.strokeStyle = "rgba(110,45,20,.35)"; c.lineWidth = .7;
+          for (let k = 1; k < filas; k++) { c.beginPath(); c.moveTo(...mix(p0, p3, k / filas)); c.lineTo(...mix(p1, p2, k / filas)); c.stroke(); }
+          c.lineWidth = 1;
+        });
+        c.strokeStyle = borde; c.lineWidth = 1.4; c.beginPath(); c.moveTo(...R1); c.lineTo(...R2); c.stroke(); // cumbrera
+        [[A, R1], [B, R2], [D, R2], [E, R1]].forEach(([p, r]) => { c.beginPath(); c.moveTo(...p); c.lineTo(...r); c.stroke(); }); // limatesas
+        c.lineWidth = 1;
+      };
+      tejado(a, b, d, e, Math.min(alto * .65, ancho * .32), "#D08A5C", "#B86F45", "#8E4A2C", true);
+      // cuerpo central más alto, desplazado hacia atrás como en la foto: paredes con ventanas y techo oscuro
+      const cx = (a[0] + b[0] + d[0] + e[0]) / 4, cy = (a[1] + b[1] + d[1] + e[1]) / 4;
+      const achica = (p, k1, k2) => { // k1: a lo largo, k2: a lo ancho (hacia a-b, que suele ser el lado de atrás)
+        const u = [(b[0] - a[0]) / (lg || 1), (b[1] - a[1]) / (lg || 1)], v = [(e[0] - a[0]) / (ancho || 1), (e[1] - a[1]) / (ancho || 1)];
+        const dx = p[0] - cx, dy = p[1] - cy, pu = dx * u[0] + dy * u[1], pv = dx * v[0] + dy * v[1];
+        return [cx + u[0] * pu * k1 + v[0] * (pv * k2 - ancho * .06), cy + u[1] * pu * k1 + v[1] * (pv * k2 - ancho * .06)];
+      };
+      const sube0 = Math.min(alto * .55, ancho * .26), alza = alto * .45;
+      const base = [a, b, d, e].map((p) => achica(p, .62, .5)).map(([x, y]) => [x, y - sube0 * .55]);
+      const [A2, B2, D2, E2] = base.map(([x, y]) => [x, y - alza]);
+      [[base[1], base[2]], [base[2], base[3]], [base[3], base[0]], [base[0], base[1]]].forEach(([p, q], i) => { // paredes y ventanas
+        poli([p, q, [q[0], q[1] - alza], [p[0], p[1] - alza]], "#E8DCC4", "#A99878");
+        if (i === 1 || i === 2) { c.fillStyle = "rgba(70,90,110,.55)"; const n = 4;
+          for (let k = 0; k < n; k++) { const w0 = mix(p, q, (k + .2) / n), w1 = mix(p, q, (k + .8) / n);
+            c.beginPath(); c.moveTo(w0[0], w0[1] - alza * .3); c.lineTo(w1[0], w1[1] - alza * .3); c.lineTo(w1[0], w1[1] - alza * .75); c.lineTo(w0[0], w0[1] - alza * .75); c.closePath(); c.fill(); } }
+      });
+      tejado(A2, B2, D2, E2, Math.min(alto * .45, ancho * .18), "#8E5440", "#74402F", "#5A2E20", false);
       return;
     }
     // tejas a dos aguas: cumbrera elevada en el medio, dos faldones y hastiales

@@ -56,15 +56,47 @@ window.CONFIG = {
   // Vacío: el cronograma del 1/12/2026 ya no tiene estación de poda de olivo.
   podaMecanica: "",
 
-  // Empresa presente con su parque de maquinarias (tipo sponsor): se abre al tocar el tractor del mapa.
-  sponsor: {
-    id: "chelala",
-    nombre: "Roberto Chelala",
-    titulo: "Parque de maquinarias",
-    texto: "Roberto Chelala acompaña la jornada con su parque de maquinarias.",
-    logo: "img/sponsors/chelala.svg",
-    url: "https://www.robertochelala.com.ar/",
-  },
+  // Empresas presentes en la jornada: cada una es un marcador del KML ("Empresa. …", ver kml_a_geojson.py) que abre su
+  // tarjeta. servicio: símbolo del mapa de la empresa (Chelala: el tractor); las demás usan "empresa" con su id.
+  // logo: archivo en img/sponsors/ (null: se muestra el nombre). texto y relación con el INTA: solo lo chequeable
+  // (nota publicada por el INTA o lo que dice la propia empresa); sin fuente, no se menciona relación.
+  empresas: [
+    {
+      id: "chelala", servicio: "maquinaria", corto: "Chelala",
+      nombre: "Roberto Chelala",
+      titulo: "Parque de maquinarias",
+      texto: "Roberto Chelala acompaña la jornada con su parque de maquinarias.",
+      logo: "img/sponsors/chelala.svg",
+      url: "https://www.robertochelala.com.ar/",
+    },
+    {
+      id: "schlab", icono: "tienda", corto: "Schlab",
+      nombre: "Schlab",
+      titulo: "Schlab",
+      texto: "Schlab acompaña la jornada. Los datos de sus estaciones se pueden consultar en línea, en su mapa.",
+      logo: null, // A COMPLETAR: logo oficial de la empresa
+      url: "https://web.schlab.com.ar/",
+      enlaces: [{ texto: "Ver el mapa de sus estaciones", url: "https://www.schlab.com.ar/fullmapa/" }],
+    },
+    {
+      id: "alltecbio", icono: "tienda", corto: "AllTecBio",
+      nombre: "AllTecBio",
+      titulo: "Soluciones biotecnológicas",
+      // Nota del INTA (argentina.gob.ar/node/504843, julio de 2026): trabajo conjunto con el Laboratorio de Fitopatología.
+      texto: "AllTecBio acompaña la jornada. Junto al INTA Catamarca trabaja en una solución biotecnológica para frutales de la región: el Laboratorio de Fitopatología evalúa una formulación a base de hongos benéficos.",
+      logo: null, // A COMPLETAR
+      url: "https://alltecbio.com/",
+      enlaces: [{ texto: "Nota del INTA sobre el trabajo conjunto", url: "https://www.argentina.gob.ar/node/504843" }],
+    },
+    {
+      id: "agritec", icono: "tienda", corto: "Agritec",
+      nombre: "Agritec Global",
+      titulo: "Nutrición de cultivos",
+      texto: "Agritec Global, empresa de fertilizantes líquidos para la nutrición de cultivos, acompaña la jornada.",
+      logo: null, // A COMPLETAR
+      url: "https://agritecglobal.com/es",
+    },
+  ],
 
   // Fichas de servicios del predio: se abren al tocar su símbolo en el mapa.
   fichasServicio: {
@@ -74,7 +106,15 @@ window.CONFIG = {
       subtitulo: "NIMBUS THP · INTA EEA Catamarca",
       datos: [["Ubicación", "Sumalao, departamento Valle Viejo, Catamarca"]],
       texto: "Sus registros meteorológicos se pueden consultar en línea en SIGA, del INTA: entrá y elegí la estación «Sumalao – EEA Catamarca».",
-      enlaces: [{ texto: "Consultar los registros en SIGA", url: "https://siga.inta.gob.ar/#/" }],
+      // bloques: título y texto debajo del texto principal (Augusto, 2/12/2026)
+      bloques: [{
+        titulo: "Conocé el clima de Catamarca",
+        texto: "Descubrí las características y particularidades climáticas de nuestra provincia a través del SIGA del INTA y de las publicaciones agroclimáticas mensuales elaboradas por la EEA Catamarca. Accedé a información actualizada y generada en nuestro territorio para conocer mejor las condiciones locales, anticipar riesgos y tomar mejores decisiones productivas.",
+      }],
+      enlaces: [
+        { texto: "Consultar los registros en SIGA", url: "https://siga.inta.gob.ar/#/" },
+        { texto: "Publicaciones agroclimáticas de la EEA", url: "https://www.instagram.com/p/DfaEykUB--C/" },
+      ],
     },
   },
 

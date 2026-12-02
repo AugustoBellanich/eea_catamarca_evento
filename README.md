@@ -30,7 +30,8 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
 - **Fichas de servicios del predio** (`config.js`, `fichasServicio`): hoy la estación meteorológica (NIMBUS THP), con el
   enlace a SIGA para consultar sus registros.
 - **Entrada**: se ve el campo completo y enseguida se acerca lo más posible sin dejar afuera ninguna estación.
-- **Empresa presente**: el tractor abre la tarjeta de la empresa con su logo y su página (`config.js`, `sponsor`).
+- **Empresas presentes**: su símbolo en el mapa (de cerca) abre la tarjeta de la empresa con su logo (o su nombre, si todavía no
+  hay logo), su página y sus enlaces (`config.js`, `empresas`; el marcador del KML se llama "Empresa. …"). Chelala usa el tractor.
 - **Ilustración de cada estación** (`img/estaciones/*.svg`, `herramientas/ilustraciones.py`): todas con el mismo estilo
   (paisaje del valle a la tarde y, adelante, lo que representa la estación). Para cambiar una, editar su función en el script
   y volver a correrlo.
@@ -253,7 +254,9 @@ solo el número; después número e ícono; de cerca, también el nombre). Los c
 
 ## Ubicar las estaciones desde Google Earth (recomendado)
 
-El KML vigente es `fuentes/predio-2026-12-01.kml`: el `25c` con las estaciones y servicios del KML que pasó Augusto el 1/12/2026
+El KML vigente es `fuentes/predio-2026-12-02.kml`: el `12-01` con el SUM un 25 % más grande y con techo a cuatro aguas
+(`Techo: cuatro aguas` en la descripción) y las empresas Schlab, AllTecBio y Agritec Global (marcadores "Empresa. …", en los puntos
+que pasó Augusto el 2/12/2026). El `12-01` era el `25c` con las estaciones y servicios del KML que pasó Augusto el 1/12/2026
 (numeración del cronograma: en ese KML la 11 era Pósters y la 12 Apicultura; se tomó el número del cronograma y el punto de cada
 una) más baños, estacionamiento y el parque de maquinarias Chelala, sin el "Ingreso secundario" (norte), que estará cerrado, y con dos corrales chicos junto a la estación 6. Antes: `fuentes/predio-2026-11-25c.kml` (el `25` es el que exportó Augusto con canales, acequias y cañerías, tal cual; el `25b` es ese reordenado; el `25c` saca el sendero del algodón y pone la estación 12 en el punto de encuentro, junto al ingreso del Sector 2): carpetas (predio, estaciones, lotes por cultivo, edificios, servicios,
 vías, canales), los colores de cada zona, las correcciones ya aplicadas y, en cada elemento, qué entiende el sitio. Abrirlo en

@@ -78,6 +78,10 @@ NOMBRES = {
     "banos sum":             {"tipo": "servicio", "servicio": "banos", "nombre": "Baños del SUM"},
     "estacionamiento":       {"tipo": "servicio", "servicio": "estacionamiento", "nombre": "Estacionamiento"},
     "empresa. parque maquinarias chelala": {"tipo": "servicio", "servicio": "maquinaria", "nombre": "Parque de maquinarias Chelala (empresa)"},
+    # Empresas presentes (2/12/2026): la tarjeta de cada una sale de config.js, "empresas" (por su id)
+    "empresa. schlab":       {"tipo": "servicio", "servicio": "empresa", "empresa": "schlab", "nombre": "Schlab (empresa)"},
+    "empresa. alltecbio":    {"tipo": "servicio", "servicio": "empresa", "empresa": "alltecbio", "nombre": "AllTecBio (empresa)"},
+    "empresa. agritec global": {"tipo": "servicio", "servicio": "empresa", "empresa": "agritec", "nombre": "Agritec Global (empresa)"},
     # Riego y agua (capa "Riego y agua" del sitio)
     "pozo de agua":          {"tipo": "riego", "servicio": "pozo", "nombre": "Pozo de agua"},
     "tanque australiano":    {"tipo": "riego", "servicio": "tanque", "nombre": "Tanque australiano"},
@@ -198,9 +202,9 @@ def convertir(ruta):
         else:
             continue
         desc = re.sub(r"<[^>]+>", " ", pm.findtext("k:description", default="", namespaces=NS) or "")
-        m = re.search(r"(?i)techo:\s*(chapa|tejas|vidrio|losa)", desc)
+        m = re.search(r"(?i)techo:\s*(chapa|tejas|vidrio|losa|cuatro aguas)", desc)
         if m and info.get("patron") == "edificio":  # "Techo: chapa" en la descripción manda sobre la tabla
-            info = dict(info, techo=m.group(1).lower())
+            info = dict(info, techo=m.group(1).lower().replace(" ", "-"))  # "cuatro aguas" -> "cuatro-aguas"
         if info.get("tipo") == "estacion" and geom["type"] != "Point":  # la estación va como punto; un polígono así no cuenta
             sin_mapear.append(nombre + " (las estaciones van como marcador)")
             continue
@@ -211,7 +215,7 @@ def convertir(ruta):
         tipo = info.get("tipo", "lote")
         props = {"id": {"estacion": "est-%s" % info.get("estacion"), "predio": "predio", "camino": "camino-%d" % n, "ruta": "ruta-%d" % n, "paseo": "paseo-%d" % n, "calle": "calle-%d" % n, "canal": "canal-%d" % n}.get(tipo, "k%d" % n), "tipo": tipo}
         props["nombre"] = info.get("nombre", re.sub(r"(?i)^edificio:?\s*", "", nombre))
-        props.update({c: info[c] for c in ("cultivo", "patron", "estacion", "servicio", "superficie", "paisaje", "techo", "revisar", "provisorio", "clase") if c in info})
+        props.update({c: info[c] for c in ("cultivo", "patron", "estacion", "servicio", "empresa", "superficie", "paisaje", "techo", "revisar", "provisorio", "clase") if c in info})
         if tipo == "canal" and "nombre" not in info:  # "acequia" -> "Acequia"
             props["nombre"] = props["nombre"][:1].upper() + props["nombre"][1:]
         if tipo == "estacion":

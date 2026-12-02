@@ -634,13 +634,18 @@
   const DESTACADOS = {
     banos: { texto: "Baños" },  // baños químicos del público (los del SUM figuran en la ficha del SUM)
     estacionamiento: { texto: "Estacionamiento" },
-    maquinaria: { texto: "Chelala", soloCerca: true },
   };
+  // Empresas presentes (config.js, "empresas"): se reconocen por su símbolo (Chelala: "maquinaria") o por "empresa": id.
+  const EMPRESAS = C.empresas || (C.sponsor ? [{ ...C.sponsor, servicio: "maquinaria" }] : []);
+  const empresaDe = (f) => { const p = f.properties;
+    return EMPRESAS.find((e) => (p.empresa ? e.id === p.empresa : e.servicio && e.servicio === p.servicio)) || null; };
+  // Servicio destacado (grande y con nombre): baños, estacionamiento y empresas (estas, solo de cerca).
+  const destacado = (f) => DESTACADOS[f.properties.servicio] || (empresaDe(f) ? { texto: empresaDe(f).corto || empresaDe(f).nombre, soloCerca: true, empresa: true } : null);
   // Qué pasa al tocar un servicio destacado: la empresa abre su tarjeta; los que tienen ficha en config.js
   // (fichasServicio), la suya; el resto muestra su nombre.
   const tocarServicio = (f) => {
     const sv = f.properties.servicio;
-    if (sv === "maquinaria") return abrirSponsor();
+    const emp = empresaDe(f); if (emp) return abrirEmpresa(emp);
     if ((C.fichasServicio || {})[sv]) return abrirFichaServicio(sv);
     cartelito(f.properties.nombre);
   };
@@ -659,15 +664,16 @@
     if (!capas.servicios) { capaServicios.addTo(mapa); return; }
     if (PARQUE) { // símbolos chicos y de bajo contraste, sin texto; baños, estacionamiento y empresas, grandes y con nombre
       // Baños y estacionamiento desde el nivel medio; la empresa, solo de cerca (no compite con las paradas).
-      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && DESTACADOS[f.properties.servicio]).forEach((f) => {
-        const d = DESTACADOS[f.properties.servicio];
+      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && destacado(f)).forEach((f) => {
+        const d = destacado(f), emp = empresaDe(f);
+        const clase = emp ? "serv-empresa" : "serv-" + f.properties.servicio, icono = ICON[(emp && emp.icono) || f.properties.servicio] || "";
         if (d.soloCerca && nivel !== "cerca") return;
         const texto = nivel === "cerca" ? d.texto : "";
         L.marker(centro(f), { keyboard: false, zIndexOffset: 300, icon: L.divIcon({ className: "icono-libre", iconSize: [30, 30], iconAnchor: [15, 15],
-          html: `<div class="serv-dest serv-${esc(f.properties.servicio)}" title="${esc(f.properties.nombre)}"><span class="serv-dest-icono">${ICON[f.properties.servicio] || ""}</span>${texto ? `<span class="serv-dest-texto">${esc(texto)}</span>` : ""}</div>` }) })
+          html: `<div class="serv-dest ${esc(clase)}" title="${esc(f.properties.nombre)}"><span class="serv-dest-icono">${icono}</span>${texto ? `<span class="serv-dest-texto">${esc(texto)}</span>` : ""}</div>` }) })
           .on("click", () => tocarServicio(f)).addTo(capaServicios);
       });
-      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && !DESTACADOS[f.properties.servicio]).forEach((f) => {
+      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && !destacado(f)).forEach((f) => {
         L.marker(centro(f), { keyboard: false, icon: L.divIcon({ className: "icono-libre", iconSize: [26, 26], iconAnchor: [13, 13],
           html: `<div class="serv-pq" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
           .on("click", () => tocarServicio(f)).addTo(capaServicios);
@@ -904,17 +910,17 @@
     if (c && centrar) mapa.flyTo(c, Math.max(mapa.getZoom(), C.zoomParadas + 1), { duration: 0.5 });
   }
 
-  // ---------- Empresa presente (parque de maquinarias) ----------
-  function abrirSponsor() {
-    const sp = C.sponsor || {};
+  // ---------- Empresas presentes en la jornada (config.js, "empresas") ----------
+  function abrirEmpresa(sp) {
     medir("sponsor", sp.id || "");
     $("#sponsor-contenido").innerHTML = `
       <p class="sponsor-rotulo">Empresa presente en la jornada</p>
-      <img class="sponsor-logo" src="${esc(sp.logo)}" alt="${esc(sp.nombre)}">
-      <h2>${esc(sp.titulo || sp.nombre)}</h2>
+      ${sp.logo ? `<img class="sponsor-logo" src="${esc(sp.logo)}" alt="${esc(sp.nombre)}">` : `<p class="sponsor-nombre">${esc(sp.nombre)}</p>`}
+      ${sp.titulo && sp.titulo !== sp.nombre ? `<h2>${esc(sp.titulo)}</h2>` : ""}
       ${sp.texto ? `<p class="nota">${esc(sp.texto)}</p>` : ""}
-      ${sp.url ? `<a class="boton-ancho sponsor-web" href="${esc(sp.url)}" target="_blank" rel="noopener" data-enlace="sponsor">Visitar la página ↗</a>` : ""}`;
-    const a = $("#sponsor-contenido .sponsor-web"); if (a) a.addEventListener("click", () => medir("enlace", "sponsor|" + (sp.id || "")));
+      ${sp.url ? `<a class="boton-ancho sponsor-web" href="${esc(sp.url)}" target="_blank" rel="noopener" data-e="web">Visitar la página ↗</a>` : ""}
+      ${(sp.enlaces || []).map((l) => `<a class="boton-ancho sponsor-enlace" href="${esc(l.url)}" target="_blank" rel="noopener" data-e="${esc(l.texto)}">${esc(l.texto)} ↗</a>`).join("")}`;
+    $("#sponsor-contenido").querySelectorAll("[data-e]").forEach((a) => a.addEventListener("click", () => medir("enlace", "sponsor|" + (sp.id || "") + "|" + a.dataset.e)));
     mostrar("#sponsor");
   }
 
@@ -927,6 +933,7 @@
         <div><p class="sponsor-rotulo">${esc(fs.rotulo || "En el predio")}</p><h2>${esc(fs.titulo)}</h2>${fs.subtitulo ? `<p class="fserv-sub">${esc(fs.subtitulo)}</p>` : ""}</div></div>
       ${(fs.datos || []).length ? `<dl class="fserv-datos">${fs.datos.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
       ${fs.texto ? `<p class="fserv-texto">${esc(fs.texto)}</p>` : ""}
+      ${(fs.bloques || []).map((b) => `<section class="fserv-bloque">${b.titulo ? `<h3>${esc(b.titulo)}</h3>` : ""}<p class="fserv-texto">${esc(b.texto)}</p></section>`).join("")}
       ${(fs.enlaces || []).map((l) => `<a class="boton-ancho fserv-enlace" href="${esc(l.url)}" target="_blank" rel="noopener" data-e="${esc(l.texto)}">${esc(l.texto)} ↗</a>`).join("")}`;
     $("#sponsor-contenido").querySelectorAll("[data-e]").forEach((a) => a.addEventListener("click", () => medir("enlace", sv + "|" + a.dataset.e)));
     mostrar("#sponsor");
