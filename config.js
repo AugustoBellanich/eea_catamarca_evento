@@ -75,7 +75,7 @@ window.CONFIG = {
       nombre: "Schlab",
       titulo: "Schlab",
       texto: "Schlab acompaña la jornada. Los datos de sus estaciones se pueden consultar en línea, en su mapa.",
-      logo: null, // A COMPLETAR: logo oficial de la empresa
+      logo: "img/sponsors/schlab.png", // enviado por Augusto (2/12/2026)
       url: "https://web.schlab.com.ar/",
       enlaces: [{ texto: "Ver el mapa de sus estaciones", url: "https://www.schlab.com.ar/fullmapa/" }],
     },
@@ -85,7 +85,7 @@ window.CONFIG = {
       titulo: "Soluciones biotecnológicas",
       // Nota del INTA (argentina.gob.ar/node/504843, julio de 2026): trabajo conjunto con el Laboratorio de Fitopatología.
       texto: "AllTecBio acompaña la jornada. Junto al INTA Catamarca trabaja en una solución biotecnológica para frutales de la región: el Laboratorio de Fitopatología evalúa una formulación a base de hongos benéficos.",
-      logo: null, // A COMPLETAR
+      logo: "img/sponsors/alltecbio.png", // enviado por Augusto (2/12/2026)
       url: "https://alltecbio.com/",
       enlaces: [{ texto: "Nota del INTA sobre el trabajo conjunto", url: "https://www.argentina.gob.ar/node/504843" }],
     },
@@ -94,7 +94,7 @@ window.CONFIG = {
       nombre: "Agritec Global",
       titulo: "Nutrición de cultivos",
       texto: "Agritec Global, empresa de fertilizantes líquidos para la nutrición de cultivos, acompaña la jornada.",
-      logo: null, // A COMPLETAR
+      logo: "img/sponsors/agritec.png", // enviado por Augusto (2/12/2026)
       url: "https://agritecglobal.com/es",
     },
     {
