@@ -198,6 +198,10 @@ que manda sobre la tabla.
 Los "Pecanes jóvenes" de la estación 5 se dibujan como plantines recién implantados (tazón de riego y tutor). Más adelante, con los
 caminos cargados, "Cómo llegar" puede seguirlos en lugar de ir en línea recta.
 
+**Estado (2/12/2026):** base D1 `pa70-metricas` creada con `herramientas/metricas.sql`, enlazada como `DB` (producción y
+vista previa) y clave `CLAVE_METRICAS` cargada como Secret (la tiene Augusto; para cambiarla: Settings → Variables and
+secrets). Sirve también para `sorteo.html`.
+
 ## Sorteo del pasaporte
 
 Quien completa el pasaporte (las 13 paradas) puede dejar su correo, con una casilla de consentimiento, para participar del
@@ -220,8 +224,9 @@ Para que la EEA sepa cómo se vivió la jornada, sin juntar datos personales (ni
 Cada teléfono lleva un número al azar para contar visitantes distintos. Si el navegador pide no ser rastreado (Do Not
 Track / GPC), no se mandan métricas. El aviso está al pie del pasaporte.
 
-1. **Visitas** (Cloudflare Web Analytics): en Cloudflare → el proyecto de Pages → Metrics → Web Analytics → Enable. No
-   requiere código: da visitas, páginas, dispositivos, países y de dónde llegan.
+1. **Visitas** (Cloudflare Web Analytics, sitio `inta70-catamarca.pages.dev`, prendido el 2/12/2026): el script va al pie de
+   `index.html` y `posters.html` (el token es público). Da visitas, páginas, dispositivos, países y de dónde llegan; se ve en
+   Cloudflare → Analytics & Logs → Web Analytics.
 2. **Uso del mapa** (`metricas.js` → `functions/api/eventos.js`): origen de la visita (QR de la entrada, QR de estación o
    directo), fichas abiertas, QR, escáner del pasaporte, sellos (por QR o GPS), recorrido
    completo, "Cómo llegar", lista, agenda, pasaporte, capas, foto (armada, compartida, descargada), Instagram. Los eventos

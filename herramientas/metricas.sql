@@ -9,8 +9,8 @@ CREATE TABLE IF NOT EXISTS eventos (
   evento      TEXT NOT NULL,          -- ficha, sello, como_llegar, foto_compartir… (functions/api/eventos.js)
   detalle     TEXT                    -- estación, modo (qr/gps), capa…
 );
-CREATE INDEX IF NOT EXISTS eventos_evento ON eventos (evento);
-CREATE INDEX IF NOT EXISTS eventos_dispositivo ON eventos (dispositivo);
+-- Sin índices a propósito (2/12/2026): cada índice suma una fila escrita por evento y el plan gratuito de D1 permite
+-- 100.000 filas escritas por día. Con pocos miles de filas, las consultas del resumen andan bien sin ellos.
 
 CREATE TABLE IF NOT EXISTS encuestas (
   dispositivo TEXT PRIMARY KEY,       -- una respuesta por teléfono (la última vale)
