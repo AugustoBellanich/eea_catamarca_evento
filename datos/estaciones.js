@@ -11,9 +11,12 @@ window.ESTACIONES = {
    "zona": "laboratorios",
    "patron": "edificio",
    "resumen": "El proceso de extracción de aceite de oliva, los análisis de calidad de fruta y aceite que hace el laboratorio y un espacio de degustación.",
-   "descripcion": null,
-   "destacados": [],
-   "profesionales": null,
+   "descripcion": "En la Planta Piloto se podrá observar el proceso de extracción de aceite de oliva en una línea de 100 kilos por hora.\n\nEn el Laboratorio de Aceites se hará una degustación de aceites de oliva, que consiste en evaluar las propiedades organolépticas del producto (aroma, sabor y textura) utilizando los sentidos.",
+   "destacados": [
+    "Extracción de aceite de oliva en una línea de 100 kg por hora",
+    "Degustación: aroma, sabor y textura del aceite"
+   ],
+   "profesionales": "Pacífico Ortiz, Lía Romero, Darío Montalván, Héctor Silva, Carlos Cardozo y Julio Cardozo",
    "vinculos": null,
    "lugar": null,
    "intea": [

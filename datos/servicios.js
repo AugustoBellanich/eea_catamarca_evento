@@ -26,7 +26,7 @@ window.SERVICIOS = {
     {
       id: "aceites-analisis", categoria: "laboratorio", icono: "aceite", estacion: "e1",
       nombre: "Análisis físico-químico de aceites vegetales y derivados",
-      texto: "Calidad físico-química de aceites vegetales y composición de ácidos grasos.",
+      texto: "Degustación de aceites de oliva comerciales.", // pedido del grupo (Augusto, 2/12/2026)
       incluye: ["Acidez", "Índice de peróxidos", "Espectrofotometría UV", "Estabilidad oxidativa", "Ácidos grasos (ésteres metílicos por cromatografía gaseosa)"],
       contactos: ["scaltritti.maria@inta.gob.ar"],
     },
