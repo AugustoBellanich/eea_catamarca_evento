@@ -58,6 +58,7 @@ window.CONFIG = {
 
   // Empresas presentes en la jornada: cada una es un marcador del KML ("Empresa. …", ver kml_a_geojson.py) que abre su
   // tarjeta. servicio: símbolo del mapa de la empresa (Chelala: el tractor); las demás usan "empresa" con su id.
+  // icono: dibujo de iconos.js según su actividad (no es el logo de la empresa). Capa propia: "Empresas y productores".
   // logo: archivo en img/sponsors/ (null: se muestra el nombre). texto y relación con el INTA: solo lo chequeable
   // (nota publicada por el INTA o lo que dice la propia empresa); sin fuente, no se menciona relación.
   empresas: [
@@ -70,7 +71,7 @@ window.CONFIG = {
       url: "https://www.robertochelala.com.ar/",
     },
     {
-      id: "schlab", icono: "tienda", corto: "Schlab",
+      id: "schlab", icono: "clima", corto: "Schlab",
       nombre: "Schlab",
       titulo: "Schlab",
       texto: "Schlab acompaña la jornada. Los datos de sus estaciones se pueden consultar en línea, en su mapa.",
@@ -79,7 +80,7 @@ window.CONFIG = {
       enlaces: [{ texto: "Ver el mapa de sus estaciones", url: "https://www.schlab.com.ar/fullmapa/" }],
     },
     {
-      id: "alltecbio", icono: "tienda", corto: "AllTecBio",
+      id: "alltecbio", icono: "biotecnologia", corto: "AllTecBio",
       nombre: "AllTecBio",
       titulo: "Soluciones biotecnológicas",
       // Nota del INTA (argentina.gob.ar/node/504843, julio de 2026): trabajo conjunto con el Laboratorio de Fitopatología.
@@ -89,7 +90,7 @@ window.CONFIG = {
       enlaces: [{ texto: "Nota del INTA sobre el trabajo conjunto", url: "https://www.argentina.gob.ar/node/504843" }],
     },
     {
-      id: "agritec", icono: "tienda", corto: "Agritec",
+      id: "agritec", icono: "fertilizante", corto: "Agritec",
       nombre: "Agritec Global",
       titulo: "Nutrición de cultivos",
       texto: "Agritec Global, empresa de fertilizantes líquidos para la nutrición de cultivos, acompaña la jornada.",
@@ -97,7 +98,7 @@ window.CONFIG = {
       url: "https://agritecglobal.com/es",
     },
     {
-      id: "elcardon", icono: "tienda", corto: "El Cardón",
+      id: "elcardon", icono: "fotocabina", corto: "El Cardón",
       nombre: "El Cardón",
       titulo: "Servicios interactivos para eventos",
       texto: "El Cardón, empresa de fotocabinas, pantallas interactivas y otros servicios para eventos, acompaña la jornada.",

@@ -169,6 +169,24 @@ window.ICONOS = (function () {
       <ellipse cx="18" cy="27" rx="7" ry="9" fill="#f5e6cf" ${O}/><ellipse cx="30" cy="25" rx="7.5" ry="10" fill="#fffaf0" ${O}/>
       <circle cx="34" cy="10" r="5" fill="#3b2f2a"/><path d="M38 10l4 1-4 2z" fill="#f9a825"/><circle cx="35" cy="9" r="1" fill="#fff"/>`),
     // Servicios de la jornada
+    // Empresas presentes: un dibujo por actividad (no son sus logos)
+    biotecnologia: svg(`
+      <path d="M19 6h10M21 6v12L10 37a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6L27 18V6" fill="#e8f5e9" ${O}/>
+      <path d="M14.5 30h19l4 7.2a2.6 2.6 0 0 1-2.3 3.8H12.8a2.6 2.6 0 0 1-2.3-3.8z" fill="#66bb6a"/>
+      <circle cx="19" cy="35" r="2.4" fill="#fff"/><circle cx="27" cy="33" r="1.8" fill="#fff"/><circle cx="30" cy="37.5" r="2" fill="#2e7d32"/>
+      <path d="M34 10c4-4 9-3 10 1-4 3-8 3-10-1z" fill="#8bc34a" ${O}/><path d="M34 10l-4 5" stroke="#3b2f2a" stroke-width="1.6"/>`),
+    fertilizante: svg(`
+      <path d="M14 14h14l6 6v20a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" fill="#fff" ${O}/>
+      <rect x="15" y="8" width="8" height="6" rx="1.5" fill="#1e88e5" ${O}/><path d="M28 14v6h6" fill="none" ${O}/>
+      <rect x="14" y="24" width="17" height="12" rx="2" fill="#29b6f6"/>
+      <path d="M22.5 26.5c-3 2.8-3 7 0 7.6 3-.6 3-4.8 0-7.6z" fill="#fff"/>
+      <path d="M36 30c5-1 8 2 8 6-5 1-8-2-8-6z" fill="#7cb342" ${O}/><path d="M36 30c1 4 3 6 6 7" stroke="#3b2f2a" stroke-width="1.4" fill="none"/>`),
+    fotocabina: svg(`
+      <rect x="6" y="15" width="36" height="25" rx="5" fill="#37474f" ${O}/>
+      <path d="M16 15l3-5h10l3 5" fill="#546e7a" ${O}/>
+      <circle cx="24" cy="27.5" r="8.5" fill="#cfd8dc" ${O}/><circle cx="24" cy="27.5" r="5" fill="#263238"/>
+      <circle cx="22.2" cy="25.6" r="1.6" fill="#fff"/><rect x="34" y="19" width="5" height="3" rx="1" fill="#ffca28"/>
+      <path d="M40 6l1.2 2.8L44 10l-2.8 1.2L40 14l-1.2-2.8L36 10l2.8-1.2z" fill="#ffca28"/>`),
     // productores: persona con sombrero de ala ancha y un brote (espacio de productoras y productores)
     productores: svg(`
       <rect x="5" y="5" width="38" height="38" rx="8" fill="#2e7d32"/>

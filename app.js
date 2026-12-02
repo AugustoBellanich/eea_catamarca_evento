@@ -29,7 +29,8 @@
   const PARQUE = true;
   // Capas visibles (se recuerdan en el navegador).
   // "cultivos": símbolo de cada cultivo sobre su lote (apagado de entrada; las plantas se ven siempre).
-  const capas = Object.assign({ estaciones: true, servicios: true }, leer("pa70-capas", {}), { lotes: true });
+  // Estaciones e ingresos y servicios se prenden siempre al entrar; el resto se recuerda.
+  const capas = Object.assign({ estaciones: true, servicios: true, empresas: true }, leer("pa70-capas", {}), { lotes: true, estaciones: true, servicios: true });
   if (capas.cultivos === undefined) capas.cultivos = false;
   if (capas.riego === undefined) capas.riego = true; // canales, acequias, cañerías, pozos, chimeneas y tanques
 
@@ -180,6 +181,7 @@
           <label><input type="checkbox" data-capa="estaciones"> Estaciones</label>
           <label><input type="checkbox" data-capa="cultivos"> Símbolos de cultivos</label>
           <label><input type="checkbox" data-capa="servicios"> Ingresos y servicios</label>
+          <label><input type="checkbox" data-capa="empresas"> Empresas y productores</label>
           <label><input type="checkbox" data-capa="riego"> Riego y agua</label>
         </div>`;
       L.DomEvent.disableClickPropagation(caja); L.DomEvent.disableScrollPropagation(caja);
@@ -640,6 +642,9 @@
   const EMPRESAS = C.empresas || (C.sponsor ? [{ ...C.sponsor, servicio: "maquinaria" }] : []);
   const empresaDe = (f) => { const p = f.properties;
     return EMPRESAS.find((e) => (p.empresa ? e.id === p.empresa : e.servicio && e.servicio === p.servicio)) || null; };
+  // Capa de cada símbolo: las empresas y el espacio de productores van en "empresas"; el resto, en "servicios".
+  const deEmpresas = (f) => !!empresaDe(f) || f.properties.servicio === "productores";
+  const capaVisible = (f) => (deEmpresas(f) ? capas.empresas : capas.servicios);
   // Servicio destacado (grande y con nombre): baños, estacionamiento y empresas (estas, solo de cerca).
   const destacado = (f) => DESTACADOS[f.properties.servicio] || (empresaDe(f) ? { texto: empresaDe(f).corto || empresaDe(f).nombre, soloCerca: true, empresa: true } : null);
   // Qué pasa al tocar un servicio destacado: la empresa abre su tarjeta; los que tienen ficha en config.js
@@ -662,10 +667,10 @@
         html: `<div class="serv-pq riego riego-${esc(f.properties.servicio)}" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
         .on("click", () => cartelito("💧 " + f.properties.nombre)).addTo(capaServicios);
     });
-    if (!capas.servicios) { capaServicios.addTo(mapa); return; }
+    if (!capas.servicios && !capas.empresas) { capaServicios.addTo(mapa); return; }
     if (PARQUE) { // símbolos chicos y de bajo contraste, sin texto; baños, estacionamiento y empresas, grandes y con nombre
       // Baños y estacionamiento desde el nivel medio; la empresa, solo de cerca (no compite con las paradas).
-      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && destacado(f)).forEach((f) => {
+      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && capaVisible(f) && destacado(f)).forEach((f) => {
         const d = destacado(f), emp = empresaDe(f);
         const clase = emp ? "serv-empresa" : "serv-" + f.properties.servicio, icono = ICON[(emp && emp.icono) || f.properties.servicio] || "";
         if (d.soloCerca && nivel !== "cerca") return;
@@ -674,7 +679,7 @@
           html: `<div class="serv-dest ${esc(clase)}" title="${esc(f.properties.nombre)}"><span class="serv-dest-icono">${icono}</span>${texto ? `<span class="serv-dest-texto">${esc(texto)}</span>` : ""}</div>` }) })
           .on("click", () => tocarServicio(f)).addTo(capaServicios);
       });
-      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && !destacado(f)).forEach((f) => {
+      geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && capaVisible(f) && !destacado(f)).forEach((f) => {
         L.marker(centro(f), { keyboard: false, icon: L.divIcon({ className: "icono-libre", iconSize: [26, 26], iconAnchor: [13, 13],
           html: `<div class="serv-pq" title="${esc(f.properties.nombre)}">${ICON[f.properties.servicio] || ""}</div>` }) })
           .on("click", () => tocarServicio(f)).addTo(capaServicios);
@@ -682,7 +687,7 @@
       capaServicios.addTo(mapa);
       return;
     }
-    geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point").forEach((f) => {
+    geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && capaVisible(f)).forEach((f) => {
       const texto = nivel === "cerca" ? f.properties.nombre : f.properties.servicio === "ingreso" ? "Ingreso" : "";
       L.marker(centro(f), { interactive: false, keyboard: false, icon: L.divIcon({ className: "icono-libre", iconSize: [150, 30], iconAnchor: [75, 15],
         html: `<div class="servicio-caja"><span class="servicio${texto ? "" : " solo-icono"}">${ICON[f.properties.servicio] || ""}${esc(texto)}</span></div>` }) }).addTo(capaServicios);
@@ -713,7 +718,7 @@
     const anclas = es.map((e) => ({ e, ll: centroEstacion(e.id), pt: mapa.latLngToLayerPoint(centroEstacion(e.id)) }));
     const ocupados = anclas.map((a) => ({ x1: a.pt.x - 8, y1: a.pt.y - 8, x2: a.pt.x + 8, y2: a.pt.y + 8, de: a.e.id }));
     // los carteles de ingresos y servicios también son obstáculos
-    if (capas.servicios) geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point").forEach((f) => {
+    geo.features.filter((f) => esServicio(f) && f.geometry.type === "Point" && capaVisible(f)).forEach((f) => {
       const pt = mapa.latLngToLayerPoint(centro(f)), mw = cerca ? 70 : f.properties.servicio === "ingreso" ? 42 : 14;
       ocupados.push({ x1: pt.x - mw, y1: pt.y - 14, x2: pt.x + mw, y2: pt.y + 14, de: "serv" });
     });

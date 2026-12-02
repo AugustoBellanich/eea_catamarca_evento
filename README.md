@@ -31,7 +31,10 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
   enlace a SIGA para consultar sus registros.
 - **Entrada**: se ve el campo completo y enseguida se acerca lo más posible sin dejar afuera ninguna estación.
 - **Empresas presentes**: su símbolo en el mapa (de cerca) abre la tarjeta de la empresa con su logo (o su nombre, si todavía no
-  hay logo), su página y sus enlaces (`config.js`, `empresas`; el marcador del KML se llama "Empresa. …"). Chelala usa el tractor.
+  hay logo), su página y sus enlaces (`config.js`, `empresas`; el marcador del KML se llama "Empresa. …"). En el mapa cada una lleva un
+  dibujo de su actividad (`icono`; Chelala, el tractor). Van en su propia capa, "Empresas y productores", junto al espacio de productores;
+  "Ingresos y servicios" queda para ingresos, baños, estacionamiento y servicios del predio. Al entrar al sitio, Estaciones e Ingresos
+  y servicios se prenden siempre; las demás capas se recuerdan.
 - **Ilustración de cada estación** (`img/estaciones/*.svg`, `herramientas/ilustraciones.py`): todas con el mismo estilo
   (paisaje del valle a la tarde y, adelante, lo que representa la estación). Para cambiar una, editar su función en el script
   y volver a correrlo.
