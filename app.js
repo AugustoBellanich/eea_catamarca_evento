@@ -813,22 +813,25 @@
           .on("click", () => abrirFicha(g.es[0].id)).addTo(capaParadas);
         return;
       }
-      const hechas = g.es.every((e) => sellos.includes(e.id));
+      const hechas = g.es.every((e) => sellos.includes(e.id)), conPosters = g.es.some(esPosters);
       L.marker(mapa.layerPointToLatLng(g.pt), { zIndexOffset: 600, title: g.es.map((e) => e.numero || e.corto).join(", "),
         icon: L.divIcon({ className: "icono-libre", iconSize: [44, 44], iconAnchor: [22, 22],
-          html: `<div class="racimo-pq${hechas ? " hecho" : ""}">${g.es.length}</div>` }) })
+          html: `<div class="racimo-pq${hechas ? " hecho" : ""}${conPosters ? " posters" : ""}">${g.es.length}${conPosters ? CHIP_POSTERS : ""}</div>` }) })
         .on("click", () => mapa.flyToBounds(L.latLngBounds(g.lls), { padding: [90, 90], maxZoom: mapa.getMaxZoom(), duration: .6 }))
         .addTo(capaParadas);
     });
   }
+  // Estación de pósters: se destaca con un halo y un cartelito "Ver pósters" que lleva directo a la sala.
+  const esPosters = (e) => e.icono === "poster";
+  const CHIP_POSTERS = '<span class="chip-posters" data-ir-posters>🖼️ Ver pósters</span>';
   function gota(e) {
     const visitada = sellos.includes(e.id);
     const ahora = actividades.some((a) => a.estacion === e.id && estadoActividad(a) === "ahora");
-    const clases = ["gota", visitada && "sellada", esProvisoria(e.id) && "provisoria", ahora && "en-vivo"].filter(Boolean).join(" ");
+    const clases = ["gota", visitada && "sellada", esProvisoria(e.id) && "provisoria", ahora && "en-vivo", esPosters(e) && "posters"].filter(Boolean).join(" ");
     const centro = e.numero ? `<span class="g-num">${esc(e.numero)}</span>` : `<span class="g-ico">${ICON[e.icono] || ""}</span>`;
     return L.divIcon({ className: "icono-libre", iconSize: [40, 50], iconAnchor: [20, 48],
       html: `<div class="${clases}"><svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 47l-6-12.1a17 17 0 1 1 12 0z"/></svg>
-        ${centro}${visitada ? '<span class="g-tilde">✓</span>' : ""}${ahora ? '<span class="g-vivo"></span>' : ""}</div>` });
+        ${centro}${visitada ? '<span class="g-tilde">✓</span>' : ""}${ahora ? '<span class="g-vivo"></span>' : ""}${esPosters(e) ? CHIP_POSTERS : ""}</div>` });
   }
 
   // Ancho estimado del banderín (número + ícono, y el nombre de cerca).
@@ -843,7 +846,7 @@
     const h = mini ? 32 : 40, c = zona(e).color;
     const visitada = sellos.includes(e.id);
     const ahora = actividades.some((a) => a.estacion === e.id && estadoActividad(a) === "ahora");
-    const clases = ["bandera", mini && "mini", visitada && "visitada", esProvisoria(e.id) && "provisoria", ahora && "en-vivo"].filter(Boolean).join(" ");
+    const clases = ["bandera", mini && "mini", visitada && "visitada", esProvisoria(e.id) && "provisoria", ahora && "en-vivo", esPosters(e) && "posters"].filter(Boolean).join(" ");
     // la línea va del punto al borde más cercano del banderín
     const ex = lx, ey = ly;
     return L.divIcon({
@@ -851,12 +854,19 @@
       html: `<svg class="guia" width="1" height="1" aria-hidden="true"><line x1="0" y1="0" x2="${ex}" y2="${ey}" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
           <line x1="0" y1="0" x2="${ex}" y2="${ey}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>
           <circle r="5.5" fill="${c}" stroke="#fff" stroke-width="2.5"/></svg>
-        <div class="${clases}" style="--c:${c};left:${dx}px;top:${dy}px;width:${w}px">${ahora ? '<span class="en-vivo-txt">Ahora</span>' : ""}
+        <div class="${clases}" style="--c:${c};left:${dx}px;top:${dy}px;width:${w}px">${ahora ? '<span class="en-vivo-txt">Ahora</span>' : esPosters(e) ? CHIP_POSTERS : ""}
           <div class="tela">${mini ? `<span class="b-mini">${e.numero ? esc(e.numero) : ICON[e.icono] || ""}</span>`
             : `${e.numero ? `<span class="b-num">${esc(e.numero)}</span>` : ""}<span class="b-ico">${ICON[e.icono] || ""}</span>
           <span class="b-nombre">${esc(e.corto || e.nombre)}</span>`}${visitada ? '<span class="b-tilde">✓</span>' : ""}</div></div>`,
     });
   }
+
+  // El cartelito "Ver pósters" va directo a la sala (antes de que el marcador abra la ficha).
+  $("#mapa").addEventListener("click", (ev) => {
+    if (!ev.target.closest("[data-ir-posters]")) return;
+    ev.stopPropagation(); ev.preventDefault();
+    medir("enlace", "mapa|posters"); location.href = "posters.html";
+  }, true);
 
   // ---------- Hojas y pestañas ----------
   function mostrar(sel) {
@@ -1054,6 +1064,39 @@
       : '<p class="vacio">El cronograma se publica antes de la jornada.</p>';
     $("#agenda-lista").querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => abrirFicha(b.dataset.ir)));
   }
+
+  // ---------- Recordatorio de charlas ----------
+  // Unos minutos antes de cada charla (actividad del SUM o que empieza con "Charla") aparece un cartel arriba, una sola vez
+  // por charla y por teléfono. Minutos de anticipación: config.js, recordatorioMin (10 si no está).
+  const RECORD_MIN = C.recordatorioMin ?? 10;
+  let recordadas = leer("pa70-recordadas", []);
+  const esCharla = (a) => a.estacion === "sum" || /^charla/i.test(a.titulo || "");
+  function revisarCharlas() {
+    if (!esHoy() || !$("#recordatorio").hidden) return;
+    const n = ahoraMin();
+    const a = actividades.filter(esCharla).map((x) => ({ x, i: aMin(x.inicio) }))
+      .filter(({ x, i }) => i != null && n >= i - RECORD_MIN && n < i + 3 && !recordadas.includes(x.inicio + "|" + x.titulo))
+      .sort((p, q) => p.i - q.i)[0];
+    if (!a) return;
+    const faltan = a.i - n, est = a.x.estacion ? estacion(a.x.estacion) : null;
+    $("#recordatorio-texto").innerHTML = `<b>${faltan > 0 ? `En ${faltan} min` : "Empieza ahora"}${a.x.lugar || est ? ` · ${esc(a.x.lugar || est.corto || est.nombre)}` : ""}</b>
+      <span>${esc(a.x.titulo.replace(/^charla:\s*/i, "Charla: "))} · ${esc(a.x.inicio)}</span>`;
+    $("#recordatorio").dataset.id = a.x.inicio + "|" + a.x.titulo;
+    $("#recordatorio").dataset.ir = est ? est.id : "";
+    $("#recordatorio-ir").hidden = !est;
+    $("#recordatorio").hidden = false;
+    if (navigator.vibrate) try { navigator.vibrate([120, 80, 120]); } catch (_) { /* sin vibración */ }
+    medir("avisos", "recordatorio|" + a.x.inicio);
+  }
+  function cerrarRecordatorio() {
+    recordadas = Array.from(new Set(recordadas.concat($("#recordatorio").dataset.id))); escribir("pa70-recordadas", recordadas);
+    $("#recordatorio").hidden = true;
+  }
+  $("#recordatorio-cerrar").addEventListener("click", cerrarRecordatorio);
+  $("#recordatorio-ir").addEventListener("click", () => { const id = $("#recordatorio").dataset.ir; cerrarRecordatorio(); if (id) abrirFicha(id); });
+  $("#recordatorio-agenda").addEventListener("click", () => { cerrarRecordatorio(); armarAgenda(); mostrar("#agenda"); medir("agenda", "recordatorio"); });
+  setInterval(revisarCharlas, 30000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") revisarCharlas(); });
 
   // ---------- Avisos ----------
   const idAviso = (a) => [a.hora, a.titulo, a.texto].join("|");
@@ -1871,6 +1914,7 @@
       ajustarZoomSatelital(sectores().map(centro));
     } else if (geo.features.length) mapa.fitBounds(L.geoJSON(geo).getBounds(), { padding: [20, 20] });
     actualizarNivel(true);
+    setTimeout(revisarCharlas, 2500); // al abrir, si hay una charla por empezar
     if (EDITOR) iniciarEditor();
     await actualizarRemotos();
     if (C.agendaCSV || C.avisosCSV) setInterval(actualizarRemotos, 60000);

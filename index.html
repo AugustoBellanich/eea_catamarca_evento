@@ -28,6 +28,17 @@
 </header>
 
 <!-- Aviso importante sin leer -->
+<!-- Recordatorio de charla: aparece unos minutos antes de cada charla (app.js, "Recordatorio de charlas") -->
+<div id="recordatorio" class="recordatorio" hidden role="alert">
+  <span class="rec-ico" aria-hidden="true">🔔</span>
+  <div class="rec-texto" id="recordatorio-texto"></div>
+  <div class="rec-botones">
+    <button type="button" id="recordatorio-ir">Cómo llegar</button>
+    <button type="button" id="recordatorio-agenda">Agenda</button>
+  </div>
+  <button type="button" id="recordatorio-cerrar" class="rec-cerrar" aria-label="Cerrar recordatorio">×</button>
+</div>
+
 <div id="cartel-aviso" class="cartel-aviso" hidden>
   <button type="button" id="cartel-abrir" class="cartel-texto"></button>
   <button type="button" id="cartel-cerrar" class="cartel-cerrar" aria-label="Cerrar aviso">×</button>

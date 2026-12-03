@@ -35,6 +35,11 @@ Sitio estático: HTML, CSS y JS con Leaflet, sin compilar y sin servidor propio.
   dibujo de su actividad (`icono`; Chelala, el tractor). Van en su propia capa, "Empresas y productores", junto al espacio de productores;
   "Ingresos y servicios" queda para ingresos, baños, estacionamiento y servicios del predio. Al entrar al sitio, Estaciones e Ingresos
   y servicios se prenden siempre; las demás capas se recuerdan.
+- **Recordatorio de charlas**: 10 minutos antes de cada charla (actividades del SUM o que empiezan con "Charla") aparece un
+  cartel arriba con la hora y el lugar, "Cómo llegar" y "Agenda"; una vez por charla y por teléfono (`config.js`,
+  `recordatorioMin`). Solo el día de la jornada y con el sitio abierto (no es una notificación del teléfono).
+- **Estación de pósters**: halo dorado y cartelito "Ver pósters" que lleva directo a la sala (también sobre el grupo de
+  estaciones que la contiene, cuando se juntan de lejos).
 - **Portada**: al pie, "Acompañan" con los logos originales de las empresas que tienen `logo` cargado en `config.js` (las que
   no lo tienen no aparecen hasta que se sume el archivo en `img/sponsors/`).
 - **Sensores del campo** (última capa, prendida de entrada): los equipos de PROYECTO SENSOR instalados en la EEA (módulos de

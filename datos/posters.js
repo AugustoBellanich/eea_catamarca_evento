@@ -9,8 +9,13 @@ window.GRUPOS_POSTERS = {
   agua: { nombre: "Agua y riego", color: "#29b6f6" },
   agtech: { nombre: "AgTech", color: "#26c6da" },
   animal: { nombre: "Producción animal", color: "#ffb74d" },
+  territorio: { nombre: "Desarrollo territorial", color: "#ab47bc" },
 };
 window.POSTERS = [
+  // 3/12/2026 (Augusto): póster del proyecto PE I062, primero de la sala por ser el marco de los demás
+  { id: "pe-i062", grupo: "territorio", area: "Proyecto PE I062", estacion: null,
+    titulo: "Del conocimiento territorial a capacidades de innovación e impacto. Proyecto INTA PE I062: Desarrollo sostenible de los sistemas agrobioindustriales de los Valles Centrales irrigados de Catamarca y La Rioja",
+    autores: null },
   { id: "aceite-oliva-defectos", grupo: "frutales", area: "Olivicultura", estacion: "e1",
     titulo: "Defectos sensoriales en el proceso de extracción del aceite de oliva virgen",
     autores: "Ing. Agr. Darío Montalván · Planta Piloto de extracción de aceite" },
