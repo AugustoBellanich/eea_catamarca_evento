@@ -41,6 +41,9 @@ window.CONFIG = {
 
   // Niveles de detalle del mapa (zoom de Leaflet):
   //   menos de "paradas": solo el pin de INTA · desde "paradas": ingresos y paradas · desde "lotes": frutitas y nombres
+  // Vista al entrar (después de la portada): cerca del ingreso principal, donde la gente lee el QR, con el ingreso abajo
+  // en la pantalla (abajo: fracción del alto) para que se vea hacia dónde se camina. Augusto, 3/12/2026.
+  vistaInicial: { centro: [-28.4726797, -65.728587], zoom: 17.5, abajo: 0.72 },
   zoomParadas: 15,
   zoomLotes: 17,
 

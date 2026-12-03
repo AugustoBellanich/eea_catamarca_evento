@@ -546,6 +546,14 @@
   // Entrada al mapa: primero el campo completo y después se acerca lo más posible sin dejar afuera ninguna estación
   // (el recorrido es ahí). El margen deja lugar a los banderines, los botones flotantes y "Capas".
   function acercarAEstaciones(suave = true) {
+    const vi = C.vistaInicial;
+    if (vi && vi.centro) { // al ingreso, más cerca, con el ingreso en la parte de abajo de la pantalla
+      const t = mapa.getSize(), p = mapa.project(vi.centro, vi.zoom), dy = t.y * ((vi.abajo ?? 0.72) - 0.5);
+      const c = mapa.unproject(p.subtract([0, dy]), vi.zoom);
+      if (suave && !matchMedia("(prefers-reduced-motion: reduce)").matches) mapa.flyTo(c, vi.zoom, { duration: 1.3 });
+      else mapa.setView(c, vi.zoom);
+      return;
+    }
     const pts = estaciones.map((e) => centroEstacion(e.id)).filter(Boolean);
     if (pts.length < 2) return;
     const op = { paddingTopLeft: [40, 64], paddingBottomRight: [74, 70], maxZoom: 19 };
